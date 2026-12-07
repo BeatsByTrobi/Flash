@@ -1,0 +1,153 @@
+# Flash — openbare multi-server Discord-bot
+
+discord.js v14 + **Components V2**, MongoDB, ingebouwde sharding (ook over meerdere machines) en meertaligheid per server (standaard Nederlands, Engels inbegrepen).
+
+## Inhoud
+
+| Module | Wat |
+|---|---|
+| A Moderatie | ban, unban, kick, timeout/mute, untimeout/unmute, warn, warnings, purge, lock/unlock, slowmode, nick, met case-nummers en DM aan de gebruiker |
+| B Modlog | per server, per logtype een eigen kanaal (berichten, leden, moderatie, rollen, kanalen, voice, server, invites, emoji, threads, automod, tickets) |
+| C AutoMod | anti-link (allowlist + invites), anti-spam (flood/duplicaten/mentions), woordfilter dat leetspeak (`@`→a, `3`→e …), herhaalde letters en tussentekens herkent; actie: verwijderen / waarschuwen / time-out |
+| D Economie | wallet + bank, daily/weekly/work/crime/rob/beg/pay, shop, inventaris, vissen met hengels en aas, coinflip/slots/dice/blackjack, leaderboard, admin-commands |
+| E RPG-light | profiel, avontuur, gevechten met knoppen, genezen, trainen, wapens en pantser |
+| F Minigames | counting (niet te verpesten: ✅ bij goed, foute getallen en dubbele beurten worden verwijderd), raad het getal, raad de vlag (container met vlag, ✅/❌), woordslang |
+| G Welkom/vertrek | per server, met placeholders en autoroles |
+| H Tickets | meerdere panels in één bericht met select menu, optionele prioriteit, drukte-indicator, claimen, HTML-transcripts, logs, staffrol |
+| I Sollicitaties | eigen vragen (max. 15), knoppenpanel, log met goedkeuren/afwijzen, DM met de uitslag, optionele rol |
+| J Suggesties/bugs | stemknoppen en statusbeheer door staff |
+| K Polls | 2–10 opties, meerkeuze, anoniem, einddatum |
+| L Fun | meme, hond, kat, andere dieren, 20 lokale afbeeldingseffecten, 8ball, roll |
+| M Info | botinfo (shard, Node, RAM), serverinfo, userinfo, avatar, ping, automatische help |
+| N Hulpmiddelen | echo en embed-builder |
+| O Muziek | YouTube en zoektermen via Lavalink, Spotify-links omgezet naar YouTube-zoekopdrachten |
+| P Radio | radio-browser.info, 24/7-modus die herstarts overleeft |
+| Q Partners | promotieberichten op een interval |
+| R Monitoring | HTTP, TCP, Minecraft Java en Bedrock, meldingen bij up/down, live statuspanel |
+| S Integraties | Roblox (profiel, avatar, inventory, groepen, badges, games) en Minecraft (speler, skin, server) |
+
+## Bestandsstructuur
+
+```
+index.js                 # één shard: client, commands, events, database, Lavalink
+shard.js                 # ShardingManager (serversPerShard, multi-machine)
+config.example.json      # voorbeeldconfig (config.json zelf staat in .gitignore)
+commands/<categorie>/    # één bestand per slash command; help leest deze mappen
+events/                  # Discord-events (logging, automod, minigames, …)
+modules/
+  core/                  # config, logger, i18n, ui (Components V2), http, utils,
+                         # commandHandler, componentRouter, scheduler, shardStats
+  logging/ moderation/ automod/ minigames/ economy/ rpg/ welcome/ tickets/
+  applications/ feedback/ polls/ partners/ monitoring/ integrations/ fun/ music/
+database/
+  connect.js
+  models/                # Guild, Case, Profile, Ticket(Panel), Application*, Feedback,
+                         # Poll, Partner, Monitor, ShardStat
+locales/                 # nl.json, en.json (nieuwe taal = nieuw bestand)
+lavalink/application.yml # Lavalink v4 + YouTube-plugin
+scripts/
+  deploy-commands.js     # registreert commands (alleen bij wijzigingen, of --force)
+  check.js               # valideert commands en controleert alle vertaalsleutels
+docker-compose.yml       # optioneel: MongoDB + Lavalink
+```
+
+## Installatie
+
+1. **Vereisten:** Node.js 20.11+, MongoDB 6+ en (voor muziek/radio) Java 17+ voor Lavalink, of Docker.
+2. **Bot aanmaken** in de [Discord Developer Portal](https://discord.com/developers/applications):
+   - Kopieer onder *Bot* het token, onder *General Information* de Application ID.
+   - Zet bij *Privileged Gateway Intents* **Server Members Intent** en **Message Content Intent** aan (nodig voor welkomstberichten, automod en minigames). Boven 100 servers moet je deze intents laten goedkeuren door Discord.
+   - Uitnodigen: OAuth2 → scopes `bot` en `applications.commands`, met o.a. de rechten Manage Channels, Manage Roles, Manage Messages, Moderate/Kick/Ban Members, View Audit Log, Connect en Speak.
+3. **Installeren:**
+   ```bash
+   npm install
+   ```
+   ```bash
+   cp config.example.json config.json
+   ```
+   Vul daarna `config.json` in (zie hieronder).
+4. **Database en Lavalink** starten (optioneel met Docker):
+   ```bash
+   docker compose up -d
+   ```
+   Zonder Docker: download `Lavalink.jar` (v4) van [GitHub](https://github.com/lavalink-devs/Lavalink/releases), zet hem naast `lavalink/application.yml` en start met `java -jar Lavalink.jar`. Wil je geen muziek, zet dan `music.enabled` op `false`.
+5. **Controleren en starten:**
+   ```bash
+   npm run check
+   ```
+   ```bash
+   npm start
+   ```
+   Commands worden automatisch geregistreerd bij de start (`commands.deployOnStart`), alleen als er iets veranderd is. Handmatig kan met `npm run deploy` (of `node scripts/deploy-commands.js --force`). Zet `commands.devGuildId` om tijdens het ontwikkelen direct in één server te testen.
+
+### Voorbeeld `config.json`
+
+```json
+{
+  "token": "JOUW_BOT_TOKEN",
+  "clientId": "JOUW_CLIENT_ID",
+  "embedColor": "#5865F2",
+  "defaultLanguage": "nl",
+  "owners": ["JOUW_USER_ID"],
+  "mongoUri": "mongodb://127.0.0.1:27017/flash",
+  "sharding": { "serversPerShard": 100, "totalShards": "auto", "machineId": 0, "totalMachines": 1 },
+  "commands": { "deployOnStart": true, "devGuildId": "", "defaultCooldown": 3 },
+  "music": {
+    "enabled": true,
+    "nodes": [{ "id": "main", "host": "127.0.0.1", "port": 2333, "authorization": "youshallnotpass", "secure": false }]
+  },
+  "apis": {
+    "theCatApiKey": "", "theDogApiKey": "",
+    "spotifyClientId": "", "spotifyClientSecret": "",
+    "robloxOpenCloudKey": ""
+  }
+}
+```
+
+Alle overige opties (economie-bedragen, cooldowns, drempels van de ticket-drukte, limieten van monitors/partners, enz.) staan met standaardwaarden in `config.example.json`.
+
+### Secrets via environment variables
+
+Een token in `config.json` is veilig zolang dit bestand niet gedeeld wordt; het staat daarom in `.gitignore`. Voor een openbare bot kun je secrets beter via environment variables laden. Deze overschrijven `config.json`:
+
+`DISCORD_TOKEN`, `CLIENT_ID`, `MONGO_URI`, `LAVALINK_PASSWORD`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `ROBLOX_OPEN_CLOUD_KEY`, `THECATAPI_KEY`, `MACHINE_ID`, `TOTAL_MACHINES`, `TOTAL_SHARDS`, `FLASH_CONFIG` (pad naar een ander configbestand).
+
+## Sharding
+
+- `serversPerShard` (standaard 100): het aantal shards is `max(ceil(servers / serversPerShard), aanbeveling van Discord)`. `totalShards` kan ook een vast getal zijn.
+- **Meerdere machines:** geef elke machine dezelfde `totalShards` (een vast getal, zodat alle machines hetzelfde rekenen) en `totalMachines`, en een eigen `machineId` (0, 1, …). Machine *n* start shards waarvoor `shard % totalMachines === n`. Alleen machine 0 registreert commands.
+  ```bash
+  TOTAL_SHARDS=8 TOTAL_MACHINES=2 MACHINE_ID=1 npm start
+  ```
+- Statistieken over alle machines (botinfo) lopen via een heartbeat-collectie in MongoDB. Geplande taken (polls, partners, monitors) verwerken alleen servers van de eigen shard.
+- Elke `reshardCheckHours` wordt gelogd als er meer shards nodig zijn dan er draaien; herstart dan de bot.
+
+## Talen
+
+De taal wordt per server ingesteld met `/language`. Alle teksten staan in `locales/<code>.json`. Een nieuwe taal toevoegen kan zonder codewijziging: kopieer `en.json`, vertaal de waarden, pas `_meta.name` en `_meta.discordLocales` aan (bijv. `["de"]`) en herstart. Ontbrekende sleutels vallen terug op de standaardtaal (`defaultLanguage`, standaard `nl`); `npm run check` laat zien welke sleutels ontbreken. Onder `commandDescriptions` staan de vertaalde beschrijvingen van de slash commands.
+
+## API-overzicht
+
+| Functie | API | Waarom | Key |
+|---|---|---|---|
+| Memes | [meme-api.com](https://github.com/D3vd/Meme_Api) (`/gimme/{subreddit}/10`) | Gratis, geen account, levert Reddit-posts met NSFW/spoiler-vlag zodat die gefilterd kunnen worden | Nee |
+| Honden | [dog.ceo](https://dog.ceo/dog-api/) of [TheDogAPI](https://thedogapi.com) | dog.ceo werkt zonder key; met key TheDogAPI | Optioneel |
+| Katten | [TheCatAPI](https://developers.thecatapi.com) | Betrouwbaar, werkt zonder key (met key hogere limiet) | Optioneel |
+| Vos / eend | [randomfox.ca](https://randomfox.ca), [random-d.uk](https://random-d.uk/api) | Simpel en gratis | Nee |
+| Overige dieren | [some-random-api](https://some-random-api.com) | Panda, koala, vogel, enz. ⚠️ Dit endpoint kon niet vooraf geverifieerd worden; de basis-URL is instelbaar (`apis.someRandomApiBase`) en bij een fout krijgt de gebruiker een nette melding | Nee |
+| Afbeeldingseffecten | lokaal met [jimp](https://github.com/jimp-dev/jimp) | Geen externe afhankelijkheid of rate limit | — |
+| Vlaggen | [flagcdn.com](https://flagpedia.net/download/api) + `Intl.DisplayNames` | Gratis vlaggen-CDN; landnamen in elke taal zonder extra API | Nee |
+| Muziek | [Lavalink v4](https://lavalink.dev) + [youtube-source](https://github.com/lavalink-devs/youtube-source) via [lavalink-client](https://github.com/Tomato6966/lavalink-client) | De standaard voor Discord-audio; audio draait buiten de botprocessen | Wachtwoord |
+| Spotify | [Spotify Web API](https://developer.spotify.com/documentation/web-api) (client credentials), anders de openbare embed-pagina | Spotify-audio kan niet gestreamd worden, dus titel + artiest worden opgezocht op YouTube. Sinds de beperkingen van februari 2026 voor apps in development mode werkt de Web API niet altijd; de bot valt dan terug op de embed-pagina | Optioneel |
+| Radio | [radio-browser.info](https://api.radio-browser.info) | Gratis, open database met tienduizenden stations | Nee |
+| Roblox | officiële [Roblox web-API's](https://create.roblox.com/docs/cloud) (users, thumbnails, friends, groups, badges, games, inventory) + [Open Cloud](https://create.roblox.com/docs/cloud/reference/features/inventory) voor inventory | Officieel en gratis; Open Cloud geeft betrouwbaardere inventory-toegang | Optioneel (Open Cloud) |
+| Minecraft-spelers | [Mojang API](https://minecraft.wiki/w/Mojang_API) + [mc-heads.net](https://mc-heads.net) | Officiële UUID's en skins; mc-heads voor renders | Nee |
+| Minecraft-servers / monitoring | lokaal met [minecraft-server-util](https://github.com/PassTheMayo/minecraft-server-util) | Directe ping, dus geen limiet zoals de 5 req/s van [mcstatus.io](https://mcstatus.io/docs) | — |
+| Website-monitoring | eigen HTTP/TCP-checks | Blokkeert privé/interne adressen en volgt geen redirects naar interne hosts (SSRF-bescherming) | — |
+
+## Kwaliteit en veiligheid
+
+- Per server opgeslagen instellingen in MongoDB (met een cache van 5 minuten per shard).
+- Elk command controleert de rechten van de gebruiker en van de bot, heeft een cooldown en vangt fouten af; fouten gaan naar de logs en optioneel naar een webhook (`logging.errorWebhookUrl`).
+- Invoer wordt gevalideerd (duur, bedragen, URL's, lengtes); mentions in door gebruikers opgegeven tekst worden standaard uitgeschakeld.
+- Economietransacties zijn atomair (`$inc` met voorwaarden), dus dubbel uitgeven door snel klikken kan niet.

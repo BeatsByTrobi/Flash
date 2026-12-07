@@ -1,0 +1,1549 @@
+{
+  "_meta": {
+    "name": "English",
+    "discordLocales": [
+      "en-US",
+      "en-GB"
+    ]
+  },
+  "time": {
+    "d": "d",
+    "h": "h",
+    "m": "m",
+    "s": "s"
+  },
+  "categories": {
+    "info": {
+      "name": "Information",
+      "emoji": "ℹ️"
+    },
+    "moderation": {
+      "name": "Moderation",
+      "emoji": "🛡️"
+    },
+    "config": {
+      "name": "Configuration",
+      "emoji": "⚙️"
+    },
+    "tickets": {
+      "name": "Tickets",
+      "emoji": "🎫"
+    },
+    "community": {
+      "name": "Community",
+      "emoji": "💬"
+    },
+    "economy": {
+      "name": "Economy",
+      "emoji": "💰"
+    },
+    "rpg": {
+      "name": "RPG",
+      "emoji": "⚔️"
+    },
+    "fun": {
+      "name": "Fun & images",
+      "emoji": "🎉"
+    },
+    "utility": {
+      "name": "Utility",
+      "emoji": "🧰"
+    },
+    "music": {
+      "name": "Music",
+      "emoji": "🎵"
+    },
+    "radio": {
+      "name": "Radio",
+      "emoji": "📻"
+    },
+    "partners": {
+      "name": "Partners",
+      "emoji": "🤝"
+    },
+    "monitoring": {
+      "name": "Monitoring",
+      "emoji": "📡"
+    },
+    "games": {
+      "name": "Game integrations",
+      "emoji": "🎮"
+    }
+  },
+  "common": {
+    "attachments": "Attachments",
+    "author": "Author",
+    "category": "Category",
+    "channel": "Channel",
+    "content": "Content",
+    "disabled": "Disabled",
+    "enabled": "Enabled",
+    "duration": "Duration",
+    "moderator": "Moderator",
+    "never": "Never",
+    "no": "No",
+    "yes": "Yes",
+    "no_reason": "No reason provided",
+    "none": "None",
+    "not_set": "Not set",
+    "reason": "Reason",
+    "result": "Result",
+    "role": "Role",
+    "roles": "Roles",
+    "status": "Status",
+    "type": "Type",
+    "unknown": "Unknown",
+    "user": "User"
+  },
+  "errors": {
+    "api": "The external service is not responding or returned an error. Please try again later.",
+    "bot_cant_send": "I cannot send messages in {channel}. Please check my permissions.",
+    "bot_permissions": "I am missing these permissions: **{perms}**",
+    "user_permissions": "You need these permissions: **{perms}**",
+    "cooldown": "Slow down! You can use this command again {time}.",
+    "expired": "This interaction has expired. Please try again.",
+    "generic": "Something went wrong while running this. The error has been logged.",
+    "guild_only": "This command only works in a server.",
+    "is_bot": "You cannot do that to a bot.",
+    "no_permission": "You do not have permission to do this.",
+    "not_member": "That user is not a member of this server.",
+    "not_your_game": "This is not your game.",
+    "owner_only": "Only the bot owner can use this.",
+    "rate_limited": "Too many requests to the external service. Try again shortly.",
+    "role_too_high": "That role is above my highest role.",
+    "self": "You cannot do this to yourself.",
+    "owner": "You cannot moderate the server owner.",
+    "bot_self": "You cannot moderate me with my own commands.",
+    "hierarchy_user": "That user has an equal or higher role than you.",
+    "hierarchy_bot": "That user has an equal or higher role than me."
+  },
+  "permissions": {
+    "Administrator": "Administrator",
+    "BanMembers": "Ban Members",
+    "KickMembers": "Kick Members",
+    "ModerateMembers": "Timeout Members",
+    "ManageGuild": "Manage Server",
+    "ManageMessages": "Manage Messages",
+    "ManageChannels": "Manage Channels",
+    "ManageRoles": "Manage Roles",
+    "ManageNicknames": "Manage Nicknames",
+    "ReadMessageHistory": "Read Message History",
+    "ViewAuditLog": "View Audit Log",
+    "SendMessages": "Send Messages",
+    "Connect": "Connect",
+    "Speak": "Speak"
+  },
+  "channelTypes": {
+    "0": "Text",
+    "2": "Voice",
+    "4": "Category",
+    "5": "Announcement",
+    "10": "Thread",
+    "11": "Thread",
+    "12": "Private thread",
+    "13": "Stage",
+    "15": "Forum",
+    "16": "Media"
+  },
+  "commandDescriptions": {
+    "application": "Manage the application system.",
+    "application create": "Create a new application form",
+    "application question": "Add a question (max 15)",
+    "application remove-question": "Remove a question",
+    "application view": "View a form",
+    "application toggle": "Open/close a form",
+    "application delete": "Delete a form",
+    "application logchannel": "Default application log",
+    "application panel": "Post the application message with buttons",
+    "application history": "Applications of a user",
+    "bugreport": "Report a bug.",
+    "poll": "Create and manage polls.",
+    "poll create": "New poll",
+    "poll end": "End a poll",
+    "suggest": "Make a suggestion for this server.",
+    "automod": "Configure AutoMod.",
+    "automod toggle": "Enable or disable AutoMod",
+    "automod words": "Word filter",
+    "automod words add": "Add word(s), separated by commas",
+    "automod words remove": "Remove a word",
+    "automod words list": "View filtered words",
+    "automod words config": "Word filter on/off and action",
+    "automod links": "Anti-link",
+    "automod links config": "Configure anti-link",
+    "automod links allow": "Allow or disallow a domain (toggle)",
+    "automod spam": "Configure anti-spam",
+    "automod timeout": "Duration of the automatic timeout",
+    "automod ignore": "Exempt a channel or role (toggle)",
+    "automod status": "Current AutoMod settings",
+    "feedback-setup": "Set channels for suggestions and bug reports.",
+    "feedback-setup suggestions": "Set the suggestion channel",
+    "feedback-setup bugs": "Set the bug report channel",
+    "feedback-setup dm": "DM the user when a decision is made",
+    "language": "Set the bot language for this server.",
+    "logs": "Configure the moderation log.",
+    "logs channel": "Channel for one log type or all",
+    "logs toggle": "Turn a log type on or off",
+    "logs ignore": "(Un)ignore a channel in message logs",
+    "logs reset": "Clear all log settings",
+    "logs overview": "View current log settings",
+    "minigames": "Configure minigames per channel.",
+    "minigames setup": "Link a minigame to a channel",
+    "minigames disable": "Disable a minigame",
+    "minigames reset": "Reset the score of a minigame",
+    "minigames skip": "Skip the current flag/number (reveals the answer)",
+    "minigames status": "Overview of all minigames",
+    "greet": "Welcome, leave and autorole settings.",
+    "greet welcome": "Welcome messages",
+    "greet welcome set": "Set channel and message",
+    "greet welcome disable": "Disable",
+    "greet welcome test": "Send a test message",
+    "greet leave": "Leave messages",
+    "greet leave set": "Set channel and message",
+    "greet leave disable": "Disable",
+    "greet leave test": "Send a test message",
+    "greet autorole": "Automatic roles on join",
+    "greet autorole toggle": "Add or remove a role",
+    "greet autorole list": "View autoroles",
+    "balance": "View your balance.",
+    "beg": "Beg for a few coins.",
+    "blackjack": "Play blackjack against the dealer.",
+    "buy": "Buy an item from the shop.",
+    "coinflip": "Bet on heads or tails.",
+    "crime": "Commit a crime. High risk, high reward.",
+    "daily": "Claim your daily reward.",
+    "deposit": "Deposit money in the bank.",
+    "dice": "Roll two dice against the bot.",
+    "economy-admin": "Manage the economy (admins).",
+    "economy-admin give": "Give money",
+    "economy-admin take": "Take money",
+    "economy-admin reset": "Reset a user profile",
+    "fish": "Go fishing (requires a rod).",
+    "inventory": "View your inventory and catches.",
+    "leaderboard": "Leaderboard of this server.",
+    "pay": "Give money to someone.",
+    "rob": "Try to rob someone.",
+    "sell": "Sell fish or items.",
+    "shop": "View the shop.",
+    "slots": "Play the slot machine.",
+    "use": "Use or equip an item.",
+    "weekly": "Claim your weekly reward.",
+    "withdraw": "Withdraw money from the bank.",
+    "work": "Work for money.",
+    "8ball": "Ask the magic 8-ball a question.",
+    "animal": "A random animal picture.",
+    "cat": "A random cat picture.",
+    "dog": "A random dog picture.",
+    "image": "Apply an effect to an image or avatar.",
+    "meme": "A random meme.",
+    "roll": "Roll a die or pick a random number.",
+    "minecraft": "Minecraft players and servers.",
+    "minecraft player": "Player information",
+    "minecraft skin": "Skin of a player",
+    "minecraft server": "Server status and info",
+    "roblox": "Roblox information.",
+    "roblox user": "Profile of a player",
+    "roblox avatar": "Avatar and worn items",
+    "roblox inventory": "Inventory (only if public)",
+    "roblox groups": "Groups of a player",
+    "roblox badges": "Recent badges",
+    "roblox game": "Information about a game",
+    "avatar": "Shows the avatar of a user.",
+    "botinfo": "Information about the bot, shards and system.",
+    "help": "Overview of all commands.",
+    "ping": "Shows the bot latency.",
+    "serverinfo": "Information about this server.",
+    "userinfo": "Information about a user.",
+    "ban": "Ban a user from the server.",
+    "kick": "Kick a member from the server.",
+    "lock": "Lock a channel so members cannot type.",
+    "mute": "Mute a member (Discord timeout).",
+    "nick": "Change the nickname of a member.",
+    "purge": "Delete multiple messages at once.",
+    "slowmode": "Set slowmode for a channel.",
+    "timeout": "Timeout a member.",
+    "unban": "Lift a ban.",
+    "unlock": "Unlock a channel.",
+    "unmute": "Unmute a member (remove timeout).",
+    "untimeout": "Remove a timeout.",
+    "warn": "Warn a member.",
+    "warnings": "View and manage warnings.",
+    "warnings list": "View the warnings of a member",
+    "warnings remove": "Remove one warning",
+    "warnings clear": "Clear all warnings of a member",
+    "warnings history": "Full moderation history of a user",
+    "monitor": "Status monitors for websites, hosting and Minecraft servers.",
+    "monitor add": "New monitor",
+    "monitor remove": "Remove a monitor",
+    "monitor toggle": "Pause/resume a monitor",
+    "monitor check": "Check right now",
+    "monitor list": "All monitors",
+    "monitor panel": "Post a live status panel",
+    "loop": "Loop the track or the queue.",
+    "nowplaying": "What is playing now?",
+    "pause": "Pause the music.",
+    "play": "Play a track or playlist (YouTube, Spotify link or search).",
+    "queue": "View the queue.",
+    "remove": "Remove a track from the queue.",
+    "resume": "Resume the music.",
+    "shuffle": "Shuffle the queue.",
+    "skip": "Skip the current track.",
+    "stop": "Stop the music and leave the channel.",
+    "volume": "Set the volume.",
+    "partner": "Automatic partner/promotion messages.",
+    "partner add": "New partner message (text in a dialog)",
+    "partner edit": "Edit the text",
+    "partner interval": "Change the interval",
+    "partner toggle": "Turn on/off",
+    "partner send": "Post right now",
+    "partner remove": "Remove",
+    "partner list": "All partner messages",
+    "radio": "Listen to radio stations, also 24/7.",
+    "radio play": "Play a radio station",
+    "radio stop": "Stop the radio (and 24/7)",
+    "radio info": "Current radio settings",
+    "adventure": "Go on an adventure for XP, coins and items.",
+    "fight": "Fight a monster.",
+    "heal": "Get healed by the doctor (costs coins).",
+    "profile": "View your RPG profile.",
+    "train": "Train a stat (cost rises per level of that stat).",
+    "ticket": "Ticket system.",
+    "ticket panel": "Manage ticket panels",
+    "ticket panel create": "Create a new panel",
+    "ticket panel edit": "Edit a panel",
+    "ticket panel delete": "Delete a panel",
+    "ticket panel list": "View all panels",
+    "ticket send": "Post the ticket message (all panels in one message)",
+    "ticket logchannel": "Channel for ticket logs and transcripts",
+    "ticket close": "Close this ticket",
+    "ticket add": "Add a user to this ticket",
+    "ticket remove": "Remove a user from this ticket",
+    "ticket rename": "Rename the ticket",
+    "echo": "Make the bot send a message.",
+    "embed": "Create a custom embed message."
+  },
+  "help": {
+    "title": "{name} — Help",
+    "placeholder": "Choose a category…",
+    "home": "Home",
+    "categories": "Categories",
+    "count": "{count} commands",
+    "category": "Category",
+    "cooldown": "Cooldown",
+    "permissions": "Permissions",
+    "description": "I have **{count}** commands. Choose a category below to view them.\nUse `/help command:<name>` for details.",
+    "footer": "This list is built automatically from the command folders.",
+    "not_found": "That command does not exist."
+  },
+  "info": {
+    "shard": "Shard",
+    "ping": {
+      "ws": "WebSocket",
+      "roundtrip": "Roundtrip",
+      "database": "Database"
+    },
+    "avatar": {
+      "title": "Avatar of {user}"
+    },
+    "botinfo": {
+      "title": "{name} — Bot info",
+      "general": "General",
+      "servers": "Servers",
+      "users": "Users",
+      "commands": "Commands",
+      "categories": "categories",
+      "uptime": "Uptime",
+      "players": "Active music players",
+      "sharding": "Sharding",
+      "this_shard": "This shard",
+      "shards_online": "Shards online",
+      "machine": "Machine",
+      "per_shard": "Servers per shard",
+      "system": "System",
+      "ram_process": "RAM (this shard)",
+      "ram_total": "RAM (all shards)",
+      "ram_system": "RAM (system)",
+      "platform": "Platform",
+      "shard_list": "Shards",
+      "footer": "Bot ID: {id}"
+    },
+    "serverinfo": {
+      "general": "General",
+      "owner": "Owner",
+      "created": "Created",
+      "verification": "Verification level",
+      "locale": "Language",
+      "members": "Members",
+      "total": "Total",
+      "channels": "Channels",
+      "other": "Other",
+      "features": "Features"
+    },
+    "userinfo": {
+      "account": "Account",
+      "username": "Username",
+      "created": "Created",
+      "badges": "Badges",
+      "member": "Member",
+      "joined": "Joined",
+      "nickname": "Nickname",
+      "booster": "Boosting since",
+      "timeout_until": "Timed out until",
+      "warnings": "Active warnings",
+      "not_member": "Not a member of this server."
+    }
+  },
+  "mod": {
+    "types": {
+      "ban": "Ban",
+      "unban": "Unban",
+      "kick": "Kick",
+      "timeout": "Timeout",
+      "mute": "Mute",
+      "untimeout": "Timeout removed",
+      "warn": "Warning"
+    },
+    "dm": {
+      "title": "You received a {type}",
+      "body": "Server: **{server}**\nReason: {reason}"
+    },
+    "dm_failed": "The user could not receive a DM.",
+    "ban": {
+      "success": "**{user}** has been banned. (case #{case})",
+      "already": "That user is already banned."
+    },
+    "unban": {
+      "success": "**{user}** has been unbanned. (case #{case})",
+      "not_banned": "That user is not banned."
+    },
+    "kick": {
+      "success": "**{user}** has been kicked. (case #{case})"
+    },
+    "timeout": {
+      "success": "**{user}** has been timed out for **{duration}**. (case #{case})",
+      "invalid_duration": "Invalid duration. Use e.g. `10m`, `1h`, `2d` (min. 5s, max. 28d).",
+      "admin": "Administrators cannot be timed out."
+    },
+    "untimeout": {
+      "success": "The timeout of **{user}** has been removed. (case #{case})",
+      "not_timed_out": "That user is not timed out."
+    },
+    "warn": {
+      "success": "**{user}** has been warned. (case #{case}, {total} active warning(s))"
+    },
+    "warnings": {
+      "title": "Warnings of {user} ({count})",
+      "history_title": "History of {user} ({count})",
+      "none": "No warnings.",
+      "not_found": "No active warning with that case number.",
+      "removed": "Warning #{case} has been removed.",
+      "cleared": "Cleared {count} warning(s) of **{user}**."
+    },
+    "purge": {
+      "success": "Deleted **{count}** message(s). Messages older than 14 days cannot be bulk deleted."
+    },
+    "lock": {
+      "success": "🔒 {channel} has been locked.",
+      "notice": "🔒 This channel has been locked by staff."
+    },
+    "unlock": {
+      "success": "🔓 {channel} has been unlocked.",
+      "notice": "🔓 This channel is open again."
+    },
+    "slowmode": {
+      "set": "Slowmode in {channel} is set to **{duration}**.",
+      "off": "Slowmode in {channel} is off.",
+      "invalid": "Invalid duration (max. 6 hours)."
+    },
+    "nick": {
+      "success": "The nickname of **{user}** is now **{nick}**."
+    }
+  },
+  "logs": {
+    "types": {
+      "messages": "Messages",
+      "members": "Members",
+      "moderation": "Moderation",
+      "roles": "Roles",
+      "channels": "Channels",
+      "voice": "Voice",
+      "server": "Server",
+      "invites": "Invites",
+      "emojis": "Emojis",
+      "threads": "Threads",
+      "automod": "AutoMod",
+      "tickets": "Tickets"
+    },
+    "not_cached": "*Not cached (message was too old)*",
+    "jump": "Jump to message",
+    "before": "Before",
+    "after": "After",
+    "account_created": "Account created",
+    "new_account": "New account (< 7 days)",
+    "member_count": "Member count",
+    "joined": "Joined",
+    "roles_added": "Roles added",
+    "roles_removed": "Roles removed",
+    "until": "Until",
+    "code": "Code",
+    "max_uses": "Max uses",
+    "expires": "Expires",
+    "perms_added": "Permissions added",
+    "perms_removed": "Permissions removed",
+    "permissions_changed": "Channel permissions were changed.",
+    "thread_archived": "📦 Archived",
+    "thread_unarchived": "📤 Unarchived",
+    "thread_locked": "🔒 Locked",
+    "thread_unlocked": "🔓 Unlocked",
+    "fields": {
+      "name": "Name",
+      "topic": "Topic",
+      "nsfw": "NSFW",
+      "slowmode": "Slowmode",
+      "category": "Category",
+      "bitrate": "Bitrate",
+      "user_limit": "User limit",
+      "permissions": "Permissions",
+      "color": "Color",
+      "hoist": "Display separately",
+      "mentionable": "Mentionable",
+      "icon": "Icon",
+      "verification": "Verification",
+      "vanity": "Vanity URL",
+      "owner": "Owner",
+      "afk": "AFK channel"
+    },
+    "moderation": {
+      "title": "Case #{id} • {type}"
+    },
+    "message_delete": {
+      "title": "🗑️ Message deleted"
+    },
+    "message_bulk": {
+      "title": "🧹 Messages bulk deleted",
+      "body": "**{count}** messages deleted in {channel}. See attachment."
+    },
+    "message_edit": {
+      "title": "✏️ Message edited"
+    },
+    "member_join": {
+      "title": "📥 Member joined"
+    },
+    "member_leave": {
+      "title": "📤 Member left"
+    },
+    "member_kick": {
+      "title": "👢 Member kicked"
+    },
+    "member_roles": {
+      "title": "🎭 Roles changed"
+    },
+    "member_nick": {
+      "title": "🏷️ Nickname changed"
+    },
+    "timeout_add": {
+      "title": "⏳ Timeout given"
+    },
+    "timeout_remove": {
+      "title": "✅ Timeout removed"
+    },
+    "boost": {
+      "title": "💎 New boost",
+      "body": "{user} boosted the server!"
+    },
+    "ban_add": {
+      "title": "🔨 User banned"
+    },
+    "ban_remove": {
+      "title": "🔓 Ban lifted"
+    },
+    "channel_create": {
+      "title": "📁 Channel created"
+    },
+    "channel_delete": {
+      "title": "🗑️ Channel deleted"
+    },
+    "channel_update": {
+      "title": "🛠️ Channel updated"
+    },
+    "role_create": {
+      "title": "➕ Role created"
+    },
+    "role_delete": {
+      "title": "➖ Role deleted"
+    },
+    "role_update": {
+      "title": "🛠️ Role updated"
+    },
+    "emoji_create": {
+      "title": "😀 Emoji added"
+    },
+    "emoji_delete": {
+      "title": "🗑️ Emoji removed"
+    },
+    "emoji_update": {
+      "title": "✏️ Emoji renamed"
+    },
+    "invite_create": {
+      "title": "🔗 Invite created"
+    },
+    "invite_delete": {
+      "title": "🔗 Invite deleted"
+    },
+    "voice_join": {
+      "title": "🔊 Joined voice channel"
+    },
+    "voice_leave": {
+      "title": "🔇 Left voice channel"
+    },
+    "voice_move": {
+      "title": "🔀 Switched voice channel"
+    },
+    "voice_server_mute": {
+      "title": "🔇 Server muted"
+    },
+    "voice_server_unmute": {
+      "title": "🔊 Server unmuted"
+    },
+    "voice_server_deaf": {
+      "title": "🙉 Server deafened"
+    },
+    "voice_server_undeaf": {
+      "title": "👂 Server undeafened"
+    },
+    "thread_create": {
+      "title": "🧵 Thread created"
+    },
+    "thread_delete": {
+      "title": "🗑️ Thread deleted"
+    },
+    "thread_update": {
+      "title": "🧵 Thread updated"
+    },
+    "guild_update": {
+      "title": "🏠 Server updated"
+    },
+    "automod": {
+      "title": "🤖 AutoMod action"
+    },
+    "purge": {
+      "title": "🧹 Purge",
+      "body": "**{count}** messages deleted in {channel} by {user}."
+    },
+    "lock": {
+      "title": "🔒 Channel locked"
+    },
+    "unlock": {
+      "title": "🔓 Channel unlocked"
+    },
+    "ticket_open": {
+      "title": "🎫 Ticket #{number} opened"
+    },
+    "ticket_close": {
+      "title": "🔒 Ticket #{number} closed"
+    }
+  },
+  "automod": {
+    "action": "Action",
+    "reason": "AutoMod: {reason}",
+    "notice": "{user}, your message was removed ({reason}).",
+    "reasons": {
+      "word": "blocked word",
+      "invite": "Discord invite",
+      "link": "link not allowed",
+      "mentions": "too many mentions",
+      "flood": "spam (too many messages)",
+      "duplicate": "spam (repeated messages)"
+    },
+    "actions": {
+      "delete": "Delete",
+      "warn": "Delete + warn",
+      "timeout": "Delete + timeout"
+    }
+  },
+  "config": {
+    "language": {
+      "set": "The bot language is now **{language}**."
+    },
+    "logs": {
+      "channel_set": "Logs for **{type}** now go to {channel}.",
+      "all": "all types (default)",
+      "enabled": "Log type **{type}** is on.",
+      "disabled": "Log type **{type}** is off.",
+      "ignored": "{channel} is now ignored in the logs.",
+      "unignored": "{channel} is logged again.",
+      "reset": "All log settings have been cleared.",
+      "overview": "Log settings",
+      "default": "Default channel",
+      "ignored_channels": "Ignored channels"
+    },
+    "automod": {
+      "enabled": "AutoMod is **on**.",
+      "disabled": "AutoMod is **off**.",
+      "saved": "AutoMod settings saved.",
+      "words_added": "Added {count} word(s) to the filter.",
+      "words_invalid": "No valid words given.",
+      "words_limit": "Maximum 500 words per server.",
+      "word_removed": "Word removed (if it was in the list).",
+      "words_title": "Filtered words",
+      "domain_added": "`{domain}` is now allowed.",
+      "domain_removed": "`{domain}` is no longer allowed.",
+      "ignore_need": "Provide a channel or role.",
+      "status_title": "AutoMod status",
+      "words": "Word filter",
+      "links": "Anti-link",
+      "spam": "Anti-spam",
+      "timeout": "Timeout duration",
+      "ignored": "Exemptions",
+      "allowed": "Allowed",
+      "words_count": "words"
+    },
+    "minigames": {
+      "bot_perms": "I need these permissions in that channel: send messages, manage messages, add reactions and read history.",
+      "channel_taken": "That channel is already used for **{game}**.",
+      "set": "**{game}** has been set up in {channel}.",
+      "disabled": "**{game}** has been disabled.",
+      "reset": "The score of **{game}** has been reset.",
+      "not_setup": "This minigame is not set up.",
+      "skipped": "Skipped! The answer was **{answer}**.",
+      "status_title": "Minigames",
+      "current": "Current",
+      "highscore": "Record",
+      "words": "Words",
+      "last_word": "Last word"
+    },
+    "greet": {
+      "welcome": "welcome messages",
+      "leave": "leave messages",
+      "set": "The {kind} go to {channel}.",
+      "disabled": "The {kind} are off.",
+      "not_set": "Set a channel first with `set`.",
+      "role_invalid": "That role cannot be used as an autorole.",
+      "role_limit": "Maximum 10 autoroles.",
+      "role_added": "{role} is now given automatically.",
+      "role_removed": "{role} is no longer given automatically."
+    },
+    "feedback": {
+      "suggestions": "suggestions",
+      "bugs": "bug reports",
+      "set": "Channel for {type}: {channel}.",
+      "unset": "{type} are disabled.",
+      "dm": "DM on decision: **{state}**."
+    }
+  },
+  "welcome": {
+    "default_welcome": "Welcome {user} to **{server}**! You are member number **{memberCount}**. 🎉",
+    "default_leave": "**{user.tag}** left **{server}**. We now have {memberCount} members.",
+    "title_welcome": "Welcome to {server}!",
+    "title_leave": "Goodbye!",
+    "footer": "Members: {count}"
+  },
+  "minigames": {
+    "names": {
+      "counting": "🔢 Counting",
+      "guessNumber": "🎯 Guess the number",
+      "guessFlag": "🏳️ Guess the flag",
+      "wordSnake": "🐍 Word snake"
+    },
+    "rules": {
+      "counting": "Count up in turns, one number per message. You cannot count twice in a row. Wrong numbers are deleted immediately, so the count can never break. ✅ = correct!",
+      "guessNumber": "Guess the number! ⬆️ = higher, ⬇️ = lower, ✅ = correct. The winner gets coins.",
+      "guessFlag": "Type the name of the country of the flag. ✅ = correct, ❌ = wrong. The winner gets coins.",
+      "wordSnake": "Type a word that starts with the last letter of the previous word. No repeats and not twice in a row."
+    },
+    "counting": {
+      "twice": "{user}, you cannot count twice in a row!",
+      "milestone": "🎉 Reached **{number}**! {user} gets **{reward}**.",
+      "deleted": "The last number (by {user}) was deleted. The count is **{number}**, the next number is **{next}**."
+    },
+    "number": {
+      "title": "🎯 Guess the number",
+      "start": "I am thinking of a number between **1** and **{max}**. Start guessing!",
+      "win": "{user} guessed **{number}** in {attempts} attempt(s) and wins **{reward}**!"
+    },
+    "flag": {
+      "title": "🏳️ Which country is this?",
+      "start": "Type the name of the country.",
+      "footer": "Answers in English or Dutch are accepted.",
+      "win": "{user} got it right: **{country}**! +**{reward}**"
+    },
+    "snake": {
+      "invalid": "{user}, only one word with letters (2-30 characters).",
+      "twice": "{user}, wait for someone else!",
+      "wrong_letter": "{user}, the word must start with **{letter}**.",
+      "used": "{user}, that word has already been used."
+    }
+  },
+  "tickets": {
+    "busy": {
+      "0": "🟢 Quiet — fast response expected",
+      "1": "🟡 Normal",
+      "2": "🟠 Busy — response may take a while",
+      "3": "🔴 Very busy — please be patient"
+    },
+    "panel": {
+      "title": "🎫 Support",
+      "description": "Choose the category below that best fits your question. A private channel will be created for you.",
+      "placeholder": "Choose a ticket category…",
+      "option_desc": "Open a ticket",
+      "label": "Panel",
+      "staff": "Staff",
+      "category": "Category",
+      "busy": "Activity",
+      "open": "Open",
+      "created": "Panel **{name}** created (`{id}`). Use `/ticket send` to post the message.",
+      "updated": "Panel **{name}** updated.",
+      "deleted": "Panel **{name}** deleted.",
+      "list_title": "Ticket panels",
+      "none": "There are no panels yet. Create one with `/ticket panel create`.",
+      "sent": "Ticket message posted in {channel}."
+    },
+    "priority": {
+      "label": "Priority",
+      "placeholder": "Choose a priority…",
+      "choose": "How urgent is your question?",
+      "low": "Low",
+      "medium": "Normal",
+      "high": "High",
+      "urgent": "Urgent",
+      "low_desc": "No rush",
+      "medium_desc": "Regular question",
+      "high_desc": "Important issue",
+      "urgent_desc": "Need help right away",
+      "changed": "Priority changed to **{priority}** by {user}."
+    },
+    "modal": {
+      "title": "Ticket: {panel}",
+      "subject": "How can we help you?"
+    },
+    "opened": {
+      "title": "Ticket #{number} • {panel}",
+      "description": "Hi {user}! Please describe your question as clearly as possible, staff will help you as soon as they can.",
+      "footer": "Use the buttons below to manage this ticket."
+    },
+    "buttons": {
+      "close": "Close",
+      "claim": "Claim",
+      "transcript": "Transcript"
+    },
+    "close_modal": {
+      "title": "Close ticket"
+    },
+    "transcript": {
+      "title": "Ticket #{number}",
+      "meta": "Ticket #{number} • {count} messages",
+      "generated": "Transcript generated on {date}",
+      "ready": "Here is the transcript."
+    },
+    "dm": {
+      "title": "Your ticket #{number} in {server} has been closed",
+      "body": "Reason: {reason}\nThe transcript is attached."
+    },
+    "errors": {
+      "panel_missing": "That panel no longer exists.",
+      "already_open": "You already have an open ticket: {channel}",
+      "bot_perms": "I need the \"Manage Channels\" and \"Manage Roles\" permissions.",
+      "not_ticket": "This is not an open ticket.",
+      "no_permission": "Only the creator or staff can close this ticket.",
+      "staff_only": "Only staff can do this.",
+      "panel_limit": "Maximum 25 panels per server."
+    },
+    "topic": "Ticket by {user} • {panel} • {subject}",
+    "subject": "Subject",
+    "created": "Your ticket has been created: {channel}",
+    "creating": "Creating ticket…",
+    "closing": "This ticket will be deleted in 5 seconds.",
+    "generating": "Generating transcript and closing the ticket…",
+    "claimed": "🙋 {user} claimed this ticket.",
+    "already_claimed": "This ticket has already been claimed by {user}.",
+    "claimed_by": "Claimed by",
+    "closed_by": "Closed by",
+    "opened_at": "Opened",
+    "logchannel_set": "Ticket logs and transcripts go to {channel}.",
+    "user_added": "{user} has been added to the ticket.",
+    "user_removed": "{user} has been removed from the ticket.",
+    "renamed": "Ticket renamed to `{name}`."
+  },
+  "applications": {
+    "accept": "Accept",
+    "reject": "Reject",
+    "continue": "Continue",
+    "open": "🟢 Open",
+    "closed": "🔴 Closed",
+    "created": "Form **{name}** created. Add questions with `/application question`.",
+    "deleted": "Form **{name}** deleted.",
+    "opened": "Form **{name}** is now open.",
+    "closed_now": "Form **{name}** is now closed.",
+    "question_added": "Question added ({count} in total).",
+    "question_removed": "Question removed.",
+    "questions": "Questions",
+    "log_channel": "Application log",
+    "default_log": "Default (server setting)",
+    "logchannel_set": "Applications go to {channel}.",
+    "panel_title": "📝 Apply",
+    "panel_text": "Want to join our team? Click a button below to apply.",
+    "panel_sent": "Application message posted in {channel}.",
+    "next_step": "Part saved! Click **Continue** for part {step} of {total}.",
+    "submitted": "Your application for **{form}** has been sent! You will get a DM with the result.",
+    "reviewed": "Application {status}.",
+    "role_given": "Role {role} has been given.",
+    "role_failed": "⚠️ The role could not be given (permissions?).",
+    "dm_failed": "⚠️ The user could not receive a DM.",
+    "log": {
+      "title": "Application: {form}",
+      "submitted": "Submitted"
+    },
+    "status": {
+      "pending": "⏳ Pending",
+      "accepted": "✅ Accepted",
+      "rejected": "❌ Rejected"
+    },
+    "dm": {
+      "accepted_title": "✅ Application accepted: {form}",
+      "accepted_body": "Congratulations! Your application in **{server}** has been accepted.",
+      "rejected_title": "❌ Application rejected: {form}",
+      "rejected_body": "Unfortunately your application in **{server}** has been rejected."
+    },
+    "errors": {
+      "not_found": "That form does not exist (or has no questions yet).",
+      "closed": "This form is currently closed.",
+      "pending": "You already have a pending application.",
+      "has_role": "You already have this role.",
+      "no_log": "No application log has been set. Please tell the staff.",
+      "already_reviewed": "This application has already been reviewed.",
+      "limit": "Maximum 25 forms.",
+      "none": "There are no forms yet.",
+      "question_limit": "Maximum 15 questions per form.",
+      "question_missing": "That question does not exist."
+    }
+  },
+  "feedback": {
+    "field_title": "Title",
+    "votes": "Votes",
+    "manage": "Manage",
+    "choose_status": "Choose the new status:",
+    "decide_title": "Change status",
+    "updated": "Status changed to {status}.",
+    "suggestion": {
+      "modal_title": "New suggestion",
+      "field_content": "Your suggestion",
+      "title": "Suggestion #{number}",
+      "not_setup": "Suggestions are not set up on this server.",
+      "sent": "Suggestion #{number} has been posted in {channel}!",
+      "dm_title": "Update on your suggestion #{number} in {server}"
+    },
+    "bug": {
+      "modal_title": "Report a bug",
+      "field_content": "What goes wrong?",
+      "field_steps": "Steps to reproduce",
+      "title": "Bug #{number}",
+      "not_setup": "Bug reports are not set up on this server.",
+      "sent": "Bug report #{number} has been posted in {channel}!",
+      "dm_title": "Update on your bug report #{number} in {server}"
+    },
+    "status": {
+      "open": "🔵 Open",
+      "approved": "✅ Approved",
+      "denied": "❌ Denied",
+      "considered": "🤔 Under consideration",
+      "implemented": "🚀 Implemented",
+      "confirmed": "⚠️ Confirmed",
+      "fixed": "✅ Fixed",
+      "invalid": "❌ Invalid",
+      "duplicate": "♻️ Duplicate"
+    }
+  },
+  "polls": {
+    "multiple": "Multiple choice",
+    "single": "Single choice",
+    "anonymous": "Anonymous",
+    "ended": "🔒 Ended",
+    "ends": "Ends {time}",
+    "no_end": "No end date",
+    "info": "Info",
+    "total": "{votes} vote(s) from {voters} person(s)",
+    "by": "Created by {user}",
+    "my_vote": "My vote",
+    "closed": "This poll is closed.",
+    "voted": "You voted for **{option}**.",
+    "vote_removed": "Your vote for **{option}** was removed.",
+    "your_votes": "Your vote(s):\n{list}",
+    "no_vote": "You have not voted yet.",
+    "not_found": "Poll not found.",
+    "ended_now": "The poll has ended.",
+    "invalid_options": "Provide 2 to 10 unique options, separated by `|`.",
+    "invalid_duration": "Invalid duration (min. 1 minute, max. 30 days)."
+  },
+  "economy": {
+    "wallet": "Wallet",
+    "bank": "Bank",
+    "networth": "Net worth",
+    "cooldown": "You have to wait a little longer: available again {time}.",
+    "not_enough": "You do not have enough money in your wallet.",
+    "not_enough_bank": "You do not have enough money in the bank.",
+    "invalid_amount": "Invalid amount.",
+    "bank_full": "Your bank is full. Buy a **Bank note** to raise your limit.",
+    "balance": {
+      "title": "Balance of {user}"
+    },
+    "daily": {
+      "claimed": "You claimed your daily **{amount}**! Wallet: {wallet}"
+    },
+    "weekly": {
+      "claimed": "You claimed your weekly **{amount}**! Wallet: {wallet}"
+    },
+    "work": {
+      "title": "Work",
+      "jobs": [
+        "You worked a shift as a barista and earned **{amount}**.",
+        "You delivered packages and got **{amount}**.",
+        "You fixed a bug for a client and earned **{amount}**.",
+        "You mowed the neighbours' lawn: **{amount}**.",
+        "You worked a day at the supermarket and earned **{amount}**.",
+        "You built a website and got **{amount}**.",
+        "You tutored maths and earned **{amount}**.",
+        "You streamed for a few hours and got **{amount}** in donations."
+      ]
+    },
+    "crime": {
+      "title": "Crime",
+      "success": [
+        "You robbed a jewellery store and escaped with **{amount}**!",
+        "You hacked a casino and grabbed **{amount}**.",
+        "You sold fake watches for **{amount}**."
+      ],
+      "fail": [
+        "The police caught you! You were fined **{amount}**.",
+        "The alarm went off. You lost **{amount}** while fleeing."
+      ]
+    },
+    "rob": {
+      "invalid": "You cannot rob that person.",
+      "too_poor": "That person has less than {amount} on them. Not worth it.",
+      "padlock": "🔒 {user} had a padlock! Your robbery failed (the padlock broke).",
+      "fail": "You were caught by {user} and had to pay **{amount}**!",
+      "escaped": "{user} escaped just in time.",
+      "success": "You stole **{amount}** from {user}! 🦹",
+      "dm": "🚨 {user} stole **{amount}** from you in **{server}**!"
+    },
+    "beg": {
+      "fail": [
+        "Nobody gave you anything. 😢",
+        "A passer-by ignored you completely.",
+        "You only got an old piece of gum."
+      ],
+      "success": [
+        "A kind stranger gave you **{amount}**.",
+        "Someone felt sorry for you and gave you **{amount}**."
+      ]
+    },
+    "pay": {
+      "invalid": "You cannot give money to yourself or a bot.",
+      "success": "You gave **{amount}** to {user}."
+    },
+    "deposit": {
+      "success": "Deposited **{amount}**. Bank: {bank}"
+    },
+    "withdraw": {
+      "success": "Withdrew **{amount}**. Wallet: {wallet}"
+    },
+    "leaderboard": {
+      "title": "Leaderboard • {type}",
+      "types": {
+        "money": "Net worth",
+        "level": "Level",
+        "fish": "Fish caught",
+        "counting": "Numbers counted"
+      }
+    },
+    "shop": {
+      "title": "Shop",
+      "footer": "Buy with /buy item:<id> • Sell with /sell",
+      "unknown": "That item does not exist or is not for sale.",
+      "level": "You need to be at least level {level}.",
+      "owned": "You already own this item (and can only have one).",
+      "bought": "You bought **{qty}× {item}** for **{cost}**.",
+      "auto_equipped": "✅ Equipped automatically.",
+      "cats": {
+        "rods": "🎣 Fishing",
+        "gear": "⚔️ Gear",
+        "items": "🎒 Items"
+      }
+    },
+    "sell": {
+      "all_fish": "You sold **{count}** fish for **{amount}**.",
+      "all_fish_option": "🐟 Sell all fish",
+      "nothing": "You have nothing to sell.",
+      "not_owned": "You do not have (enough of) this item.",
+      "not_sellable": "This item cannot be sold.",
+      "success": "You sold **{qty}× {item}** for **{amount}**."
+    },
+    "inventory": {
+      "title": "Inventory of {user}",
+      "items": "Items",
+      "catches": "Catches",
+      "equipped": "Equipped"
+    },
+    "slots": {
+      "rod": "Rod",
+      "weapon": "Weapon",
+      "armor": "Armor",
+      "win": "You won **{amount}** (x{mult})!",
+      "lose": "You lost **{amount}**."
+    },
+    "fish": {
+      "title": "Fishing",
+      "no_rod": "You have no rod equipped. Buy one in the `/shop`.",
+      "caught": "You caught a {fish}!\nRarity: {rarity} • Value: **{price}**",
+      "used_bait": "Used {bait}"
+    },
+    "use": {
+      "equipped": "{item} equipped.",
+      "healed": "Used {item}. HP: **{hp}/{max}**",
+      "bank": "Your bank limit is now **{limit}**.",
+      "treasure": "🗺️ You followed the treasure map and found **{amount}**!",
+      "passive": "{item} works automatically, you do not need to use it."
+    },
+    "coinflip": {
+      "heads": "Heads",
+      "tails": "Tails",
+      "win": "It was **{result}**! You win **{amount}**.",
+      "lose": "It was **{result}**. You lose **{amount}**."
+    },
+    "dice": {
+      "you": "You",
+      "bot": "Bot",
+      "win": "You win **{amount}**!",
+      "lose": "You lose **{amount}**.",
+      "draw": "Draw, you get your bet back."
+    },
+    "blackjack": {
+      "you": "Your hand",
+      "dealer": "Dealer",
+      "bet": "Bet",
+      "hit": "Hit",
+      "stand": "Stand",
+      "double": "Double",
+      "running": "You already have a game running.",
+      "win": "You win **{amount}**!",
+      "dealer_bust": "The dealer busts! You win **{amount}**!",
+      "blackjack": "Blackjack! You win **{amount}**!",
+      "push": "Push. You get **{amount}** back.",
+      "lose": "The dealer wins.",
+      "bust": "Bust! You went over 21."
+    },
+    "admin": {
+      "given": "Gave **{amount}** to {user}. Wallet: {wallet}",
+      "taken": "Took **{amount}** from {user}.",
+      "reset": "The profile of {user} has been reset."
+    }
+  },
+  "items": {
+    "rod_basic": {
+      "name": "Basic rod",
+      "desc": "A simple rod to get started."
+    },
+    "rod_carbon": {
+      "name": "Carbon rod",
+      "desc": "Light and strong: better odds for rare fish."
+    },
+    "rod_pro": {
+      "name": "Pro rod",
+      "desc": "For real anglers. Much better odds."
+    },
+    "rod_legendary": {
+      "name": "Trident of Poseidon",
+      "desc": "Legendary rod with the best odds."
+    },
+    "bait": {
+      "name": "Bait",
+      "desc": "Slightly better odds for a good catch (single use)."
+    },
+    "golden_bait": {
+      "name": "Golden bait",
+      "desc": "Much better odds for rare fish (single use)."
+    },
+    "sword_wood": {
+      "name": "Wooden sword",
+      "desc": "+5 attack."
+    },
+    "sword_iron": {
+      "name": "Iron sword",
+      "desc": "+12 attack."
+    },
+    "sword_diamond": {
+      "name": "Diamond sword",
+      "desc": "+25 attack."
+    },
+    "armor_leather": {
+      "name": "Leather armor",
+      "desc": "+4 defense."
+    },
+    "armor_iron": {
+      "name": "Iron armor",
+      "desc": "+10 defense."
+    },
+    "armor_diamond": {
+      "name": "Diamond armor",
+      "desc": "+20 defense."
+    },
+    "potion_small": {
+      "name": "Small potion",
+      "desc": "Heals 40 HP."
+    },
+    "potion_large": {
+      "name": "Large potion",
+      "desc": "Heals 120 HP."
+    },
+    "padlock": {
+      "name": "Padlock",
+      "desc": "Protects you once against /rob."
+    },
+    "bank_note": {
+      "name": "Bank note",
+      "desc": "Raises your bank limit by 2,500."
+    },
+    "lucky_charm": {
+      "name": "Four-leaf clover",
+      "desc": "Lower chance of getting caught with /crime."
+    },
+    "treasure_map": {
+      "name": "Treasure map",
+      "desc": "Use it to find a treasure."
+    },
+    "monster_fang": {
+      "name": "Monster fang",
+      "desc": "Loot from monsters. Sellable."
+    },
+    "slime_gel": {
+      "name": "Slime gel",
+      "desc": "Sticky. Sellable."
+    },
+    "dragon_scale": {
+      "name": "Dragon scale",
+      "desc": "Very rare and valuable."
+    }
+  },
+  "fish": {
+    "old_boot": "Old boot",
+    "seaweed": "Seaweed",
+    "tin_can": "Tin can",
+    "herring": "Herring",
+    "perch": "Perch",
+    "carp": "Carp",
+    "trout": "Trout",
+    "salmon": "Salmon",
+    "pike": "Pike",
+    "tuna": "Tuna",
+    "swordfish": "Swordfish",
+    "pufferfish": "Pufferfish",
+    "octopus": "Octopus",
+    "shark": "Shark",
+    "golden_koi": "Golden koi",
+    "whale": "Whale",
+    "kraken": "Kraken"
+  },
+  "rarities": {
+    "junk": "Junk",
+    "common": "Common",
+    "uncommon": "Uncommon",
+    "rare": "Rare",
+    "epic": "Epic",
+    "legendary": "Legendary",
+    "mythic": "Mythic"
+  },
+  "monsters": {
+    "slime": "Slime",
+    "rat": "Giant rat",
+    "goblin": "Goblin",
+    "wolf": "Wolf",
+    "skeleton": "Skeleton",
+    "orc": "Orc",
+    "troll": "Troll",
+    "dragon": "Dragon"
+  },
+  "rpg": {
+    "level": "Level",
+    "stats": "Stats",
+    "record": "Record",
+    "wins": "Wins",
+    "losses": "Losses",
+    "level_up": "Level up! You are now level **{level}**.",
+    "full_hp": "Your HP is already full.",
+    "too_weak": "You are too weak (less than 20% HP). Heal first with `/heal` or a potion.",
+    "stat_names": {
+      "atk": "Attack",
+      "def": "Defense",
+      "hp": "Max HP"
+    },
+    "profile": {
+      "title": "RPG profile of {user}"
+    },
+    "adventure": {
+      "title": "Adventure",
+      "coins": "You found a lost pouch with **{coins}**.",
+      "item": "You found {item} along the path.",
+      "trap": "You walked into a trap and lost **{hp} HP**, but still found **{coins}**.",
+      "treasure": "You discovered a hidden treasure chest with **{coins}**!",
+      "map": "A mysterious traveller gave you a {item}!"
+    },
+    "fight": {
+      "title": "Fight against {monster}",
+      "log": "Battle log",
+      "attack": "Attack",
+      "defend": "Defend",
+      "potion": "Potion",
+      "flee": "Flee",
+      "appears": "A wild **{monster}** appears!",
+      "you_hit": "You hit **{monster}** for **{dmg}** damage.",
+      "monster_hits": "**{monster}** hits you for **{dmg}** damage.",
+      "defending": "You brace yourself.",
+      "healed": "You heal **{hp} HP**.",
+      "no_potion": "You have no potions.",
+      "flee_fail": "Failed to flee!",
+      "fled": "You fled.",
+      "won": "Victory! +**{coins}** and +**{xp} XP**.",
+      "lost": "You were defeated and lost **{coins}**.",
+      "running": "You are already in a fight."
+    },
+    "heal": {
+      "done": "The doctor healed you to **{hp} HP** for **{cost}**.",
+      "too_expensive": "Healing costs **{cost}**, you do not have that."
+    },
+    "train": {
+      "done": "**{stat}** is now **{value}** (cost: {cost}).",
+      "too_expensive": "Training costs **{cost}**, you do not have that."
+    }
+  },
+  "fun": {
+    "next": "Next",
+    "animals": {
+      "dog": "🐶 Dog",
+      "cat": "🐱 Cat",
+      "fox": "🦊 Fox",
+      "duck": "🦆 Duck",
+      "panda": "🐼 Panda",
+      "red_panda": "🦝 Red panda",
+      "koala": "🐨 Koala",
+      "bird": "🐦 Bird",
+      "raccoon": "🦝 Raccoon",
+      "kangaroo": "🦘 Kangaroo",
+      "whale": "🐋 Whale"
+    },
+    "8ball": {
+      "question": "Question",
+      "answer": "Answer",
+      "answers": [
+        "It is certain.",
+        "Absolutely.",
+        "Without a doubt.",
+        "Yes.",
+        "Most likely.",
+        "Outlook good.",
+        "Ask again later.",
+        "Cannot predict now.",
+        "Concentrate and ask again.",
+        "Don't count on it.",
+        "No.",
+        "My sources say no.",
+        "Very doubtful."
+      ]
+    },
+    "roll": "🎲 You rolled **{result}** (1-{max}).",
+    "image": {
+      "invalid": "Upload an image (max. 8 MB).",
+      "too_large": "The image is too large (max. 8 MB).",
+      "failed": "The image could not be processed.",
+      "effects": {
+        "deepfry": "Deep fried",
+        "blur": "Blurred",
+        "invert": "Inverted colors",
+        "greyscale": "Greyscale",
+        "sepia": "Sepia",
+        "pixelate": "Pixelated",
+        "jpeg": "Extra JPEG",
+        "posterize": "Posterized",
+        "emboss": "Emboss",
+        "edges": "Edges",
+        "sharpen": "Sharpened",
+        "mirror": "Mirrored",
+        "flip": "Flipped",
+        "rotate": "Rotated",
+        "fisheye": "Fisheye",
+        "bright": "Bright",
+        "dark": "Dark",
+        "saturate": "Saturated",
+        "hue": "Hue shift",
+        "wasted": "Wasted"
+      }
+    }
+  },
+  "utility": {
+    "echo": {
+      "sent": "Message sent in {channel}."
+    },
+    "embed": {
+      "modal_title": "Create embed",
+      "title": "Title",
+      "description": "Text",
+      "color": "Color (hex, e.g. #5865F2)",
+      "image": "Image URL",
+      "footer": "Footer",
+      "invalid_image": "The image must be a valid http(s) link."
+    }
+  },
+  "music": {
+    "now_playing": "🎶 Now playing",
+    "requested_by": "Requested by {user}",
+    "added": "Added: **{title}** — {author} (`{duration}`) • position {position}",
+    "added_playlist": "Added **{count}** tracks from **{name}**.",
+    "no_results": "No results found.",
+    "spotify_failed": "Could not read this Spotify link.",
+    "queue_full": "The queue is full (max. {max}).",
+    "skipped": "⏭️ Skipped.",
+    "skipped_last": "⏹️ Skipped the last track, the queue is empty.",
+    "stopped": "⏹️ Stopped and left the channel.",
+    "paused": "⏸️ Paused.",
+    "resumed": "▶️ Resumed.",
+    "already_paused": "Already paused.",
+    "not_paused": "Not paused.",
+    "shuffled": "🔀 Queue shuffled.",
+    "queue_too_small": "Not enough tracks to shuffle.",
+    "volume": "🔊 Volume: **{volume}%**",
+    "loop": "🔁 Loop: **{mode}**",
+    "loop_modes": {
+      "off": "off",
+      "track": "track",
+      "queue": "queue"
+    },
+    "invalid_position": "Invalid position.",
+    "removed": "Removed: **{title}**",
+    "nothing_playing": "Nothing is playing.",
+    "queue_title": "📜 Queue",
+    "up_next": "Up next ({count})",
+    "queue_empty": "The queue is empty.",
+    "queue_footer": "Page {page}/{pages} • Total {duration} • Loop: {loop}",
+    "errors": {
+      "disabled": "Music is disabled on this bot.",
+      "no_node": "The music server is currently unreachable.",
+      "not_in_voice": "You need to be in a voice channel.",
+      "no_player": "No music is playing.",
+      "other_channel": "You need to be in the same voice channel as me.",
+      "no_voice_perms": "I cannot connect or speak in your voice channel."
+    }
+  },
+  "radio": {
+    "station": "Station",
+    "info": "Info",
+    "playing": "Now playing in {channel}.",
+    "247_on": "🔁 24/7 mode is on: I will stay in this channel, even after a restart.",
+    "stopped": "📻 Radio stopped.",
+    "not_found": "Station not found.",
+    "need_manage": "You need the \"Manage Server\" permission for 24/7.",
+    "errors": {
+      "NO_VOICE_PERMS": "I cannot connect or speak in that channel.",
+      "STREAM_FAILED": "This stream could not be loaded. Try another station.",
+      "GENERIC": "The radio could not be started."
+    }
+  },
+  "partners": {
+    "title": "🤝 Partner: {name}",
+    "footer": "Posted automatically • every {minutes} min",
+    "modal_title": "Partner message",
+    "modal_content": "Text of the promotion message",
+    "modal_image": "Image URL (optional, https)",
+    "limit": "Maximum number of partner messages reached.",
+    "exists": "A partner message with that name already exists.",
+    "invalid_interval": "Invalid interval (minimum {min}, maximum 30 days).",
+    "not_found": "Partner message not found.",
+    "list_title": "Partner messages",
+    "next": "Next",
+    "created": "Partner message **{name}** is active. First post: {time}.",
+    "updated": "Partner message **{name}** updated.",
+    "enabled": "**{name}** is on.",
+    "disabled": "**{name}** is off.",
+    "sent": "Posted in {channel}.",
+    "removed": "Partner message **{name}** removed."
+  },
+  "monitoring": {
+    "up_title": "{name} is back online",
+    "down_title": "{name} is offline",
+    "up_body": "**{name}** is reachable again.",
+    "down_body": "**{name}** is no longer responding.",
+    "target": "Target",
+    "latency": "Response time",
+    "error": "Error",
+    "downtime": "Was offline for",
+    "uptime": "Uptime",
+    "online": "🟢 Online",
+    "offline": "🔴 Offline",
+    "pending": "not checked yet",
+    "since": "since {time}",
+    "none": "There are no monitors yet.",
+    "private": "Internal/private addresses cannot be monitored.",
+    "panel": {
+      "title": "📡 Status",
+      "footer": "{up}/{total} online • updated {time}"
+    },
+    "limit": "Maximum number of monitors reached.",
+    "invalid_interval": "Invalid interval (minimum {min}, maximum 24 hours).",
+    "invalid_target": "Invalid address.",
+    "tcp_port": "For TCP, provide a port, e.g. `host.com:22`.",
+    "exists": "A monitor with that name already exists.",
+    "added": "Monitor **{name}** added. First check: {status} • interval {interval}.",
+    "not_found": "Monitor not found.",
+    "removed": "Monitor **{name}** removed.",
+    "paused": "**{name}** is paused.",
+    "resumed": "**{name}** is resumed.",
+    "list_title": "Monitors",
+    "panel_sent": "Status panel posted in {channel}. It updates automatically."
+  },
+  "games": {
+    "roblox": {
+      "open_profile": "Open profile",
+      "open_game": "Open game",
+      "user_not_found": "Roblox user not found.",
+      "game_not_found": "Game not found.",
+      "created": "Created",
+      "social": "Social",
+      "friends": "Friends",
+      "followers": "Followers",
+      "following": "Following",
+      "groups": "Groups",
+      "banned": "Banned",
+      "presence": {
+        "offline": "⚫ Offline",
+        "online": "🟢 Online",
+        "in_game": "🎮 In a game",
+        "in_studio": "🛠️ In Studio",
+        "invisible": "⚫ Invisible"
+      },
+      "avatar_title": "Avatar of {id}",
+      "wearing": "Wearing ({count})",
+      "inventory_private": "This player's inventory is private.",
+      "limiteds_title": "Limiteds ({count})",
+      "total_rap": "Total RAP",
+      "inventory_title": "Inventory: {category}",
+      "groups_title": "Groups ({count})",
+      "members": "members",
+      "badges_title": "Recent badges",
+      "creator": "Creator",
+      "stats": "Statistics",
+      "playing": "playing",
+      "details": "Details",
+      "max_players": "Max players",
+      "genre": "Genre",
+      "updated": "Updated"
+    },
+    "minecraft": {
+      "players": "Players",
+      "version": "Version",
+      "edition": "Edition",
+      "offline": "🔴 `{address}` is offline or unreachable.",
+      "player_not_found": "Minecraft player not found.",
+      "skin_title": "Skin of {name}",
+      "model": "Model",
+      "cape": "Cape",
+      "download_skin": "Download skin"
+    }
+  }
+}

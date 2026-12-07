@@ -1,0 +1,1373 @@
+{
+  "_meta": {
+    "name": "Nederlands",
+    "discordLocales": [
+      "nl"
+    ]
+  },
+  "time": {
+    "d": "d",
+    "h": "u",
+    "m": "m",
+    "s": "s"
+  },
+  "categories": {
+    "info": {
+      "name": "Informatie",
+      "emoji": "ℹ️"
+    },
+    "moderation": {
+      "name": "Moderatie",
+      "emoji": "🛡️"
+    },
+    "config": {
+      "name": "Beheer",
+      "emoji": "⚙️"
+    },
+    "tickets": {
+      "name": "Tickets",
+      "emoji": "🎫"
+    },
+    "community": {
+      "name": "Community",
+      "emoji": "💬"
+    },
+    "economy": {
+      "name": "Economie",
+      "emoji": "💰"
+    },
+    "rpg": {
+      "name": "RPG",
+      "emoji": "⚔️"
+    },
+    "fun": {
+      "name": "Fun & afbeeldingen",
+      "emoji": "🎉"
+    },
+    "utility": {
+      "name": "Hulpmiddelen",
+      "emoji": "🧰"
+    },
+    "music": {
+      "name": "Muziek",
+      "emoji": "🎵"
+    },
+    "radio": {
+      "name": "Radio",
+      "emoji": "📻"
+    },
+    "partners": {
+      "name": "Partners",
+      "emoji": "🤝"
+    },
+    "monitoring": {
+      "name": "Monitoring",
+      "emoji": "📡"
+    },
+    "games": {
+      "name": "Game-integratie",
+      "emoji": "🎮"
+    }
+  },
+  "common": {
+    "attachments": "Bijlagen",
+    "author": "Auteur",
+    "category": "Categorie",
+    "channel": "Kanaal",
+    "content": "Inhoud",
+    "disabled": "Uitgeschakeld",
+    "enabled": "Ingeschakeld",
+    "duration": "Duur",
+    "moderator": "Moderator",
+    "never": "Nooit",
+    "no": "Nee",
+    "yes": "Ja",
+    "no_reason": "Geen reden opgegeven",
+    "none": "Geen",
+    "not_set": "Niet ingesteld",
+    "reason": "Reden",
+    "result": "Resultaat",
+    "role": "Rol",
+    "roles": "Rollen",
+    "status": "Status",
+    "type": "Type",
+    "unknown": "Onbekend",
+    "user": "Gebruiker"
+  },
+  "errors": {
+    "api": "De externe dienst reageert niet of gaf een fout. Probeer het later opnieuw.",
+    "bot_cant_send": "Ik kan geen berichten sturen in {channel}. Controleer mijn rechten.",
+    "bot_permissions": "Ik mis de volgende rechten: **{perms}**",
+    "user_permissions": "Je hebt de volgende rechten nodig: **{perms}**",
+    "cooldown": "Rustig aan! Je kunt dit command weer gebruiken {time}.",
+    "expired": "Deze interactie is verlopen. Probeer het opnieuw.",
+    "generic": "Er ging iets mis bij het uitvoeren. De fout is gelogd.",
+    "guild_only": "Dit command werkt alleen in een server.",
+    "is_bot": "Dat kan niet bij een bot.",
+    "no_permission": "Je hebt hier geen toestemming voor.",
+    "not_member": "Die gebruiker is geen lid van deze server.",
+    "not_your_game": "Dit is niet jouw spel.",
+    "owner_only": "Alleen de eigenaar van de bot kan dit gebruiken.",
+    "rate_limited": "Te veel verzoeken bij de externe dienst. Probeer het zo opnieuw.",
+    "role_too_high": "Die rol staat boven mijn hoogste rol.",
+    "self": "Je kunt dit niet op jezelf toepassen.",
+    "owner": "Je kunt de eigenaar van de server niet modereren.",
+    "bot_self": "Je kunt mij niet modereren met mijn eigen commands.",
+    "hierarchy_user": "Die gebruiker heeft een gelijke of hogere rol dan jij.",
+    "hierarchy_bot": "Die gebruiker heeft een gelijke of hogere rol dan ik."
+  },
+  "permissions": {
+    "Administrator": "Beheerder",
+    "BanMembers": "Leden verbannen",
+    "KickMembers": "Leden verwijderen",
+    "ModerateMembers": "Leden time-outen",
+    "ManageGuild": "Server beheren",
+    "ManageMessages": "Berichten beheren",
+    "ManageChannels": "Kanalen beheren",
+    "ManageRoles": "Rollen beheren",
+    "ManageNicknames": "Bijnamen beheren",
+    "ReadMessageHistory": "Berichtgeschiedenis lezen",
+    "ViewAuditLog": "Auditlog bekijken",
+    "SendMessages": "Berichten sturen",
+    "Connect": "Verbinden",
+    "Speak": "Spreken"
+  },
+  "channelTypes": {
+    "0": "Tekst",
+    "2": "Spraak",
+    "4": "Categorie",
+    "5": "Aankondiging",
+    "10": "Thread",
+    "11": "Thread",
+    "12": "Privé-thread",
+    "13": "Podium",
+    "15": "Forum",
+    "16": "Media"
+  },
+  "commandDescriptions": {},
+  "help": {
+    "title": "{name} — Help",
+    "placeholder": "Kies een categorie…",
+    "home": "Start",
+    "categories": "Categorieën",
+    "count": "{count} commands",
+    "category": "Categorie",
+    "cooldown": "Cooldown",
+    "permissions": "Rechten",
+    "description": "Ik heb **{count}** commands. Kies hieronder een categorie om ze te bekijken.\nGebruik `/help command:<naam>` voor details.",
+    "footer": "Deze lijst wordt automatisch opgebouwd uit de command-mappen.",
+    "not_found": "Dat command bestaat niet."
+  },
+  "info": {
+    "shard": "Shard",
+    "ping": {
+      "ws": "WebSocket",
+      "roundtrip": "Roundtrip",
+      "database": "Database"
+    },
+    "avatar": {
+      "title": "Avatar van {user}"
+    },
+    "botinfo": {
+      "title": "{name} — Botinfo",
+      "general": "Algemeen",
+      "servers": "Servers",
+      "users": "Gebruikers",
+      "commands": "Commands",
+      "categories": "categorieën",
+      "uptime": "Uptime",
+      "players": "Muziekspelers actief",
+      "sharding": "Sharding",
+      "this_shard": "Deze shard",
+      "shards_online": "Shards online",
+      "machine": "Machine",
+      "per_shard": "Servers per shard",
+      "system": "Systeem",
+      "ram_process": "RAM (deze shard)",
+      "ram_total": "RAM (alle shards)",
+      "ram_system": "RAM (systeem)",
+      "platform": "Platform",
+      "shard_list": "Shards",
+      "footer": "Bot-ID: {id}"
+    },
+    "serverinfo": {
+      "general": "Algemeen",
+      "owner": "Eigenaar",
+      "created": "Aangemaakt",
+      "verification": "Verificatieniveau",
+      "locale": "Taal",
+      "members": "Leden",
+      "total": "Totaal",
+      "channels": "Kanalen",
+      "other": "Overig",
+      "features": "Functies"
+    },
+    "userinfo": {
+      "account": "Account",
+      "username": "Gebruikersnaam",
+      "created": "Aangemaakt",
+      "badges": "Badges",
+      "member": "Lid",
+      "joined": "Lid sinds",
+      "nickname": "Bijnaam",
+      "booster": "Booster sinds",
+      "timeout_until": "Time-out tot",
+      "warnings": "Actieve waarschuwingen",
+      "not_member": "Geen lid van deze server."
+    }
+  },
+  "mod": {
+    "types": {
+      "ban": "Ban",
+      "unban": "Unban",
+      "kick": "Kick",
+      "timeout": "Time-out",
+      "mute": "Mute",
+      "untimeout": "Time-out opgeheven",
+      "warn": "Waarschuwing"
+    },
+    "dm": {
+      "title": "Je hebt een {type} gekregen",
+      "body": "Server: **{server}**\nReden: {reason}"
+    },
+    "dm_failed": "De gebruiker kon geen DM ontvangen.",
+    "ban": {
+      "success": "**{user}** is verbannen. (case #{case})",
+      "already": "Die gebruiker is al verbannen."
+    },
+    "unban": {
+      "success": "**{user}** is ontbannen. (case #{case})",
+      "not_banned": "Die gebruiker is niet verbannen."
+    },
+    "kick": {
+      "success": "**{user}** is uit de server verwijderd. (case #{case})"
+    },
+    "timeout": {
+      "success": "**{user}** heeft een time-out van **{duration}**. (case #{case})",
+      "invalid_duration": "Ongeldige duur. Gebruik bijv. `10m`, `1h`, `2d` (min. 5s, max. 28d).",
+      "admin": "Beheerders kunnen geen time-out krijgen."
+    },
+    "untimeout": {
+      "success": "De time-out van **{user}** is opgeheven. (case #{case})",
+      "not_timed_out": "Die gebruiker heeft geen time-out."
+    },
+    "warn": {
+      "success": "**{user}** is gewaarschuwd. (case #{case}, {total} actieve waarschuwing(en))"
+    },
+    "warnings": {
+      "title": "Waarschuwingen van {user} ({count})",
+      "history_title": "Geschiedenis van {user} ({count})",
+      "none": "Geen waarschuwingen.",
+      "not_found": "Geen actieve waarschuwing met dat case-nummer.",
+      "removed": "Waarschuwing #{case} is verwijderd.",
+      "cleared": "{count} waarschuwing(en) van **{user}** gewist."
+    },
+    "purge": {
+      "success": "**{count}** bericht(en) verwijderd. Berichten ouder dan 14 dagen kunnen niet in bulk verwijderd worden."
+    },
+    "lock": {
+      "success": "🔒 {channel} is vergrendeld.",
+      "notice": "🔒 Dit kanaal is vergrendeld door de staff."
+    },
+    "unlock": {
+      "success": "🔓 {channel} is ontgrendeld.",
+      "notice": "🔓 Dit kanaal is weer open."
+    },
+    "slowmode": {
+      "set": "Slowmode in {channel} staat op **{duration}**.",
+      "off": "Slowmode in {channel} staat uit.",
+      "invalid": "Ongeldige duur (max. 6 uur)."
+    },
+    "nick": {
+      "success": "Bijnaam van **{user}** is nu **{nick}**."
+    }
+  },
+  "logs": {
+    "types": {
+      "messages": "Berichten",
+      "members": "Leden",
+      "moderation": "Moderatie",
+      "roles": "Rollen",
+      "channels": "Kanalen",
+      "voice": "Spraak",
+      "server": "Server",
+      "invites": "Uitnodigingen",
+      "emojis": "Emoji",
+      "threads": "Threads",
+      "automod": "AutoMod",
+      "tickets": "Tickets"
+    },
+    "not_cached": "*Niet in cache (bericht was te oud)*",
+    "jump": "Naar bericht",
+    "before": "Voor",
+    "after": "Na",
+    "account_created": "Account aangemaakt",
+    "new_account": "Nieuw account (< 7 dagen)",
+    "member_count": "Aantal leden",
+    "joined": "Lid sinds",
+    "roles_added": "Rollen toegevoegd",
+    "roles_removed": "Rollen verwijderd",
+    "until": "Tot",
+    "code": "Code",
+    "max_uses": "Max. gebruik",
+    "expires": "Verloopt",
+    "perms_added": "Rechten toegevoegd",
+    "perms_removed": "Rechten verwijderd",
+    "permissions_changed": "Kanaalrechten zijn gewijzigd.",
+    "thread_archived": "📦 Gearchiveerd",
+    "thread_unarchived": "📤 Uit archief gehaald",
+    "thread_locked": "🔒 Vergrendeld",
+    "thread_unlocked": "🔓 Ontgrendeld",
+    "fields": {
+      "name": "Naam",
+      "topic": "Onderwerp",
+      "nsfw": "NSFW",
+      "slowmode": "Slowmode",
+      "category": "Categorie",
+      "bitrate": "Bitrate",
+      "user_limit": "Gebruikerslimiet",
+      "permissions": "Rechten",
+      "color": "Kleur",
+      "hoist": "Apart tonen",
+      "mentionable": "Vermeldbaar",
+      "icon": "Icoon",
+      "verification": "Verificatie",
+      "vanity": "Vanity-URL",
+      "owner": "Eigenaar",
+      "afk": "AFK-kanaal"
+    },
+    "moderation": {
+      "title": "Case #{id} • {type}"
+    },
+    "message_delete": {
+      "title": "🗑️ Bericht verwijderd"
+    },
+    "message_bulk": {
+      "title": "🧹 Berichten in bulk verwijderd",
+      "body": "**{count}** berichten verwijderd in {channel}. Zie bijlage."
+    },
+    "message_edit": {
+      "title": "✏️ Bericht bewerkt"
+    },
+    "member_join": {
+      "title": "📥 Lid gejoind"
+    },
+    "member_leave": {
+      "title": "📤 Lid vertrokken"
+    },
+    "member_kick": {
+      "title": "👢 Lid gekickt"
+    },
+    "member_roles": {
+      "title": "🎭 Rollen gewijzigd"
+    },
+    "member_nick": {
+      "title": "🏷️ Bijnaam gewijzigd"
+    },
+    "timeout_add": {
+      "title": "⏳ Time-out gegeven"
+    },
+    "timeout_remove": {
+      "title": "✅ Time-out opgeheven"
+    },
+    "boost": {
+      "title": "💎 Nieuwe boost",
+      "body": "{user} heeft de server geboost!"
+    },
+    "ban_add": {
+      "title": "🔨 Gebruiker verbannen"
+    },
+    "ban_remove": {
+      "title": "🔓 Ban opgeheven"
+    },
+    "channel_create": {
+      "title": "📁 Kanaal aangemaakt"
+    },
+    "channel_delete": {
+      "title": "🗑️ Kanaal verwijderd"
+    },
+    "channel_update": {
+      "title": "🛠️ Kanaal gewijzigd"
+    },
+    "role_create": {
+      "title": "➕ Rol aangemaakt"
+    },
+    "role_delete": {
+      "title": "➖ Rol verwijderd"
+    },
+    "role_update": {
+      "title": "🛠️ Rol gewijzigd"
+    },
+    "emoji_create": {
+      "title": "😀 Emoji toegevoegd"
+    },
+    "emoji_delete": {
+      "title": "🗑️ Emoji verwijderd"
+    },
+    "emoji_update": {
+      "title": "✏️ Emoji hernoemd"
+    },
+    "invite_create": {
+      "title": "🔗 Uitnodiging aangemaakt"
+    },
+    "invite_delete": {
+      "title": "🔗 Uitnodiging verwijderd"
+    },
+    "voice_join": {
+      "title": "🔊 Voicekanaal gejoind"
+    },
+    "voice_leave": {
+      "title": "🔇 Voicekanaal verlaten"
+    },
+    "voice_move": {
+      "title": "🔀 Van voicekanaal gewisseld"
+    },
+    "voice_server_mute": {
+      "title": "🔇 Server-mute"
+    },
+    "voice_server_unmute": {
+      "title": "🔊 Server-mute opgeheven"
+    },
+    "voice_server_deaf": {
+      "title": "🙉 Server-deafen"
+    },
+    "voice_server_undeaf": {
+      "title": "👂 Server-deafen opgeheven"
+    },
+    "thread_create": {
+      "title": "🧵 Thread aangemaakt"
+    },
+    "thread_delete": {
+      "title": "🗑️ Thread verwijderd"
+    },
+    "thread_update": {
+      "title": "🧵 Thread gewijzigd"
+    },
+    "guild_update": {
+      "title": "🏠 Server gewijzigd"
+    },
+    "automod": {
+      "title": "🤖 AutoMod-actie"
+    },
+    "purge": {
+      "title": "🧹 Purge",
+      "body": "**{count}** berichten verwijderd in {channel} door {user}."
+    },
+    "lock": {
+      "title": "🔒 Kanaal vergrendeld"
+    },
+    "unlock": {
+      "title": "🔓 Kanaal ontgrendeld"
+    },
+    "ticket_open": {
+      "title": "🎫 Ticket #{number} geopend"
+    },
+    "ticket_close": {
+      "title": "🔒 Ticket #{number} gesloten"
+    }
+  },
+  "automod": {
+    "action": "Actie",
+    "reason": "AutoMod: {reason}",
+    "notice": "{user}, je bericht is verwijderd ({reason}).",
+    "reasons": {
+      "word": "verboden woord",
+      "invite": "Discord-uitnodiging",
+      "link": "link niet toegestaan",
+      "mentions": "te veel mentions",
+      "flood": "spam (te veel berichten)",
+      "duplicate": "spam (herhaalde berichten)"
+    },
+    "actions": {
+      "delete": "Verwijderen",
+      "warn": "Verwijderen + waarschuwen",
+      "timeout": "Verwijderen + time-out"
+    }
+  },
+  "config": {
+    "language": {
+      "set": "De taal van de bot is nu **{language}**."
+    },
+    "logs": {
+      "channel_set": "Logs voor **{type}** gaan nu naar {channel}.",
+      "all": "alle types (standaard)",
+      "enabled": "Logtype **{type}** staat aan.",
+      "disabled": "Logtype **{type}** staat uit.",
+      "ignored": "{channel} wordt genegeerd in de logs.",
+      "unignored": "{channel} wordt weer gelogd.",
+      "reset": "Alle loginstellingen zijn gewist.",
+      "overview": "Loginstellingen",
+      "default": "Standaardkanaal",
+      "ignored_channels": "Genegeerde kanalen"
+    },
+    "automod": {
+      "enabled": "AutoMod staat **aan**.",
+      "disabled": "AutoMod staat **uit**.",
+      "saved": "AutoMod-instellingen opgeslagen.",
+      "words_added": "{count} woord(en) toegevoegd aan het filter.",
+      "words_invalid": "Geen geldige woorden opgegeven.",
+      "words_limit": "Maximaal 500 woorden per server.",
+      "word_removed": "Woord verwijderd (als het in de lijst stond).",
+      "words_title": "Gefilterde woorden",
+      "domain_added": "`{domain}` is nu toegestaan.",
+      "domain_removed": "`{domain}` is niet langer toegestaan.",
+      "ignore_need": "Geef een kanaal of rol op.",
+      "status_title": "AutoMod-status",
+      "words": "Woordenfilter",
+      "links": "Anti-link",
+      "spam": "Anti-spam",
+      "timeout": "Time-outduur",
+      "ignored": "Uitzonderingen",
+      "allowed": "Toegestaan",
+      "words_count": "woorden"
+    },
+    "minigames": {
+      "bot_perms": "Ik heb in dat kanaal deze rechten nodig: berichten sturen, berichten beheren, reacties toevoegen en geschiedenis lezen.",
+      "channel_taken": "Dat kanaal wordt al gebruikt voor **{game}**.",
+      "set": "**{game}** is ingesteld in {channel}.",
+      "disabled": "**{game}** is uitgeschakeld.",
+      "reset": "De stand van **{game}** is gereset.",
+      "not_setup": "Deze minigame is niet ingesteld.",
+      "skipped": "Overgeslagen! Het antwoord was **{answer}**.",
+      "status_title": "Minigames",
+      "current": "Huidig",
+      "highscore": "Record",
+      "words": "Woorden",
+      "last_word": "Laatste woord"
+    },
+    "greet": {
+      "welcome": "welkomstberichten",
+      "leave": "vertrekberichten",
+      "set": "De {kind} gaan naar {channel}.",
+      "disabled": "De {kind} staan uit.",
+      "not_set": "Stel eerst een kanaal in met `set`.",
+      "role_invalid": "Die rol kan niet als autorole gebruikt worden.",
+      "role_limit": "Maximaal 10 autoroles.",
+      "role_added": "{role} wordt nu automatisch gegeven.",
+      "role_removed": "{role} wordt niet langer automatisch gegeven."
+    },
+    "feedback": {
+      "suggestions": "suggesties",
+      "bugs": "bugreports",
+      "set": "Kanaal voor {type}: {channel}.",
+      "unset": "{type} zijn uitgeschakeld.",
+      "dm": "DM bij beslissing: **{state}**."
+    }
+  },
+  "welcome": {
+    "default_welcome": "Welkom {user} in **{server}**! Je bent lid nummer **{memberCount}**. 🎉",
+    "default_leave": "**{user.tag}** heeft **{server}** verlaten. We zijn nu met {memberCount}.",
+    "title_welcome": "Welkom in {server}!",
+    "title_leave": "Tot ziens!",
+    "footer": "Leden: {count}"
+  },
+  "minigames": {
+    "names": {
+      "counting": "🔢 Counting",
+      "guessNumber": "🎯 Raad het getal",
+      "guessFlag": "🏳️ Raad de vlag",
+      "wordSnake": "🐍 Woordslang"
+    },
+    "rules": {
+      "counting": "Tel om de beurt omhoog, één getal per bericht. Je mag niet twee keer achter elkaar tellen. Foute getallen worden direct verwijderd, dus de telling kan niet kapot. ✅ = goed!",
+      "guessNumber": "Raad het getal! ⬆️ = hoger, ⬇️ = lager, ✅ = goed. De winnaar krijgt munten.",
+      "guessFlag": "Typ de naam van het land bij de vlag. ✅ = goed, ❌ = fout. De winnaar krijgt munten.",
+      "wordSnake": "Typ een woord dat begint met de laatste letter van het vorige woord. Geen herhalingen en niet twee keer achter elkaar."
+    },
+    "counting": {
+      "twice": "{user}, je mag niet twee keer achter elkaar tellen!",
+      "milestone": "🎉 **{number}** bereikt! {user} krijgt **{reward}**.",
+      "deleted": "Het laatste getal (van {user}) is verwijderd. De stand is **{number}**, het volgende getal is **{next}**."
+    },
+    "number": {
+      "title": "🎯 Raad het getal",
+      "start": "Ik denk aan een getal tussen **1** en **{max}**. Raad maar!",
+      "win": "{user} heeft het getal **{number}** geraden in {attempts} poging(en) en krijgt **{reward}**!"
+    },
+    "flag": {
+      "title": "🏳️ Welk land is dit?",
+      "start": "Typ de naam van het land.",
+      "footer": "Antwoorden in het Nederlands of Engels zijn goed.",
+      "win": "{user} had het goed: **{country}**! +**{reward}**"
+    },
+    "snake": {
+      "invalid": "{user}, alleen één woord met letters (2-30 tekens).",
+      "twice": "{user}, wacht op iemand anders!",
+      "wrong_letter": "{user}, het woord moet beginnen met **{letter}**.",
+      "used": "{user}, dat woord is al gebruikt."
+    }
+  },
+  "tickets": {
+    "busy": {
+      "0": "🟢 Rustig — snelle reactie verwacht",
+      "1": "🟡 Normaal",
+      "2": "🟠 Druk — reactie kan even duren",
+      "3": "🔴 Zeer druk — even geduld a.u.b."
+    },
+    "panel": {
+      "title": "🎫 Support",
+      "description": "Kies hieronder de categorie die het best bij je vraag past. Er wordt een privékanaal voor je aangemaakt.",
+      "placeholder": "Kies een ticketcategorie…",
+      "option_desc": "Open een ticket",
+      "label": "Panel",
+      "staff": "Staff",
+      "category": "Categorie",
+      "busy": "Drukte",
+      "open": "Open",
+      "created": "Panel **{name}** aangemaakt (`{id}`). Gebruik `/ticket send` om het bericht te plaatsen.",
+      "updated": "Panel **{name}** bijgewerkt.",
+      "deleted": "Panel **{name}** verwijderd.",
+      "list_title": "Ticketpanels",
+      "none": "Er zijn nog geen panels. Maak er een met `/ticket panel create`.",
+      "sent": "Ticketbericht geplaatst in {channel}."
+    },
+    "priority": {
+      "label": "Prioriteit",
+      "placeholder": "Kies een prioriteit…",
+      "choose": "Hoe dringend is je vraag?",
+      "low": "Laag",
+      "medium": "Normaal",
+      "high": "Hoog",
+      "urgent": "Urgent",
+      "low_desc": "Geen haast",
+      "medium_desc": "Gewone vraag",
+      "high_desc": "Belangrijk probleem",
+      "urgent_desc": "Direct hulp nodig",
+      "changed": "Prioriteit gewijzigd naar **{priority}** door {user}."
+    },
+    "modal": {
+      "title": "Ticket: {panel}",
+      "subject": "Waar kunnen we je mee helpen?"
+    },
+    "opened": {
+      "title": "Ticket #{number} • {panel}",
+      "description": "Hoi {user}! Beschrijf je vraag zo duidelijk mogelijk, de staff helpt je zo snel mogelijk.",
+      "footer": "Gebruik de knoppen hieronder om het ticket te beheren."
+    },
+    "buttons": {
+      "close": "Sluiten",
+      "claim": "Claimen",
+      "transcript": "Transcript"
+    },
+    "close_modal": {
+      "title": "Ticket sluiten"
+    },
+    "transcript": {
+      "title": "Ticket #{number}",
+      "meta": "Ticket #{number} • {count} berichten",
+      "generated": "Transcript gegenereerd op {date}",
+      "ready": "Hier is het transcript."
+    },
+    "dm": {
+      "title": "Je ticket #{number} in {server} is gesloten",
+      "body": "Reden: {reason}\nHet transcript zit in de bijlage."
+    },
+    "errors": {
+      "panel_missing": "Dat panel bestaat niet meer.",
+      "already_open": "Je hebt al een open ticket: {channel}",
+      "bot_perms": "Ik heb de rechten \"Kanalen beheren\" en \"Rollen beheren\" nodig.",
+      "not_ticket": "Dit is geen open ticket.",
+      "no_permission": "Alleen de aanmaker of staff kan dit ticket sluiten.",
+      "staff_only": "Alleen staff kan dit doen.",
+      "panel_limit": "Maximaal 25 panels per server."
+    },
+    "topic": "Ticket van {user} • {panel} • {subject}",
+    "subject": "Onderwerp",
+    "created": "Je ticket is aangemaakt: {channel}",
+    "creating": "Ticket wordt aangemaakt…",
+    "closing": "Dit ticket wordt over 5 seconden verwijderd.",
+    "generating": "Transcript wordt gemaakt en het ticket wordt gesloten…",
+    "claimed": "🙋 {user} heeft dit ticket geclaimd.",
+    "already_claimed": "Dit ticket is al geclaimd door {user}.",
+    "claimed_by": "Geclaimd door",
+    "closed_by": "Gesloten door",
+    "opened_at": "Geopend",
+    "logchannel_set": "Ticketlogs en transcripts gaan naar {channel}.",
+    "user_added": "{user} is aan het ticket toegevoegd.",
+    "user_removed": "{user} is uit het ticket verwijderd.",
+    "renamed": "Ticket hernoemd naar `{name}`."
+  },
+  "applications": {
+    "accept": "Goedkeuren",
+    "reject": "Afwijzen",
+    "continue": "Verder",
+    "open": "🟢 Open",
+    "closed": "🔴 Gesloten",
+    "created": "Formulier **{name}** aangemaakt. Voeg vragen toe met `/application question`.",
+    "deleted": "Formulier **{name}** verwijderd.",
+    "opened": "Formulier **{name}** is geopend.",
+    "closed_now": "Formulier **{name}** is gesloten.",
+    "question_added": "Vraag toegevoegd ({count} in totaal).",
+    "question_removed": "Vraag verwijderd.",
+    "questions": "Vragen",
+    "log_channel": "Applicatielog",
+    "default_log": "Standaard (server-instelling)",
+    "logchannel_set": "Sollicitaties gaan naar {channel}.",
+    "panel_title": "📝 Solliciteren",
+    "panel_text": "Wil je ons team versterken? Klik op een knop hieronder om te solliciteren.",
+    "panel_sent": "Sollicitatiebericht geplaatst in {channel}.",
+    "next_step": "Deel 1 opgeslagen! Klik op **Verder** voor deel {step} van {total}.",
+    "submitted": "Je sollicitatie voor **{form}** is verstuurd! Je krijgt een DM met de uitslag.",
+    "reviewed": "Sollicitatie {status}.",
+    "role_given": "Rol {role} is gegeven.",
+    "role_failed": "⚠️ De rol kon niet gegeven worden (rechten?).",
+    "dm_failed": "⚠️ De gebruiker kon geen DM ontvangen.",
+    "log": {
+      "title": "Sollicitatie: {form}",
+      "submitted": "Ingediend"
+    },
+    "status": {
+      "pending": "⏳ In behandeling",
+      "accepted": "✅ Goedgekeurd",
+      "rejected": "❌ Afgewezen"
+    },
+    "dm": {
+      "accepted_title": "✅ Sollicitatie goedgekeurd: {form}",
+      "accepted_body": "Gefeliciteerd! Je sollicitatie in **{server}** is goedgekeurd.",
+      "rejected_title": "❌ Sollicitatie afgewezen: {form}",
+      "rejected_body": "Helaas is je sollicitatie in **{server}** afgewezen."
+    },
+    "errors": {
+      "not_found": "Dat formulier bestaat niet (of heeft nog geen vragen).",
+      "closed": "Dit formulier is momenteel gesloten.",
+      "pending": "Je hebt al een sollicitatie in behandeling.",
+      "has_role": "Je hebt deze rol al.",
+      "no_log": "Er is geen applicatielog ingesteld. Meld dit aan de staff.",
+      "already_reviewed": "Deze sollicitatie is al beoordeeld.",
+      "limit": "Maximaal 25 formulieren.",
+      "none": "Er zijn nog geen formulieren.",
+      "question_limit": "Maximaal 15 vragen per formulier.",
+      "question_missing": "Die vraag bestaat niet."
+    }
+  },
+  "feedback": {
+    "field_title": "Titel",
+    "votes": "Stemmen",
+    "manage": "Beheren",
+    "choose_status": "Kies de nieuwe status:",
+    "decide_title": "Status wijzigen",
+    "updated": "Status gewijzigd naar {status}.",
+    "suggestion": {
+      "modal_title": "Nieuwe suggestie",
+      "field_content": "Je suggestie",
+      "title": "Suggestie #{number}",
+      "not_setup": "Suggesties zijn niet ingesteld op deze server.",
+      "sent": "Suggestie #{number} is geplaatst in {channel}!",
+      "dm_title": "Update over je suggestie #{number} in {server}"
+    },
+    "bug": {
+      "modal_title": "Bug melden",
+      "field_content": "Wat gaat er mis?",
+      "field_steps": "Stappen om het te reproduceren",
+      "title": "Bug #{number}",
+      "not_setup": "Bugreports zijn niet ingesteld op deze server.",
+      "sent": "Bugreport #{number} is geplaatst in {channel}!",
+      "dm_title": "Update over je bugreport #{number} in {server}"
+    },
+    "status": {
+      "open": "🔵 Open",
+      "approved": "✅ Goedgekeurd",
+      "denied": "❌ Afgewezen",
+      "considered": "🤔 In overweging",
+      "implemented": "🚀 Doorgevoerd",
+      "confirmed": "⚠️ Bevestigd",
+      "fixed": "✅ Opgelost",
+      "invalid": "❌ Ongeldig",
+      "duplicate": "♻️ Dubbel"
+    }
+  },
+  "polls": {
+    "multiple": "Meerdere keuzes",
+    "single": "Eén keuze",
+    "anonymous": "Anoniem",
+    "ended": "🔒 Afgelopen",
+    "ends": "Eindigt {time}",
+    "no_end": "Geen einddatum",
+    "info": "Info",
+    "total": "{votes} stem(men) van {voters} persoon/personen",
+    "by": "Gemaakt door {user}",
+    "my_vote": "Mijn stem",
+    "closed": "Deze poll is gesloten.",
+    "voted": "Je hebt gestemd op **{option}**.",
+    "vote_removed": "Je stem op **{option}** is ingetrokken.",
+    "your_votes": "Jouw stem(men):\n{list}",
+    "no_vote": "Je hebt nog niet gestemd.",
+    "not_found": "Poll niet gevonden.",
+    "ended_now": "De poll is beëindigd.",
+    "invalid_options": "Geef 2 tot 10 unieke opties, gescheiden door `|`.",
+    "invalid_duration": "Ongeldige duur (min. 1 minuut, max. 30 dagen)."
+  },
+  "economy": {
+    "wallet": "Portemonnee",
+    "bank": "Bank",
+    "networth": "Totaal vermogen",
+    "cooldown": "Je moet nog even wachten: weer beschikbaar {time}.",
+    "not_enough": "Je hebt niet genoeg geld in je portemonnee.",
+    "not_enough_bank": "Je hebt niet genoeg geld op de bank.",
+    "invalid_amount": "Ongeldig bedrag.",
+    "bank_full": "Je bank zit vol. Koop een **Bankbrief** om je limiet te verhogen.",
+    "balance": {
+      "title": "Saldo van {user}"
+    },
+    "daily": {
+      "claimed": "Je hebt je dagelijkse **{amount}** geclaimd! Portemonnee: {wallet}"
+    },
+    "weekly": {
+      "claimed": "Je hebt je wekelijkse **{amount}** geclaimd! Portemonnee: {wallet}"
+    },
+    "work": {
+      "title": "Werk",
+      "jobs": [
+        "Je hebt een dienst gedraaid als barista en verdiende **{amount}**.",
+        "Je hebt pakketjes bezorgd en kreeg **{amount}**.",
+        "Je fixte een bug voor een klant en verdiende **{amount}**.",
+        "Je hebt de buren hun tuin gemaaid: **{amount}**.",
+        "Je werkte een dag in de supermarkt en verdiende **{amount}**.",
+        "Je hebt een website gebouwd en kreeg **{amount}**.",
+        "Je gaf bijles wiskunde en verdiende **{amount}**.",
+        "Je streamde een paar uur en kreeg **{amount}** aan donaties."
+      ]
+    },
+    "crime": {
+      "title": "Misdaad",
+      "success": [
+        "Je hebt een juwelier beroofd en ontsnapte met **{amount}**!",
+        "Je hackte een casino en pakte **{amount}**.",
+        "Je verkocht nep-Rolexen voor **{amount}**."
+      ],
+      "fail": [
+        "De politie betrapte je! Je kreeg een boete van **{amount}**.",
+        "Het alarm ging af. Je verloor **{amount}** op de vlucht."
+      ]
+    },
+    "rob": {
+      "invalid": "Je kunt die persoon niet beroven.",
+      "too_poor": "Die persoon heeft minder dan {amount} op zak. Niet de moeite waard.",
+      "padlock": "🔒 {user} had een hangslot! Je overval mislukte (het hangslot is gebroken).",
+      "fail": "Je werd betrapt door {user} en moest **{amount}** betalen!",
+      "escaped": "{user} ontsnapte net op tijd.",
+      "success": "Je hebt **{amount}** gestolen van {user}! 🦹",
+      "dm": "🚨 {user} heeft **{amount}** van je gestolen in **{server}**!"
+    },
+    "beg": {
+      "fail": [
+        "Niemand gaf je iets. 😢",
+        "Een voorbijganger negeerde je volledig.",
+        "Je kreeg alleen een oude kauwgom."
+      ],
+      "success": [
+        "Een vriendelijke voorbijganger gaf je **{amount}**.",
+        "Iemand had medelijden en gaf je **{amount}**."
+      ]
+    },
+    "pay": {
+      "invalid": "Je kunt geen geld geven aan jezelf of een bot.",
+      "success": "Je hebt **{amount}** gegeven aan {user}."
+    },
+    "deposit": {
+      "success": "**{amount}** op de bank gezet. Bank: {bank}"
+    },
+    "withdraw": {
+      "success": "**{amount}** opgenomen. Portemonnee: {wallet}"
+    },
+    "leaderboard": {
+      "title": "Ranglijst • {type}",
+      "types": {
+        "money": "Vermogen",
+        "level": "Level",
+        "fish": "Gevangen vissen",
+        "counting": "Getallen geteld"
+      }
+    },
+    "shop": {
+      "title": "Winkel",
+      "footer": "Koop met /buy item:<id> • Verkoop met /sell",
+      "unknown": "Dat item bestaat niet of is niet te koop.",
+      "level": "Je moet minimaal level {level} zijn.",
+      "owned": "Je hebt dit item al (en kunt er maar één van hebben).",
+      "bought": "Je kocht **{qty}× {item}** voor **{cost}**.",
+      "auto_equipped": "✅ Automatisch uitgerust.",
+      "cats": {
+        "rods": "🎣 Vissen",
+        "gear": "⚔️ Uitrusting",
+        "items": "🎒 Items"
+      }
+    },
+    "sell": {
+      "all_fish": "Je verkocht **{count}** vissen voor **{amount}**.",
+      "all_fish_option": "🐟 Alle vissen verkopen",
+      "nothing": "Je hebt niets om te verkopen.",
+      "not_owned": "Je hebt (genoeg van) dit item niet.",
+      "not_sellable": "Dit item kan niet verkocht worden.",
+      "success": "Je verkocht **{qty}× {item}** voor **{amount}**."
+    },
+    "inventory": {
+      "title": "Inventaris van {user}",
+      "items": "Items",
+      "catches": "Vangsten",
+      "equipped": "Uitgerust"
+    },
+    "slots": {
+      "rod": "Hengel",
+      "weapon": "Wapen",
+      "armor": "Pantser",
+      "win": "Gewonnen! **{amount}** (x{mult})",
+      "lose": "Verloren: **{amount}**."
+    },
+    "fish": {
+      "title": "Vissen",
+      "no_rod": "Je hebt geen hengel uitgerust. Koop er een in de `/shop`.",
+      "caught": "Je ving een {fish}!\nZeldzaamheid: {rarity} • Waarde: **{price}**",
+      "used_bait": "{bait} gebruikt"
+    },
+    "use": {
+      "equipped": "{item} is uitgerust.",
+      "healed": "{item} gebruikt. HP: **{hp}/{max}**",
+      "bank": "Je banklimiet is nu **{limit}**.",
+      "treasure": "🗺️ Je volgde de schatkaart en vond **{amount}**!",
+      "passive": "{item} werkt automatisch, je hoeft het niet te gebruiken."
+    },
+    "coinflip": {
+      "heads": "Kop",
+      "tails": "Munt",
+      "win": "Het werd **{result}**! Je wint **{amount}**.",
+      "lose": "Het werd **{result}**. Je verliest **{amount}**."
+    },
+    "dice": {
+      "you": "Jij",
+      "bot": "Bot",
+      "win": "Je wint **{amount}**!",
+      "lose": "Je verliest **{amount}**.",
+      "draw": "Gelijkspel, je krijgt je inzet terug."
+    },
+    "blackjack": {
+      "you": "Jouw hand",
+      "dealer": "Dealer",
+      "bet": "Inzet",
+      "hit": "Kaart",
+      "stand": "Passen",
+      "double": "Verdubbelen",
+      "running": "Je hebt al een spel bezig.",
+      "win": "Je wint **{amount}**!",
+      "dealer_bust": "De dealer is kapot! Je wint **{amount}**!",
+      "blackjack": "Blackjack! Je wint **{amount}**!",
+      "push": "Gelijkspel. Je krijgt **{amount}** terug.",
+      "lose": "De dealer wint.",
+      "bust": "Kapot! Je hebt meer dan 21."
+    },
+    "admin": {
+      "given": "**{amount}** gegeven aan {user}. Portemonnee: {wallet}",
+      "taken": "**{amount}** afgenomen van {user}.",
+      "reset": "Het profiel van {user} is gereset."
+    }
+  },
+  "items": {
+    "rod_basic": {
+      "name": "Simpele hengel",
+      "desc": "Een eenvoudige hengel om mee te beginnen."
+    },
+    "rod_carbon": {
+      "name": "Carbon hengel",
+      "desc": "Licht en sterk: meer kans op zeldzame vissen."
+    },
+    "rod_pro": {
+      "name": "Pro-hengel",
+      "desc": "Voor echte vissers. Flink betere kansen."
+    },
+    "rod_legendary": {
+      "name": "Drietand van Poseidon",
+      "desc": "Legendarische hengel met de beste kansen."
+    },
+    "bait": {
+      "name": "Aas",
+      "desc": "Iets meer kans op een goede vangst (eenmalig)."
+    },
+    "golden_bait": {
+      "name": "Gouden aas",
+      "desc": "Veel meer kans op zeldzame vissen (eenmalig)."
+    },
+    "sword_wood": {
+      "name": "Houten zwaard",
+      "desc": "+5 aanval."
+    },
+    "sword_iron": {
+      "name": "IJzeren zwaard",
+      "desc": "+12 aanval."
+    },
+    "sword_diamond": {
+      "name": "Diamanten zwaard",
+      "desc": "+25 aanval."
+    },
+    "armor_leather": {
+      "name": "Leren pantser",
+      "desc": "+4 verdediging."
+    },
+    "armor_iron": {
+      "name": "IJzeren pantser",
+      "desc": "+10 verdediging."
+    },
+    "armor_diamond": {
+      "name": "Diamanten pantser",
+      "desc": "+20 verdediging."
+    },
+    "potion_small": {
+      "name": "Klein drankje",
+      "desc": "Geneest 40 HP."
+    },
+    "potion_large": {
+      "name": "Groot drankje",
+      "desc": "Geneest 120 HP."
+    },
+    "padlock": {
+      "name": "Hangslot",
+      "desc": "Beschermt je één keer tegen /rob."
+    },
+    "bank_note": {
+      "name": "Bankbrief",
+      "desc": "Verhoogt je banklimiet met 2.500."
+    },
+    "lucky_charm": {
+      "name": "Klavertjevier",
+      "desc": "Minder kans om gepakt te worden bij /crime."
+    },
+    "treasure_map": {
+      "name": "Schatkaart",
+      "desc": "Gebruik hem om een schat te vinden."
+    },
+    "monster_fang": {
+      "name": "Monstertand",
+      "desc": "Buit van monsters. Te verkopen."
+    },
+    "slime_gel": {
+      "name": "Slijmgel",
+      "desc": "Kleverig. Te verkopen."
+    },
+    "dragon_scale": {
+      "name": "Drakenschub",
+      "desc": "Zeer zeldzaam en waardevol."
+    }
+  },
+  "fish": {
+    "old_boot": "Oude laars",
+    "seaweed": "Zeewier",
+    "tin_can": "Blikje",
+    "herring": "Haring",
+    "perch": "Baars",
+    "carp": "Karper",
+    "trout": "Forel",
+    "salmon": "Zalm",
+    "pike": "Snoek",
+    "tuna": "Tonijn",
+    "swordfish": "Zwaardvis",
+    "pufferfish": "Kogelvis",
+    "octopus": "Octopus",
+    "shark": "Haai",
+    "golden_koi": "Gouden koi",
+    "whale": "Walvis",
+    "kraken": "Kraken"
+  },
+  "rarities": {
+    "junk": "Rommel",
+    "common": "Gewoon",
+    "uncommon": "Ongewoon",
+    "rare": "Zeldzaam",
+    "epic": "Episch",
+    "legendary": "Legendarisch",
+    "mythic": "Mythisch"
+  },
+  "monsters": {
+    "slime": "Slijm",
+    "rat": "Reuzenrat",
+    "goblin": "Goblin",
+    "wolf": "Wolf",
+    "skeleton": "Skelet",
+    "orc": "Ork",
+    "troll": "Trol",
+    "dragon": "Draak"
+  },
+  "rpg": {
+    "level": "Level",
+    "stats": "Stats",
+    "record": "Record",
+    "wins": "Gewonnen",
+    "losses": "Verloren",
+    "level_up": "Level omhoog! Je bent nu level **{level}**.",
+    "full_hp": "Je HP is al vol.",
+    "too_weak": "Je bent te zwak (minder dan 20% HP). Genees eerst met `/heal` of een drankje.",
+    "stat_names": {
+      "atk": "Aanval",
+      "def": "Verdediging",
+      "hp": "Max. HP"
+    },
+    "profile": {
+      "title": "RPG-profiel van {user}"
+    },
+    "adventure": {
+      "title": "Avontuur",
+      "coins": "Je vond een verloren buidel met **{coins}**.",
+      "item": "Je vond {item} langs het pad.",
+      "trap": "Je liep in een val en verloor **{hp} HP**, maar vond nog **{coins}**.",
+      "treasure": "Je ontdekte een verborgen schatkist met **{coins}**!",
+      "map": "Een mysterieuze reiziger gaf je een {item}!"
+    },
+    "fight": {
+      "title": "Gevecht tegen {monster}",
+      "log": "Verloop",
+      "attack": "Aanvallen",
+      "defend": "Verdedigen",
+      "potion": "Drankje",
+      "flee": "Vluchten",
+      "appears": "Een wilde **{monster}** verschijnt!",
+      "you_hit": "Je raakt **{monster}** voor **{dmg}** schade.",
+      "monster_hits": "**{monster}** raakt jou voor **{dmg}** schade.",
+      "defending": "Je zet je schrap.",
+      "healed": "Je geneest **{hp} HP**.",
+      "no_potion": "Je hebt geen drankjes.",
+      "flee_fail": "Vluchten mislukt!",
+      "fled": "Je bent gevlucht.",
+      "won": "Gewonnen! +**{coins}** en +**{xp} XP**.",
+      "lost": "Je bent verslagen en verloor **{coins}**.",
+      "running": "Je bent al in gevecht."
+    },
+    "heal": {
+      "done": "De dokter heeft je genezen tot **{hp} HP** voor **{cost}**.",
+      "too_expensive": "Genezen kost **{cost}**, dat heb je niet."
+    },
+    "train": {
+      "done": "**{stat}** is nu **{value}** (kosten: {cost}).",
+      "too_expensive": "Training kost **{cost}**, dat heb je niet."
+    }
+  },
+  "fun": {
+    "next": "Volgende",
+    "animals": {
+      "dog": "🐶 Hond",
+      "cat": "🐱 Kat",
+      "fox": "🦊 Vos",
+      "duck": "🦆 Eend",
+      "panda": "🐼 Panda",
+      "red_panda": "🦝 Rode panda",
+      "koala": "🐨 Koala",
+      "bird": "🐦 Vogel",
+      "raccoon": "🦝 Wasbeer",
+      "kangaroo": "🦘 Kangoeroe",
+      "whale": "🐋 Walvis"
+    },
+    "8ball": {
+      "question": "Vraag",
+      "answer": "Antwoord",
+      "answers": [
+        "Zeker weten.",
+        "Absoluut.",
+        "Zonder twijfel.",
+        "Ja.",
+        "Waarschijnlijk wel.",
+        "Ziet er goed uit.",
+        "Vraag het later nog eens.",
+        "Kan ik nu niet voorspellen.",
+        "Concentreer je en vraag opnieuw.",
+        "Reken er niet op.",
+        "Nee.",
+        "Mijn bronnen zeggen nee.",
+        "Zeer twijfelachtig."
+      ]
+    },
+    "roll": "🎲 Je gooide **{result}** (1-{max}).",
+    "image": {
+      "invalid": "Upload een afbeelding (max. 8 MB).",
+      "too_large": "De afbeelding is te groot (max. 8 MB).",
+      "failed": "De afbeelding kon niet bewerkt worden.",
+      "effects": {
+        "deepfry": "Deepfried",
+        "blur": "Vervaagd",
+        "invert": "Omgekeerde kleuren",
+        "greyscale": "Zwart-wit",
+        "sepia": "Sepia",
+        "pixelate": "Gepixeld",
+        "jpeg": "Extra JPEG",
+        "posterize": "Posterized",
+        "emboss": "Reliëf",
+        "edges": "Randen",
+        "sharpen": "Verscherpt",
+        "mirror": "Gespiegeld",
+        "flip": "Omgedraaid",
+        "rotate": "Gedraaid",
+        "fisheye": "Fisheye",
+        "bright": "Helder",
+        "dark": "Donker",
+        "saturate": "Verzadigd",
+        "hue": "Kleurverschuiving",
+        "wasted": "Wasted"
+      }
+    }
+  },
+  "utility": {
+    "echo": {
+      "sent": "Bericht verstuurd in {channel}."
+    },
+    "embed": {
+      "modal_title": "Embed maken",
+      "title": "Titel",
+      "description": "Tekst",
+      "color": "Kleur (hex, bijv. #5865F2)",
+      "image": "Afbeelding-URL",
+      "footer": "Voettekst",
+      "invalid_image": "De afbeelding moet een geldige http(s)-link zijn."
+    }
+  },
+  "music": {
+    "now_playing": "🎶 Nu aan het spelen",
+    "requested_by": "Aangevraagd door {user}",
+    "added": "Toegevoegd: **{title}** — {author} (`{duration}`) • positie {position}",
+    "added_playlist": "**{count}** nummers toegevoegd uit **{name}**.",
+    "no_results": "Geen resultaten gevonden.",
+    "spotify_failed": "Kon deze Spotify-link niet uitlezen.",
+    "queue_full": "De wachtrij zit vol (max. {max}).",
+    "skipped": "⏭️ Overgeslagen.",
+    "skipped_last": "⏹️ Laatste nummer overgeslagen, de wachtrij is leeg.",
+    "stopped": "⏹️ Gestopt en kanaal verlaten.",
+    "paused": "⏸️ Gepauzeerd.",
+    "resumed": "▶️ Hervat.",
+    "already_paused": "Al gepauzeerd.",
+    "not_paused": "Niet gepauzeerd.",
+    "shuffled": "🔀 Wachtrij geschud.",
+    "queue_too_small": "Te weinig nummers om te schudden.",
+    "volume": "🔊 Volume: **{volume}%**",
+    "loop": "🔁 Herhalen: **{mode}**",
+    "loop_modes": {
+      "off": "uit",
+      "track": "nummer",
+      "queue": "wachtrij"
+    },
+    "invalid_position": "Ongeldige positie.",
+    "removed": "Verwijderd: **{title}**",
+    "nothing_playing": "Er speelt niets.",
+    "queue_title": "📜 Wachtrij",
+    "up_next": "Hierna ({count})",
+    "queue_empty": "De wachtrij is leeg.",
+    "queue_footer": "Pagina {page}/{pages} • Totaal {duration} • Herhalen: {loop}",
+    "errors": {
+      "disabled": "Muziek is uitgeschakeld op deze bot.",
+      "no_node": "De muziekserver is momenteel niet bereikbaar.",
+      "not_in_voice": "Je moet in een voicekanaal zitten.",
+      "no_player": "Er speelt geen muziek.",
+      "other_channel": "Je moet in hetzelfde voicekanaal zitten als ik.",
+      "no_voice_perms": "Ik kan niet verbinden of spreken in jouw voicekanaal."
+    }
+  },
+  "radio": {
+    "station": "Station",
+    "info": "Info",
+    "playing": "Speelt nu af in {channel}.",
+    "247_on": "🔁 24/7-modus staat aan: ik blijf in dit kanaal, ook na een herstart.",
+    "stopped": "📻 Radio gestopt.",
+    "not_found": "Station niet gevonden.",
+    "need_manage": "Voor 24/7 heb je het recht \"Server beheren\" nodig.",
+    "errors": {
+      "NO_VOICE_PERMS": "Ik kan niet verbinden of spreken in dat kanaal.",
+      "STREAM_FAILED": "Deze stream kon niet geladen worden. Probeer een ander station.",
+      "GENERIC": "De radio kon niet gestart worden."
+    }
+  },
+  "partners": {
+    "title": "🤝 Partner: {name}",
+    "footer": "Automatisch geplaatst • elke {minutes} min",
+    "modal_title": "Partnerbericht",
+    "modal_content": "Tekst van het promotiebericht",
+    "modal_image": "Afbeelding-URL (optioneel, https)",
+    "limit": "Maximaal aantal partnerberichten bereikt.",
+    "exists": "Er bestaat al een partnerbericht met die naam.",
+    "invalid_interval": "Ongeldig interval (minimaal {min}, maximaal 30 dagen).",
+    "not_found": "Partnerbericht niet gevonden.",
+    "list_title": "Partnerberichten",
+    "next": "Volgende",
+    "created": "Partnerbericht **{name}** staat aan. Eerste plaatsing: {time}.",
+    "updated": "Partnerbericht **{name}** bijgewerkt.",
+    "enabled": "**{name}** staat aan.",
+    "disabled": "**{name}** staat uit.",
+    "sent": "Geplaatst in {channel}.",
+    "removed": "Partnerbericht **{name}** verwijderd."
+  },
+  "monitoring": {
+    "up_title": "{name} is weer online",
+    "down_title": "{name} is offline",
+    "up_body": "**{name}** is weer bereikbaar.",
+    "down_body": "**{name}** reageert niet meer.",
+    "target": "Doel",
+    "latency": "Reactietijd",
+    "error": "Fout",
+    "downtime": "Offline geweest",
+    "uptime": "Uptime",
+    "online": "🟢 Online",
+    "offline": "🔴 Offline",
+    "pending": "nog niet gecontroleerd",
+    "since": "sinds {time}",
+    "none": "Er zijn nog geen monitors.",
+    "private": "Interne/privé-adressen mogen niet gemonitord worden.",
+    "panel": {
+      "title": "📡 Status",
+      "footer": "{up}/{total} online • bijgewerkt {time}"
+    },
+    "limit": "Maximaal aantal monitors bereikt.",
+    "invalid_interval": "Ongeldig interval (minimaal {min}, maximaal 24 uur).",
+    "invalid_target": "Ongeldig adres.",
+    "tcp_port": "Geef bij TCP een poort op, bijv. `host.nl:22`.",
+    "exists": "Er bestaat al een monitor met die naam.",
+    "added": "Monitor **{name}** toegevoegd. Eerste check: {status} • interval {interval}.",
+    "not_found": "Monitor niet gevonden.",
+    "removed": "Monitor **{name}** verwijderd.",
+    "paused": "**{name}** is gepauzeerd.",
+    "resumed": "**{name}** is hervat.",
+    "list_title": "Monitors",
+    "panel_sent": "Statuspanel geplaatst in {channel}. Het wordt automatisch bijgewerkt."
+  },
+  "games": {
+    "roblox": {
+      "open_profile": "Profiel openen",
+      "open_game": "Game openen",
+      "user_not_found": "Roblox-gebruiker niet gevonden.",
+      "game_not_found": "Game niet gevonden.",
+      "created": "Aangemaakt",
+      "social": "Sociaal",
+      "friends": "Vrienden",
+      "followers": "Volgers",
+      "following": "Volgend",
+      "groups": "Groepen",
+      "banned": "Verbannen",
+      "presence": {
+        "offline": "⚫ Offline",
+        "online": "🟢 Online",
+        "in_game": "🎮 In een game",
+        "in_studio": "🛠️ In Studio",
+        "invisible": "⚫ Onzichtbaar"
+      },
+      "avatar_title": "Avatar van {id}",
+      "wearing": "Draagt ({count})",
+      "inventory_private": "De inventory van deze speler is privé.",
+      "limiteds_title": "Limiteds ({count})",
+      "total_rap": "Totale RAP",
+      "inventory_title": "Inventory: {category}",
+      "groups_title": "Groepen ({count})",
+      "members": "leden",
+      "badges_title": "Recente badges",
+      "creator": "Maker",
+      "stats": "Statistieken",
+      "playing": "spelend",
+      "details": "Details",
+      "max_players": "Max. spelers",
+      "genre": "Genre",
+      "updated": "Bijgewerkt"
+    },
+    "minecraft": {
+      "players": "Spelers",
+      "version": "Versie",
+      "edition": "Editie",
+      "offline": "🔴 `{address}` is offline of niet bereikbaar.",
+      "player_not_found": "Minecraft-speler niet gevonden.",
+      "skin_title": "Skin van {name}",
+      "model": "Model",
+      "cape": "Cape",
+      "download_skin": "Skin downloaden"
+    }
+  }
+}

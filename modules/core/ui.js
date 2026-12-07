@@ -1,0 +1,104 @@
+'use strict';
+// Helpers voor Components V2. Let op: berichten met de IsComponentsV2-flag mogen geen
+// content of embeds bevatten. Alles gaat via containers, tekst-displays en secties.
+const {
+  ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder, SeparatorBuilder,
+  SeparatorSpacingSize, MediaGalleryBuilder, MediaGalleryItemBuilder, MessageFlags, ActionRowBuilder,
+} = require('discord.js');
+const config = require('./config');
+
+const MAX_TEXT = 3900; // Discord staat in totaal 4000 tekens tekst per bericht toe.
+
+function clip(str, max = MAX_TEXT) {
+  str = String(str ?? '');
+  return str.length > max ? str.slice(0, max - 1) + '…' : str;
+}
+
+/**
+ * Bouwt een container.
+ * @param {object} o
+ * @param {string} [o.title]
+ * @param {string} [o.description]
+ * @param {number|string} [o.color] kleur-int of sleutel uit config.colorInt
+ * @param {{name:string,value:string}[]} [o.fields]
+ * @param {string} [o.thumbnail] url
+ * @param {string|string[]} [o.image] url(s) voor een media gallery
+ * @param {string} [o.footer]
+ * @param {ActionRowBuilder[]} [o.rows]
+ */
+function container(o = {}) {
+  const c = new ContainerBuilder();
+  const color = typeof o.color === 'number' ? o.color : config.colorInt[o.color || 'primary'];
+  if (color !== undefined) c.setAccentColor(color);
+
+  const head = [o.title ? `## ${o.title}` : null, o.description || null].filter(Boolean).join('\n');
+  if (head) {
+    if (o.thumbnail) {
+      c.addSectionComponents(
+        new SectionBuilder()
+          .addTextDisplayComponents(new TextDisplayBuilder().setContent(clip(head, 3000)))
+          .setThumbnailAccessory(new ThumbnailBuilder().setURL(o.thumbnail)),
+      );
+    } else {
+      c.addTextDisplayComponents(new TextDisplayBuilder().setContent(clip(head, 3000)));
+    }
+  }
+
+  if (o.fields?.length) {
+    if (head) c.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
+    const text = o.fields
+      .filter((f) => f && f.value !== undefined && f.value !== null && f.value !== '')
+      .map((f) => `**${f.name}**\n${f.value}`)
+      .join('\n');
+    if (text) c.addTextDisplayComponents(new TextDisplayBuilder().setContent(clip(text, 3000)));
+  }
+
+  const images = [].concat(o.image || []).filter(Boolean);
+  if (images.length) {
+    c.addMediaGalleryComponents(
+      new MediaGalleryBuilder().addItems(...images.slice(0, 10).map((u) => new MediaGalleryItemBuilder().setURL(u))),
+    );
+  }
+
+  if (o.extra) o.extra(c);
+
+  if (o.rows?.length) {
+    c.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
+    c.addActionRowComponents(...o.rows);
+  }
+
+  if (o.footer) {
+    c.addSeparatorComponents(new SeparatorBuilder().setDivider(false).setSpacing(SeparatorSpacingSize.Small));
+    c.addTextDisplayComponents(new TextDisplayBuilder().setContent(`-# ${clip(o.footer, 500)}`));
+  }
+  return c;
+}
+
+/** Bouwt een complete message payload met de juiste flags. */
+function payload(containers, { ephemeral = false, files, allowedMentions, extraRows } = {}) {
+  const list = [].concat(containers);
+  if (extraRows) list.push(...extraRows);
+  let flags = MessageFlags.IsComponentsV2;
+  if (ephemeral) flags |= MessageFlags.Ephemeral;
+  const p = { components: list, flags, allowedMentions: allowedMentions ?? { parse: [] } };
+  if (files) p.files = files;
+  return p;
+}
+
+const make = (color) => (text, opts = {}) =>
+  payload(container({ description: text, color, title: opts.title, footer: opts.footer }), opts);
+
+module.exports = {
+  container,
+  payload,
+  clip,
+  /** Snel een V2-bericht in één regel: ui.msg({title, description, ...}, {ephemeral}) */
+  msg: (o, opts) => payload(container(o), opts),
+  success: make('success'),
+  error: make('error'),
+  warning: make('warning'),
+  info: make('info'),
+  ActionRowBuilder,
+  /** Gebruik als deferReply(ui.EPHEMERAL) */
+  EPHEMERAL: { flags: MessageFlags.Ephemeral },
+};

@@ -1,0 +1,41 @@
+# Lavalink v4-configuratie voor de muziek- en radiomodule.
+# Controleer de nieuwste plugin-versie op https://github.com/lavalink-devs/youtube-source/releases
+server:
+  port: 2333
+  address: 0.0.0.0
+lavalink:
+  plugins:
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.1"
+      snapshot: false
+  server:
+    # Moet gelijk zijn aan music.nodes[].authorization in config.json (of LAVALINK_PASSWORD)
+    password: "youshallnotpass"
+    sources:
+      youtube: false      # ingebouwde (verouderde) YouTube-bron uit; de plugin neemt het over
+      http: true          # nodig voor radiostreams
+      soundcloud: true
+      bandcamp: true
+      twitch: true
+      vimeo: true
+      local: false
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    youtubePlaylistLoadLimit: 6
+    playerUpdateInterval: 5
+    youtubeSearchEnabled: true
+    soundcloudSearchEnabled: true
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    clients:
+      - MUSIC
+      - ANDROID_VR
+      - WEB
+      - WEBEMBEDDED
+logging:
+  level:
+    root: INFO
+    lavalink: INFO

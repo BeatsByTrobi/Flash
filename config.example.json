@@ -1,0 +1,128 @@
+{
+  "token": "JOUW_BOT_TOKEN",
+  "clientId": "JOUW_CLIENT_ID",
+  "embedColor": "#5865F2",
+  "colors": {
+    "success": "#57F287",
+    "error": "#ED4245",
+    "warning": "#FEE75C",
+    "info": "#5865F2"
+  },
+  "defaultLanguage": "nl",
+  "owners": [],
+  "supportServer": "",
+  "mongoUri": "mongodb://127.0.0.1:27017/flash",
+  "sharding": {
+    "serversPerShard": 100,
+    "totalShards": "auto",
+    "spawnDelay": 5500,
+    "spawnTimeout": 60000,
+    "machineId": 0,
+    "totalMachines": 1,
+    "reshardCheckHours": 6
+  },
+  "commands": {
+    "deployOnStart": true,
+    "devGuildId": "",
+    "defaultCooldown": 3
+  },
+  "logging": {
+    "level": "info",
+    "errorWebhookUrl": ""
+  },
+  "economy": {
+    "currency": "🪙",
+    "startBalance": 250,
+    "daily": 500,
+    "weekly": 3500,
+    "work": {
+      "min": 100,
+      "max": 400,
+      "cooldown": 3600
+    },
+    "crime": {
+      "min": 300,
+      "max": 1200,
+      "failChance": 0.45,
+      "fine": 0.5,
+      "cooldown": 7200
+    },
+    "rob": {
+      "successChance": 0.4,
+      "maxPercent": 0.3,
+      "fine": 0.25,
+      "cooldown": 10800,
+      "minTargetWallet": 200
+    },
+    "beg": {
+      "min": 5,
+      "max": 80,
+      "cooldown": 120
+    },
+    "fish": {
+      "cooldown": 30
+    },
+    "bankStartLimit": 5000
+  },
+  "rpg": {
+    "adventureCooldown": 600,
+    "fightCooldown": 120,
+    "healCostPerHp": 3
+  },
+  "minigames": {
+    "guessNumberMax": 1000,
+    "guessNumberReward": 150,
+    "guessFlagReward": 75,
+    "countingMilestoneReward": 50
+  },
+  "tickets": {
+    "busyThresholds": [
+      3,
+      7,
+      12
+    ],
+    "maxOpenPerUser": 1,
+    "transcriptMessageLimit": 5000
+  },
+  "partners": {
+    "minIntervalMinutes": 30,
+    "maxPerGuild": 10
+  },
+  "monitoring": {
+    "minIntervalSeconds": 60,
+    "maxPerGuild": 15,
+    "timeoutMs": 10000,
+    "concurrency": 10
+  },
+  "music": {
+    "enabled": true,
+    "defaultVolume": 70,
+    "maxQueue": 500,
+    "leaveAfterEmptyMs": 120000,
+    "nodes": [
+      {
+        "id": "main",
+        "host": "127.0.0.1",
+        "port": 2333,
+        "authorization": "youshallnotpass",
+        "secure": false
+      }
+    ]
+  },
+  "apis": {
+    "theCatApiKey": "",
+    "theDogApiKey": "",
+    "spotifyClientId": "",
+    "spotifyClientSecret": "",
+    "robloxOpenCloudKey": "",
+    "memeSubreddits": [
+      "memes",
+      "dankmemes",
+      "wholesomememes",
+      "me_irl"
+    ],
+    "userAgent": "FlashDiscordBot/1.0 (+https://github.com/beatsbytrobi/flash)",
+    "someRandomApiBase": "https://some-random-api.com",
+    "radioBrowserBase": "https://all.api.radio-browser.info"
+  }
+}

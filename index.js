@@ -1,0 +1,70 @@
+'use strict';
+// Eén shard-proces. Wordt gestart door shard.js (ShardingManager), of los met `npm run start:single`.
+const fs = require('node:fs');
+const path = require('node:path');
+const { Client, GatewayIntentBits, Partials, Options } = require('discord.js');
+const config = require('./modules/core/config');
+const logger = require('./modules/core/logger');
+const { connect } = require('./database/connect');
+const { loadCommands } = require('./modules/core/commandHandler');
+const componentRouter = require('./modules/core/componentRouter');
+
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMembers, // privileged: aanzetten in de Developer Portal
+    GatewayIntentBits.GuildModeration,
+    GatewayIntentBits.GuildExpressions,
+    GatewayIntentBits.GuildInvites,
+    GatewayIntentBits.GuildVoiceStates,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.GuildMessageReactions,
+    GatewayIntentBits.MessageContent, // privileged: nodig voor automod, counting en logs
+    GatewayIntentBits.DirectMessages,
+  ],
+  partials: [Partials.Message, Partials.Channel, Partials.GuildMember, Partials.User, Partials.Reaction],
+  allowedMentions: { parse: [], repliedUser: false },
+  // Beperk caches zodat geheugen per shard voorspelbaar blijft.
+  makeCache: Options.cacheWithLimits({
+    ...Options.DefaultMakeCacheSettings,
+    MessageManager: 200,
+    ReactionManager: 0,
+    PresenceManager: 0,
+    GuildStickerManager: 0,
+    GuildScheduledEventManager: 0,
+  }),
+  sweepers: {
+    ...Options.DefaultSweeperSettings,
+    messages: { interval: 3600, lifetime: 6 * 3600 },
+  },
+});
+
+client.commands = loadCommands();
+componentRouter.loadAll(client.commands);
+logger.info(`${client.commands.size} commands geladen uit ${new Set(client.commands.map((c) => c.category)).size} categorieën.`);
+
+// Events laden uit /events
+const EVENTS_DIR = path.join(__dirname, 'events');
+for (const file of fs.readdirSync(EVENTS_DIR).filter((f) => f.endsWith('.js'))) {
+  const event = require(path.join(EVENTS_DIR, file));
+  const run = async (...args) => {
+    try { await event.execute(client, ...args); } catch (e) { logger.error(`Fout in event ${event.name}:`, e); }
+  };
+  if (event.once) client.once(event.name, run); else client.on(event.name, run);
+}
+
+// Muziek (Lavalink) alleen als het aan staat.
+if (config.music?.enabled) require('./modules/music/lavalink').setup(client);
+
+process.on('unhandledRejection', (e) => logger.error('Unhandled rejection:', e));
+process.on('uncaughtException', (e) => logger.error('Uncaught exception:', e));
+
+(async () => {
+  await connect();
+  await client.login(config.token);
+})().catch((e) => {
+  logger.error('Opstarten mislukt:', e);
+  process.exit(1);
+});
+
+module.exports = client;

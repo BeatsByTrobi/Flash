@@ -1,0 +1,8 @@
+node_modules/
+config.json
+.env
+.cache/
+logs/
+*.log
+transcripts/
+lavalink/plugins/
