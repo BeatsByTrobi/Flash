@@ -51,7 +51,7 @@ async function main() {
 
   // Alleen machine 0 deployt de slash commands, zodat dit maar één keer gebeurt.
   if (config.commands?.deployOnStart && (Number(config.sharding?.machineId) || 0) === 0) {
-    await deploy().catch((e) => logger.error('Automatisch deployen van commands mislukt:', e.message));
+    await deploy().catch((e) => logger.error("Automatisch deployen van commands mislukt:", e?.rawError?.message || e.message));
   }
 
   const totalShards = await calculateShards();

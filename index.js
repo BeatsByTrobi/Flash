@@ -61,6 +61,12 @@ process.on('uncaughtException', (e) => logger.error('Uncaught exception:', e));
 
 (async () => {
   await connect();
+  // Zonder ShardingManager (direct `node index.js`) deployen we hier de commands;
+  // onder shard.js doet de manager dat al één keer voor alle shards.
+  if (!process.env.SHARDING_MANAGER && config.commands?.deployOnStart) {
+    await require('./scripts/deploy-commands').deploy()
+      .catch((e) => logger.error('Automatisch deployen van commands mislukt:', e?.rawError?.message || e.message));
+  }
   await client.login(config.token);
 })().catch((e) => {
   logger.error('Opstarten mislukt:', e);

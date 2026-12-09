@@ -1,5 +1,5 @@
 'use strict';
-// Registreert slash commands bij Discord. Wordt automatisch aangeroepen door shard.js als
+// Registreert slash commands bij Discord. Wordt automatisch aangeroepen door shard.js (of index.js zonder sharding) als
 // commands.deployOnStart aan staat; deployt alleen als de command-definities veranderd zijn.
 const fs = require('node:fs');
 const path = require('node:path');
