@@ -45,6 +45,7 @@ database/
                          # Poll, Partner, Monitor, ShardStat
 locales/                 # nl.json, en.json (nieuwe taal = nieuw bestand)
 assets/emojis/           # de witte icoontjes die de bot als eigen emoji's uploadt
+assets/logo.png          # botlogo (512x512), opnieuw te maken met scripts/render-logo.js
 lavalink/application.yml # Lavalink v4 + YouTube-plugin
 scripts/
   deploy-commands.js     # registreert commands (alleen bij wijzigingen, of --force)
