@@ -7,7 +7,7 @@
 //  - "guild": de emoji's komen in de server config.emojis.guildId. De bot moet in die server
 //    zitten en het recht "Expressies maken/beheren" hebben. Zonder boost is er plek voor 50.
 //  - "application": de emoji's horen bij de bot zelf (max. 2000) en werken in elke server.
-// Is er in de server te weinig plek, dan valt de sync automatisch terug op "application".
+// Is er in de server te weinig plek, dan gaan de overige icoontjes naar "application".
 const fs = require('node:fs');
 const path = require('node:path');
 const { REST, Routes } = require('discord.js');
@@ -47,40 +47,43 @@ async function sync({ force = false, upload: allowUpload = true } = {}) {
 
   try {
     const assets = KEYS.filter((k) => fs.existsSync(path.join(ASSET_DIR, `${k}.png`)));
-    let existing = await listExisting(rest, target, guildId);
-    let byName = new Map(existing.map((e) => [e.name, e]));
+    // Bestaande emoji's in de server én bij de applicatie: alles wat er al is, wordt hergebruikt.
+    const guildList = target === 'guild' ? await listExisting(rest, 'guild', guildId).catch(() => []) : [];
+    const appList = await listExisting(rest, 'application').catch(() => []);
+    const byName = new Map();
+    for (const e of appList) byName.set(e.name, { ...e, where: 'application' });
+    for (const e of guildList) byName.set(e.name, { ...e, where: 'guild' });
     let missing = assets.filter((k) => force || !byName.has(prefix + k));
-
     if (!allowUpload) missing = [];
+
+    // Plek in de server: wat niet past, gaat naar de applicatie (werkt ook in elke server).
+    let guildRoom = 0;
     if (target === 'guild' && missing.length) {
       const guild = await rest.get(Routes.guild(guildId));
       const limit = GUILD_LIMIT[guild.premium_tier] ?? 50;
-      const used = existing.filter((e) => !e.animated).length;
-      if (used + missing.length > limit) {
-        logger.warn(`Emoji's: in server ${guildId} is nog plek voor ${limit - used}, er zijn er ${missing.length} nodig. Ik gebruik application-emoji's (werken in elke server).`);
-        target = 'application';
-        existing = await listExisting(rest, target);
-        byName = new Map(existing.map((e) => [e.name, e]));
-        missing = assets.filter((k) => force || !byName.has(prefix + k));
-      }
+      guildRoom = Math.max(0, limit - guildList.filter((e) => !e.animated).length);
     }
 
     let stopped = false;
-    if (missing.length) logger.info(`Emoji's: ${missing.length} icoontje(s) uploaden naar ${target === 'guild' ? `server ${guildId}` : 'de applicatie'}…`);
+    if (missing.length) logger.info(`Emoji's: ${missing.length} icoontje(s) uploaden (${Math.min(guildRoom, missing.length)} naar de server, de rest naar de applicatie)…`);
     for (const key of missing) {
       if (stopped) break;
+      const where = guildRoom > 0 ? 'guild' : 'application';
       try {
         const old = byName.get(prefix + key);
         if (old && force) {
-          await rest.delete(target === 'guild' ? Routes.guildEmoji(guildId, old.id) : Routes.applicationEmoji(config.clientId, old.id)).catch(() => {});
+          await rest.delete(old.where === 'guild' ? Routes.guildEmoji(guildId, old.id) : Routes.applicationEmoji(config.clientId, old.id)).catch(() => {});
         }
-        const created = await upload(rest, target, guildId, prefix + key, path.join(ASSET_DIR, `${key}.png`));
-        byName.set(created.name, created);
+        const created = await upload(rest, where, guildId, prefix + key, path.join(ASSET_DIR, `${key}.png`));
+        byName.set(created.name, { ...created, where });
+        if (where === 'guild') guildRoom--;
         await sleep(400); // emoji-uploads hebben een strenge rate limit
       } catch (e) {
         if (String(e?.name).startsWith('RateLimitError') || e?.retryAfter !== undefined) {
           stopped = true;
           logger.warn(`Emoji's: limiet van Discord bereikt, de overige icoontjes volgen bij een volgende start (over ~${Math.ceil((e.retryAfter || 0) / 60000)} min).`);
+        } else if (where === 'guild' && e?.rawError?.code === 30008) {
+          guildRoom = 0; // server vol: de volgende gaan naar de applicatie
         } else {
           logger.warn(`Emoji "${key}" uploaden mislukt: ${e?.rawError?.message || e.message}`);
         }
@@ -94,7 +97,7 @@ async function sync({ force = false, upload: allowUpload = true } = {}) {
     }
     fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true });
     fs.writeFileSync(CACHE_FILE, JSON.stringify({ target, guildId: target === 'guild' ? guildId : null, emojis }, null, 2));
-    logger.info(`Emoji's: ${Object.keys(emojis).length}/${assets.length} icoontjes klaar (${target}).`);
+    logger.info(`Emoji's: ${Object.keys(emojis).length}/${assets.length} icoontjes klaar.`);
     return emojis;
   } catch (e) {
     logger.warn(`Emoji's synchroniseren mislukt, de bot gebruikt gewone emoji's: ${e?.rawError?.message || e.message}`);

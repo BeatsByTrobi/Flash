@@ -30,7 +30,7 @@ const GuildSchema = new Schema({
     },
     antiSpam: {
       enabled: { type: Boolean, default: false },
-      maxMessages: { type: Number, default: 6 },
+      maxMessages: { type: Number, default: 5 },
       intervalSeconds: { type: Number, default: 5 },
       maxDuplicates: { type: Number, default: 3 },
       maxMentions: { type: Number, default: 5 },
@@ -41,6 +41,27 @@ const GuildSchema = new Schema({
       list: { type: [String], default: [] },
       action: { type: String, default: 'delete' },
     },
+    caps: {
+      enabled: { type: Boolean, default: false },
+      percent: { type: Number, default: 70 },
+      minLength: { type: Number, default: 12 },
+      action: { type: String, default: 'delete' },
+    },
+    emojis: {
+      enabled: { type: Boolean, default: false },
+      max: { type: Number, default: 10 },
+      action: { type: String, default: 'delete' },
+    },
+    // Kanaal-flood: veel berichten van meerdere mensen tegelijk -> tijdelijk slowmode.
+    raid: {
+      enabled: { type: Boolean, default: false },
+      maxMessages: { type: Number, default: 15 },
+      intervalSeconds: { type: Number, default: 6 },
+      slowmodeSeconds: { type: Number, default: 10 },
+      durationSeconds: { type: Number, default: 120 },
+    },
+    // Eerste overtreding: alleen verwijderen + waarschuwing. Pas daarna de ingestelde straf.
+    warnFirst: { type: Boolean, default: true },
     timeoutSeconds: { type: Number, default: 300 },
   },
 
@@ -76,6 +97,11 @@ const GuildSchema = new Schema({
     enabled: { type: Boolean, default: false },
     channelId: { type: String, default: null },
     message: { type: String, default: null },
+    title: { type: String, default: null },
+    lines: { type: String, default: null }, // extra regels, bijv. "{ic:scroll} Lees de regels in #regels"
+    footer: { type: String, default: null },
+    imageUrl: { type: String, default: null }, // banner onder het bericht
+    color: { type: String, default: null },
     image: { type: Boolean, default: true },
     autoRoles: { type: [String], default: [] },
   },
@@ -83,6 +109,11 @@ const GuildSchema = new Schema({
     enabled: { type: Boolean, default: false },
     channelId: { type: String, default: null },
     message: { type: String, default: null },
+    title: { type: String, default: null },
+    lines: { type: String, default: null },
+    footer: { type: String, default: null },
+    imageUrl: { type: String, default: null },
+    color: { type: String, default: null },
   },
 
   tickets: {
@@ -108,6 +139,39 @@ const GuildSchema = new Schema({
     stationName: { type: String, default: null },
     streamUrl: { type: String, default: null },
   },
+
+  leveling: {
+    enabled: { type: Boolean, default: false },
+    xpMin: { type: Number, default: 15 },
+    xpMax: { type: Number, default: 25 },
+    cooldownSeconds: { type: Number, default: 60 },
+    voiceEnabled: { type: Boolean, default: true },
+    voicePerMinute: { type: Number, default: 5 },
+    // Waar de level-up melding komt: current (zelfde kanaal), channel, dm of off.
+    announceMode: { type: String, default: 'current' },
+    announceChannelId: { type: String, default: null },
+    message: { type: String, default: null },
+    rewards: { type: [{ _id: false, level: Number, roleId: String }], default: [] },
+    stackRewards: { type: Boolean, default: true }, // false: alleen de hoogste beloningsrol houden
+    multipliers: { type: [{ _id: false, roleId: String, multiplier: Number }], default: [] },
+    noXpChannels: { type: [String], default: [] },
+    noXpRoles: { type: [String], default: [] },
+    cardColor: { type: String, default: null },
+  },
+
+  qotd: {
+    enabled: { type: Boolean, default: false },
+    channelId: { type: String, default: null },
+    roleId: { type: String, default: null },
+    hour: { type: Number, default: 12 }, // uur in de tijdzone hieronder
+    timezone: { type: String, default: 'Europe/Amsterdam' },
+    thread: { type: Boolean, default: true },
+    lastPostedDay: { type: String, default: null }, // YYYY-MM-DD, voorkomt dubbel posten
+    counter: { type: Number, default: 0 },
+    custom: { type: [String], default: [] }, // eigen vragen gaan vóór de API
+  },
+
+  joinMessageSent: { type: Boolean, default: false },
 
   monitorPanel: { channelId: { type: String, default: null }, messageId: { type: String, default: null } },
 

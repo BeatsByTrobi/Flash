@@ -29,6 +29,7 @@ function clip(str, max = MAX_TEXT) {
  * @param {string} [o.thumbnail] url
  * @param {string|string[]} [o.image] url(s) voor een media gallery
  * @param {string} [o.footer]
+ * @param {boolean} [o.footerDivider] lijn boven de voettekst
  * @param {ActionRowBuilder[]} [o.rows]
  */
 function container(o = {}) {
@@ -71,7 +72,7 @@ function container(o = {}) {
   }
 
   if (o.footer) {
-    c.addSeparatorComponents(new SeparatorBuilder().setDivider(false).setSpacing(SeparatorSpacingSize.Small));
+    c.addSeparatorComponents(new SeparatorBuilder().setDivider(!!o.footerDivider).setSpacing(SeparatorSpacingSize.Small));
     c.addTextDisplayComponents(new TextDisplayBuilder().setContent(`-# ${clip(o.footer, 500)}`));
   }
   return c;

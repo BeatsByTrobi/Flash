@@ -12,6 +12,7 @@
   "owners": [],
   "supportServer": "",
   "mongoUri": "mongodb://127.0.0.1:27017/flash",
+  "mongoIpFamily": 4,
   "emojis": {
     "enabled": true,
     "target": "guild",
@@ -130,5 +131,10 @@
     "userAgent": "FlashDiscordBot/1.0 (+https://github.com/beatsbytrobi/flash)",
     "someRandomApiBase": "https://some-random-api.com",
     "radioBrowserBase": "https://all.api.radio-browser.info"
+  },
+  "presence": {
+    "status": "online",
+    "intervalSeconds": 30,
+    "statuses": []
   }
 }

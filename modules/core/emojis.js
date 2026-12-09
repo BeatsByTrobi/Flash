@@ -19,6 +19,13 @@ const FALLBACK = {
   next: '▶️', prev: '◀️', up: '⬆️', down: '⬇️', card: '💳', gift: '🎁', gem: '💎', list: '📝',
   compass: '🧭', water: '🌊', code: '💻', game: '🎮', dot: '⚪', grey: '⚫', green: '🟢', yellow: '🟡',
   red: '🔴', purple: '🟣',
+  // Extra set (Lucide-lijnicoontjes en merk-logo's van Simple Icons, wit gerenderd).
+  level: '📈', rank: '🏅', cloud: '☁️', sun: '☀️', rain: '🌧️', snow: '❄️', thermo: '🌡️', wind: '💨',
+  globe: '🌍', radio: '📻', question: '❓', fire: '🔥', wand: '🪄', package: '📦', book: '📖', calendar: '📅',
+  clock: '🕒', bell: '🔔', server: '🖥️', wave: '👋', rocket: '🚀', chat: '💬', brush: '🖌️', home: '🏠',
+  mappin: '📍', drop: '💧', language: '🌐', bolt: '⚡', plus: '➕', pencil: '✏️', chart: '📊', door: '🚪',
+  storm: '⛈️', fog: '🌫️', partly: '⛅', moon: '🌙', gauge: '⏱️', sunrise: '🌅', sunset: '🌇', users: '👥',
+  github: '🐙', twitter: '🐦', npm: '📦', wiki: '📚', google: '🔎', pypi: '🐍', anime: '🎌',
 };
 
 let map = null;

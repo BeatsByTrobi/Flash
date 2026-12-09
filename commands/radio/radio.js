@@ -1,70 +1,64 @@
 'use strict';
-const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+const { SlashCommandBuilder } = require('discord.js');
 const ui = require('../../modules/core/ui');
 const radio = require('../../modules/music/radio');
+const browser = require('../../modules/music/handlers');
 const settings = require('../../modules/core/guildSettings');
-const { ic } = require('../../modules/core/emojis');
+
+// Landcode bij de taal van de server, voor de vooraf geladen lijst in de autocomplete.
+const LANG_COUNTRY = { nl: 'NL', en: 'GB', de: 'DE', fr: 'FR', es: 'ES' };
 
 module.exports = {
-  data: new SlashCommandBuilder().setName('radio').setDescription('Luister naar radiostations, ook 24/7.')
-    .addSubcommand((s) => s.setName('play').setDescription('Speel een radiostation af')
-      .addStringOption((o) => o.setName('station').setDescription('Zoek een station').setRequired(true).setAutocomplete(true))
-      .addBooleanOption((o) => o.setName('24_7').setDescription('24/7 in dit kanaal blijven (Manage Server nodig)')))
-    .addSubcommand((s) => s.setName('stop').setDescription('Stop de radio (en 24/7)'))
-    .addSubcommand((s) => s.setName('info').setDescription('Huidige radio-instellingen')),
-  cooldown: 4,
+  data: new SlashCommandBuilder().setName('radio').setDescription('Luister 24/7 naar radiostations uit de hele wereld.')
+    .addSubcommand((s) => s.setName('browse').setDescription('Kies een land en station uit een menu'))
+    .addSubcommand((s) => s.setName('play').setDescription('Speel een radiostation af (24/7)')
+      .addStringOption((o) => o.setName('station').setDescription('Kies uit de lijst of zoek een station').setRequired(true).setAutocomplete(true)))
+    .addSubcommand((s) => s.setName('stop').setDescription('Stop de radio en laat de bot het kanaal verlaten'))
+    .addSubcommand((s) => s.setName('info').setDescription('Wat speelt er nu')),
+  cooldown: 3,
   async execute(interaction, { t }) {
     const sub = interaction.options.getSubcommand();
     if (!interaction.client.lavalink) return interaction.reply(ui.error(t('music.errors.disabled'), { ephemeral: true }));
 
+    if (sub === 'browse') {
+      await interaction.deferReply();
+      return interaction.editReply(ui.payload(await browser.home(t, interaction.guild, interaction.client)));
+    }
     if (sub === 'info') {
       const s = await settings.get(interaction.guildId);
       const player = interaction.client.lavalink.getPlayer(interaction.guildId);
       return interaction.reply(ui.msg({
-        title: `${ic('headphones')} Radio`,
+        title: 'Radio',
+        icon: 'radio',
         fields: [
-          { name: t('radio.station'), value: player?.get('radio')?.stationName || s.radio.stationName || '-' },
-          { name: '24/7', value: s.radio.enabled247 ? `${ic('tick')} <#${s.radio.voiceChannelId}>` : ic('cross') },
+          { name: t('radio.station'), value: player?.get('radio')?.stationName || s.radio.stationName || '-', icon: 'music', inline: true },
+          { name: t('common.channel'), value: player?.voiceChannelId ? `<#${player.voiceChannelId}>` : s.radio.voiceChannelId ? `<#${s.radio.voiceChannelId}>` : '-', icon: 'mic', inline: true },
+          { name: '24/7', value: s.radio.enabled247 ? `${ui.ic('green')} ${t('common.enabled')}` : `${ui.ic('red')} ${t('common.disabled')}`, icon: 'clock', inline: true },
         ],
       }, { ephemeral: true }));
     }
     if (sub === 'stop') {
-      const s = await settings.get(interaction.guildId);
-      if (s.radio.enabled247 && !interaction.memberPermissions.has(PermissionFlagsBits.ManageGuild)) return interaction.reply(ui.error(t('radio.need_manage'), { ephemeral: true }));
-      await radio.stop(interaction.client, interaction.guildId);
+      const err = await browser.stop(interaction, t);
+      if (err) return interaction.reply(ui.error(t(err), { ephemeral: true }));
       return interaction.reply(ui.success(t('radio.stopped')));
     }
 
-    const vc = interaction.member.voice?.channel;
-    if (!vc) return interaction.reply(ui.error(t('music.errors.not_in_voice'), { ephemeral: true }));
-    const is247 = interaction.options.getBoolean('24_7') ?? false;
-    if (is247 && !interaction.memberPermissions.has(PermissionFlagsBits.ManageGuild)) return interaction.reply(ui.error(t('radio.need_manage'), { ephemeral: true }));
     await interaction.deferReply();
-    const station = await radio.byUuid(interaction.options.getString('station')).catch(() => null)
-      || (await radio.search(interaction.options.getString('station'), 1).catch(() => []))[0];
-    if (!station?.url_resolved) return interaction.editReply(ui.error(t('radio.not_found')));
-    const data = { voiceChannelId: vc.id, textChannelId: interaction.channelId, streamUrl: station.url_resolved, stationName: station.name.trim(), stationUuid: station.stationuuid, is247, requester: interaction.user };
+    const q = interaction.options.getString('station');
+    const station = await radio.byUuid(q).catch(() => null) || (await radio.search(q, 1).catch(() => []))[0];
     try {
-      await radio.start(interaction.client, interaction.guildId, data);
+      return interaction.editReply(ui.payload(await browser.play(interaction, t, station)));
     } catch (e) {
-      return interaction.editReply(ui.error(t(`radio.errors.${['NO_VOICE_PERMS', 'STREAM_FAILED'].includes(e.message) ? e.message : 'GENERIC'}`)));
+      return interaction.editReply(ui.error(t(browser.errorKey(e.message))));
     }
-    await settings.update(interaction.guildId, { $set: {
-      'radio.enabled247': is247, 'radio.voiceChannelId': vc.id, 'radio.textChannelId': interaction.channelId,
-      'radio.streamUrl': data.streamUrl, 'radio.stationName': data.stationName, 'radio.stationUuid': data.stationUuid,
-    } });
-    return interaction.editReply(ui.msg({
-      title: `${ic('headphones')} ${data.stationName}`,
-      thumbnail: station.favicon && /^https:\/\//.test(station.favicon) ? station.favicon : undefined,
-      description: t('radio.playing', { channel: `${vc}` }) + (is247 ? `\n${t('radio.247_on')}` : ''),
-      fields: [{ name: t('radio.info'), value: [station.country, station.tags?.split(',').slice(0, 3).join(', '), station.bitrate ? `${station.bitrate} kbps` : null].filter(Boolean).join(' • ') || '-' }],
-      footer: 'radio-browser.info',
-    }));
   },
-  async autocomplete(interaction) {
-    const q = interaction.options.getFocused();
-    if (!q || q.length < 2) return interaction.respond([]);
-    const list = await radio.search(q, 25).catch(() => []);
-    return interaction.respond(list.filter((s) => s.url_resolved).slice(0, 25).map((s) => ({ name: `${s.name.trim()} ${s.countrycode ? `(${s.countrycode})` : ''}`.slice(0, 100), value: s.stationuuid })));
+  async autocomplete(interaction, { lang }) {
+    const q = interaction.options.getFocused().trim();
+    // Zonder zoekterm: meteen een lijst met populaire stations (eigen land eerst).
+    const list = q.length < 2 ? await radio.popular(LANG_COUNTRY[lang]).catch(() => []) : await radio.search(q, 25).catch(() => []);
+    return interaction.respond(list.filter((s) => s.url_resolved).slice(0, 25).map((s) => ({
+      name: `${s.name.trim()}${s.countrycode ? ` · ${s.countrycode}` : ''}${s.tags ? ` · ${s.tags.split(',')[0]}` : ''}`.slice(0, 100),
+      value: s.stationuuid,
+    })));
   },
 };

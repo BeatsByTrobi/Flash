@@ -12,4 +12,5 @@ module.exports = {
   Partner: require('./Partner'),
   Monitor: require('./Monitor'),
   ShardStat: require('./ShardStat'),
+  Level: require('./Level'),
 };

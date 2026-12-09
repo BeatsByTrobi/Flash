@@ -3,6 +3,8 @@ const { Events } = require('discord.js');
 const settings = require('../modules/core/guildSettings');
 const automod = require('../modules/automod/automod');
 const minigames = require('../modules/minigames');
+const leveling = require('../modules/leveling/leveling');
+const logger = require('../modules/core/logger');
 
 module.exports = {
   name: Events.MessageCreate,
@@ -11,6 +13,8 @@ module.exports = {
     const s = await settings.get(message.guildId);
     // AutoMod eerst: als het bericht verwijderd is, stopt de verwerking.
     if (await automod.handle(message, s)) return;
-    await minigames.handle(message, s);
+    // Leveling en minigames los van elkaar: een databasefout in de één stopt de ander niet.
+    leveling.onMessage(message, s).catch((e) => logger.debug('Leveling-fout:', e.message));
+    await minigames.handle(message, s).catch((e) => logger.debug('Minigame-fout:', e.message));
   },
 };

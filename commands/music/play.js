@@ -22,7 +22,12 @@ module.exports = {
     const lavalink = interaction.client.lavalink;
 
     let player = lavalink.getPlayer(interaction.guildId);
-    if (player?.get('radio')) { await player.destroy('music-over-radio').catch(() => {}); player = null; }
+    if (player?.get('radio')) {
+      // Muziek gaat voor: radio uit (ook 24/7), anders zet de watchdog hem terug.
+      await require('../../modules/core/guildSettings').update(interaction.guildId, { $set: { 'radio.enabled247': false } });
+      await player.destroy('music-over-radio').catch(() => {});
+      player = null;
+    }
     if (!player) {
       player = lavalink.createPlayer({ guildId: interaction.guildId, voiceChannelId: vc.id, textChannelId: interaction.channelId, selfDeaf: true, volume: config.music.defaultVolume ?? 70 });
     }

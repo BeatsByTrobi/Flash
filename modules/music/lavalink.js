@@ -37,7 +37,11 @@ function setup(client) {
   });
 
   const nm = client.lavalink.nodeManager;
-  nm.on('connect', (node) => logger.info(`Lavalink node "${node.id}" verbonden`));
+  nm.on('connect', (node) => {
+    logger.info(`Lavalink node "${node.id}" verbonden`);
+    // Na een (her)verbinding meteen de 24/7-radio terugzetten.
+    setTimeout(() => require('./radio').restoreNow(client).catch(() => {}), 3000).unref();
+  });
   nm.on('disconnect', (node, reason) => logger.warn(`Lavalink node "${node.id}" verbroken: ${reason?.reason || ''}`));
   nm.on('error', (node, err) => logger.debug(`Lavalink node "${node.id}" fout: ${err?.message || err}`));
 

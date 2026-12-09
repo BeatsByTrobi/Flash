@@ -16,6 +16,7 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "discord.js": "^14.28.1",
     "jimp": "^1.7.0",
     "lavalink-client": "^2.11.2",

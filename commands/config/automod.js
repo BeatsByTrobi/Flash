@@ -3,12 +3,18 @@ const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
 const ui = require('../../modules/core/ui');
 const settings = require('../../modules/core/guildSettings');
 const { normalizeWord } = require('../../modules/automod/normalize');
-const { ic } = require('../../modules/core/emojis');
 
 const actions = [{ name: 'delete', value: 'delete' }, { name: 'warn', value: 'warn' }, { name: 'timeout', value: 'timeout' }];
 
 module.exports = {
   data: new SlashCommandBuilder().setName('automod').setDescription('Stel AutoMod in.')
+    .addSubcommand((s) => s.setName('setup').setDescription('Alles instellen met één paneel (aanrader)'))
+    .addSubcommand((s) => s.setName('filters').setDescription('Hoofdletter-, emoji- en flood-filter fijn afstellen')
+      .addIntegerOption((o) => o.setName('caps_percent').setDescription('Hoeveel % hoofdletters is te veel').setMinValue(40).setMaxValue(100))
+      .addIntegerOption((o) => o.setName('max_emojis').setDescription('Max emoji\'s per bericht').setMinValue(2).setMaxValue(50))
+      .addIntegerOption((o) => o.setName('flood_messages').setDescription('Berichten in een kanaal voordat slowmode aangaat').setMinValue(5).setMaxValue(100))
+      .addIntegerOption((o) => o.setName('flood_interval').setDescription('Binnen hoeveel seconden').setMinValue(2).setMaxValue(60))
+      .addIntegerOption((o) => o.setName('slowmode').setDescription('Slowmode in seconden tijdens een flood').setMinValue(2).setMaxValue(120)))
     .addSubcommand((s) => s.setName('toggle').setDescription('AutoMod in- of uitschakelen')
       .addBooleanOption((o) => o.setName('enabled').setDescription('Aan of uit').setRequired(true)))
     .addSubcommandGroup((g) => g.setName('words').setDescription('Woordenfilter')
@@ -39,7 +45,7 @@ module.exports = {
     .addSubcommand((s) => s.setName('ignore').setDescription('Kanaal of rol uitzonderen (toggle)')
       .addChannelOption((o) => o.setName('channel').setDescription('Kanaal'))
       .addRoleOption((o) => o.setName('role').setDescription('Rol')))
-    .addSubcommand((s) => s.setName('status').setDescription('Huidige AutoMod-instellingen'))
+    .addSubcommand((s) => s.setName('status').setDescription('Huidige AutoMod-instellingen (zelfde paneel als setup)'))
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
   userPermissions: [PermissionFlagsBits.ManageGuild],
   async execute(interaction, { t }) {
@@ -48,6 +54,19 @@ module.exports = {
     const gid = interaction.guildId;
     const opt = interaction.options;
     const done = (key, vars) => interaction.reply(ui.success(t(key, vars)));
+
+    if (!group && (sub === 'setup' || sub === 'status')) {
+      const s = await settings.get(gid);
+      return interaction.reply(ui.payload(require('../../modules/automod/handlers').panel(t, s), { ephemeral: true }));
+    }
+    if (!group && sub === 'filters') {
+      const set = {};
+      const map = { caps_percent: 'caps.percent', max_emojis: 'emojis.max', flood_messages: 'raid.maxMessages', flood_interval: 'raid.intervalSeconds', slowmode: 'raid.slowmodeSeconds' };
+      for (const [o, f] of Object.entries(map)) if (opt.getInteger(o) !== null) set[`automod.${f}`] = opt.getInteger(o);
+      if (!Object.keys(set).length) return interaction.reply(ui.error(t('automod.panel.nothing_changed'), { ephemeral: true }));
+      await settings.update(gid, { $set: set });
+      return done('config.automod.saved');
+    }
 
     if (!group && sub === 'toggle') {
       await settings.update(gid, { $set: { 'automod.enabled': opt.getBoolean('enabled') } });
@@ -115,19 +134,5 @@ module.exports = {
       await settings.update(gid, ops);
       return done('config.automod.saved');
     }
-    // status
-    const a = (await settings.get(gid)).automod;
-    const onoff = (v) => (v ? ic('green') : ic('red'));
-    return interaction.reply(ui.msg({
-      title: t('config.automod.status_title'),
-      description: `${onoff(a.enabled)} **AutoMod** ${a.enabled ? t('common.enabled') : t('common.disabled')}`,
-      fields: [
-        { name: `${onoff(a.words.enabled)} ${t('config.automod.words')}`, value: `${t('automod.action')}: ${t(`automod.actions.${a.words.action}`)} • ${a.words.list.length} ${t('config.automod.words_count')}` },
-        { name: `${onoff(a.antiLink.enabled)} ${t('config.automod.links')}`, value: `${t('automod.action')}: ${t(`automod.actions.${a.antiLink.action}`)} • Invites: ${a.antiLink.allowInvites ? ic('tick') : ic('cross')}\n${t('config.automod.allowed')}: ${a.antiLink.allowedDomains.join(', ') || '-'}` },
-        { name: `${onoff(a.antiSpam.enabled)} ${t('config.automod.spam')}`, value: `${a.antiSpam.maxMessages}/${a.antiSpam.intervalSeconds}s • dup ${a.antiSpam.maxDuplicates} • @ ${a.antiSpam.maxMentions} • ${t(`automod.actions.${a.antiSpam.action}`)}` },
-        { name: t('config.automod.timeout'), value: `${a.timeoutSeconds}s` },
-        { name: t('config.automod.ignored'), value: [...a.ignoredChannels.map((c) => `<#${c}>`), ...a.ignoredRoles.map((r) => `<@&${r}>`)].join(' ') || '-' },
-      ],
-    }, { ephemeral: true }));
   },
 };

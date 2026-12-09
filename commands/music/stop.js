@@ -10,6 +10,8 @@ module.exports = {
     const err = voiceCheck(interaction);
     if (err) return interaction.reply(ui.error(t(err), { ephemeral: true }));
     const player = interaction.client.lavalink.getPlayer(interaction.guildId);
+    // Ook de 24/7-radio uitzetten, anders start de radio-watchdog hem opnieuw.
+    if (player.get('radio')) await require('../../modules/core/guildSettings').update(interaction.guildId, { $set: { 'radio.enabled247': false } });
     await player.destroy('stop');
     return interaction.reply(ui.success(t('music.stopped')));
   },
