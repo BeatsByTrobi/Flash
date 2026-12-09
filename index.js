@@ -60,7 +60,6 @@ process.on('unhandledRejection', (e) => logger.error('Unhandled rejection:', e))
 process.on('uncaughtException', (e) => logger.error('Uncaught exception:', e));
 
 (async () => {
-  await connect();
   // Zonder ShardingManager (direct `node index.js`) deployen we hier de commands;
   // onder shard.js doet de manager dat al één keer voor alle shards.
   if (!process.env.SHARDING_MANAGER) {
@@ -74,6 +73,9 @@ process.on('uncaughtException', (e) => logger.error('Uncaught exception:', e));
     await Promise.race([sync, new Promise((r) => setTimeout(r, 20000))]);
     require('./modules/core/emojis').reload();
   }
+  // Database pas na commands en icoontjes: die hebben hem niet nodig. connect() blijft opnieuw
+  // proberen tot het lukt, dus de bot logt pas in als de database bereikbaar is.
+  await connect();
   await client.login(config.token);
 })().catch((e) => {
   logger.error('Opstarten mislukt:', e);
