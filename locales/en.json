@@ -417,7 +417,18 @@
     "greet leave edit": "Edit title, text, lines, footer and banner",
     "greet leave color": "Color of the side bar",
     "greet leave color hex": "For example #FFC400 (empty = default)",
-    "greet leave reset": "Reset the layout to default"
+    "greet leave reset": "Reset the layout to default",
+    "info": "Info about the bot, server and users",
+    "mod": "Moderation: ban, kick, timeout, warnings and more",
+    "config": "Server settings: AutoMod, logs, welcome, language and more",
+    "community": "Polls, suggestions, applications and question of the day",
+    "eco": "Economy: money, jobs, shop, fishing and gambling",
+    "rpg": "RPG: adventures, fights and training",
+    "fun": "Fun commands and image effects",
+    "utility": "Handy tools like echo and embeds",
+    "music": "Play music in a voice channel",
+    "game": "Minecraft and Roblox lookups",
+    "level": "Levels, rank cards and the leaderboard"
   },
   "help": {
     "title": "{name} — Help",
@@ -885,7 +896,7 @@
       "f_image": "Banner image (https link, optional)",
       "bad_image": "The banner must be a direct https link to an image.",
       "saved": "Saved! This is what it looks like.",
-      "saved_disabled": "Saved! Turn it on with `/greet welcome set` to start sending it.",
+      "saved_disabled": "Saved! Turn it on with `/config welcome set` to start sending it.",
       "reset": "The layout is back to default."
     },
     "feedback": {
@@ -1036,7 +1047,7 @@
     "continue": "Continue",
     "open": "{ic:green} Open",
     "closed": "{ic:red} Closed",
-    "created": "Form **{name}** created. Add questions with `/application question`.",
+    "created": "Form **{name}** created. Add questions with `/community application question`.",
     "deleted": "Form **{name}** deleted.",
     "opened": "Form **{name}** is now open.",
     "closed_now": "Form **{name}** is now closed.",
@@ -1224,7 +1235,7 @@
     },
     "shop": {
       "title": "Shop",
-      "footer": "Buy with /buy item:<id> • Sell with /sell",
+      "footer": "Buy with /eco buy item:<id> • Sell with /eco sell",
       "unknown": "That item does not exist or is not for sale.",
       "level": "You need to be at least level {level}.",
       "owned": "You already own this item (and can only have one).",
@@ -1259,7 +1270,7 @@
     },
     "fish": {
       "title": "Fishing",
-      "no_rod": "You have no rod equipped. Buy one in the `/shop`.",
+      "no_rod": "You have no rod equipped. Buy one in the `/eco shop`.",
       "caught": "You caught a {fish}!\n> **Rarity:** {rarity}\n> **Value:** {price}",
       "used_bait": "Used {bait}"
     },
@@ -1363,7 +1374,7 @@
     },
     "padlock": {
       "name": "Padlock",
-      "desc": "Protects you once against /rob."
+      "desc": "Protects you once against /eco rob."
     },
     "bank_note": {
       "name": "Bank note",
@@ -1371,7 +1382,7 @@
     },
     "lucky_charm": {
       "name": "Four-leaf clover",
-      "desc": "Lower chance of getting caught with /crime."
+      "desc": "Lower chance of getting caught with /eco crime."
     },
     "treasure_map": {
       "name": "Treasure map",
@@ -1436,7 +1447,7 @@
     "losses": "Losses",
     "level_up": "Level up! You are now level **{level}**.",
     "full_hp": "Your HP is already full.",
-    "too_weak": "You are too weak (less than 20% HP). Heal first with `/heal` or a potion.",
+    "too_weak": "You are too weak (less than 20% HP). Heal first with `/rpg heal` or a potion.",
     "stat_names": {
       "atk": "Attack",
       "def": "Defense",
@@ -1752,7 +1763,7 @@
     "level": "Level",
     "messages": "messages",
     "default": "default",
-    "disabled": "Leveling is off in this server. An admin can turn it on with `/leveling setup`.",
+    "disabled": "Leveling is off in this server. An admin can turn it on with `/level setup`.",
     "no_bots": "Bots don't earn XP.",
     "default_message": "{ic:sparkles} GG {user}, you reached **level {level}**!",
     "levelup_title": "Level up!",
@@ -1793,7 +1804,7 @@
     "panel": {
       "title": "Leveling",
       "subtitle": "Members earn XP by chatting and talking in voice.",
-      "footer": "Rewards: /leveling reward add · Multipliers: /leveling multiplier · Placeholders: {user} {level} {server} {roles}",
+      "footer": "Rewards: /level reward add · Multipliers: /level multiplier · Placeholders: {user} {level} {server} {roles}",
       "status": "Leveling",
       "turn_on": "Turn on",
       "turn_off": "Turn off",
@@ -1816,9 +1827,9 @@
       "rewards": "Reward roles",
       "stacked": "(members keep all earned roles)",
       "highest_only": "(only the highest role is kept)",
-      "no_rewards": "No reward roles yet. Add one with `/leveling reward add`.",
+      "no_rewards": "No reward roles yet. Add one with `/level reward add`.",
       "multipliers": "XP multipliers",
-      "no_multipliers": "None. Add one with `/leveling multiplier`."
+      "no_multipliers": "None. Add one with `/level multiplier`."
     }
   },
   "qotd": {
@@ -1837,7 +1848,7 @@
     "added": "Your question is in the queue (#{count}). Server questions always go first.",
     "queue_full": "The queue is full (max 100).",
     "api_down": "The question API is not responding right now.",
-    "not_set": "Set a channel first with `/qotd setup`.",
+    "not_set": "Set a channel first with `/community qotd setup`.",
     "no_perms": "I cannot post in the question channel.",
     "posted": "Posted! [Jump to it]({url})",
     "bad_timezone": "Unknown time zone. Choose one from the list.",
@@ -1947,17 +1958,17 @@
     "guide_full_title": "How to use the bot",
     "guide_full": [
       "### {ic:gear} Setting up",
-      "> `/language` change the language",
-      "> `/automod setup` one panel for all filters (presets included)",
-      "> `/logs` choose where logs go",
-      "> `/greet welcome set` + `/greet welcome edit` welcome messages",
-      "> `/leveling setup` XP, level-up messages and reward roles",
-      "> `/qotd setup` a daily question for your members",
+      "> `/config language` change the language",
+      "> `/config automod setup` one panel for all filters (presets included)",
+      "> `/config logs` choose where logs go",
+      "> `/config welcome set` + `/config welcome edit` welcome messages",
+      "> `/level setup` XP, level-up messages and reward roles",
+      "> `/community qotd setup` a daily question for your members",
       "> `/ticket` support tickets with a button panel",
       "### {ic:users} For everyone",
-      "> `/rank` and `/levels leaderboard` your level",
+      "> `/level rank` and `/level leaderboard` your level",
       "> `/radio browse` 24/7 radio from any country",
-      "> `/weather` weather for any city",
+      "> `/search weather` weather for any city",
       "> `/search` Google, GitHub, npm, X, Wikipedia and more",
       "> `/help` every command, sorted by category",
       "-# Tip: most settings are buttons and menus, you rarely need to type options."

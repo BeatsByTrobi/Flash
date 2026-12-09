@@ -247,7 +247,21 @@
     "greet leave edit": "Titel, tekst, regels, voettekst en banner aanpassen",
     "greet leave color": "Kleur van de zijbalk",
     "greet leave color hex": "Bijv. #FFC400 (leeg = standaard)",
-    "greet leave reset": "Opmaak terugzetten naar standaard"
+    "greet leave reset": "Opmaak terugzetten naar standaard",
+    "info": "Info over de bot, server en gebruikers",
+    "mod": "Moderatie: ban, kick, time-out, waarschuwingen en meer",
+    "config": "Serverinstellingen: AutoMod, logs, welkom, taal en meer",
+    "community": "Polls, suggesties, sollicitaties en vraag van de dag",
+    "eco": "Economie: geld, werken, winkel, vissen en gokken",
+    "rpg": "RPG: avonturen, gevechten en trainen",
+    "fun": "Leuke commands en afbeeldingseffecten",
+    "utility": "Handige tools zoals echo en embeds",
+    "music": "Muziek afspelen in een voicekanaal",
+    "game": "Minecraft en Roblox opzoeken",
+    "level": "Levels, rank-kaarten en de ranglijst",
+    "ticket": "Supporttickets",
+    "partner": "Partnerberichten",
+    "monitor": "Websites en servers bewaken"
   },
   "help": {
     "title": "{name} — Help",
@@ -715,7 +729,7 @@
       "f_image": "Bannerafbeelding (https-link, optioneel)",
       "bad_image": "De banner moet een directe https-link naar een afbeelding zijn.",
       "saved": "Opgeslagen! Zo ziet het eruit.",
-      "saved_disabled": "Opgeslagen! Zet het aan met `/greet welcome set` om het te gaan versturen.",
+      "saved_disabled": "Opgeslagen! Zet het aan met `/config welcome set` om het te gaan versturen.",
       "reset": "De opmaak staat weer op standaard."
     },
     "feedback": {
@@ -866,7 +880,7 @@
     "continue": "Verder",
     "open": "{ic:green} Open",
     "closed": "{ic:red} Gesloten",
-    "created": "Formulier **{name}** aangemaakt. Voeg vragen toe met `/application question`.",
+    "created": "Formulier **{name}** aangemaakt. Voeg vragen toe met `/community application question`.",
     "deleted": "Formulier **{name}** verwijderd.",
     "opened": "Formulier **{name}** is geopend.",
     "closed_now": "Formulier **{name}** is gesloten.",
@@ -1054,7 +1068,7 @@
     },
     "shop": {
       "title": "Winkel",
-      "footer": "Koop met /buy item:<id> • Verkoop met /sell",
+      "footer": "Koop met /eco buy item:<id> • Verkoop met /eco sell",
       "unknown": "Dat item bestaat niet of is niet te koop.",
       "level": "Je moet minimaal level {level} zijn.",
       "owned": "Je hebt dit item al (en kunt er maar één van hebben).",
@@ -1089,7 +1103,7 @@
     },
     "fish": {
       "title": "Vissen",
-      "no_rod": "Je hebt geen hengel uitgerust. Koop er een in de `/shop`.",
+      "no_rod": "Je hebt geen hengel uitgerust. Koop er een in de `/eco shop`.",
       "caught": "Je ving een {fish}!\n> **Zeldzaamheid:** {rarity}\n> **Waarde:** {price}",
       "used_bait": "{bait} gebruikt"
     },
@@ -1193,7 +1207,7 @@
     },
     "padlock": {
       "name": "Hangslot",
-      "desc": "Beschermt je één keer tegen /rob."
+      "desc": "Beschermt je één keer tegen /eco rob."
     },
     "bank_note": {
       "name": "Bankbrief",
@@ -1201,7 +1215,7 @@
     },
     "lucky_charm": {
       "name": "Klavertjevier",
-      "desc": "Minder kans om gepakt te worden bij /crime."
+      "desc": "Minder kans om gepakt te worden bij /eco crime."
     },
     "treasure_map": {
       "name": "Schatkaart",
@@ -1266,7 +1280,7 @@
     "losses": "Verloren",
     "level_up": "Level omhoog! Je bent nu level **{level}**.",
     "full_hp": "Je HP is al vol.",
-    "too_weak": "Je bent te zwak (minder dan 20% HP). Genees eerst met `/heal` of een drankje.",
+    "too_weak": "Je bent te zwak (minder dan 20% HP). Genees eerst met `/rpg heal` of een drankje.",
     "stat_names": {
       "atk": "Aanval",
       "def": "Verdediging",
@@ -1582,7 +1596,7 @@
     "level": "Level",
     "messages": "berichten",
     "default": "standaard",
-    "disabled": "Levels staan uit in deze server. Een admin kan ze aanzetten met `/leveling setup`.",
+    "disabled": "Levels staan uit in deze server. Een admin kan ze aanzetten met `/level setup`.",
     "no_bots": "Bots verdienen geen XP.",
     "default_message": "{ic:sparkles} GG {user}, je bent nu **level {level}**!",
     "levelup_title": "Level omhoog!",
@@ -1623,7 +1637,7 @@
     "panel": {
       "title": "Levels",
       "subtitle": "Leden verdienen XP met chatten en praten in voice.",
-      "footer": "Beloningen: /leveling reward add · Multipliers: /leveling multiplier · Placeholders: {user} {level} {server} {roles}",
+      "footer": "Beloningen: /level reward add · Multipliers: /level multiplier · Placeholders: {user} {level} {server} {roles}",
       "status": "Levels",
       "turn_on": "Aanzetten",
       "turn_off": "Uitzetten",
@@ -1646,9 +1660,9 @@
       "rewards": "Beloningsrollen",
       "stacked": "(leden houden alle verdiende rollen)",
       "highest_only": "(alleen de hoogste rol blijft)",
-      "no_rewards": "Nog geen beloningsrollen. Voeg er een toe met `/leveling reward add`.",
+      "no_rewards": "Nog geen beloningsrollen. Voeg er een toe met `/level reward add`.",
       "multipliers": "XP-multipliers",
-      "no_multipliers": "Geen. Voeg er een toe met `/leveling multiplier`."
+      "no_multipliers": "Geen. Voeg er een toe met `/level multiplier`."
     }
   },
   "qotd": {
@@ -1667,7 +1681,7 @@
     "added": "Je vraag staat in de wachtrij (#{count}). Vragen van de server gaan altijd voor.",
     "queue_full": "De wachtrij is vol (max 100).",
     "api_down": "De vragen-API reageert nu niet.",
-    "not_set": "Stel eerst een kanaal in met `/qotd setup`.",
+    "not_set": "Stel eerst een kanaal in met `/community qotd setup`.",
     "no_perms": "Ik kan niet posten in het vragenkanaal.",
     "posted": "Geplaatst! [Ga ernaartoe]({url})",
     "bad_timezone": "Onbekende tijdzone. Kies er een uit de lijst.",
@@ -1777,17 +1791,17 @@
     "guide_full_title": "Zo gebruik je de bot",
     "guide_full": [
       "### {ic:gear} Instellen",
-      "> `/language` de taal wijzigen",
-      "> `/automod setup` één paneel voor alle filters (met voorinstellingen)",
-      "> `/logs` kiezen waar logs heen gaan",
-      "> `/greet welcome set` + `/greet welcome edit` welkomstberichten",
-      "> `/leveling setup` XP, level-up berichten en beloningsrollen",
-      "> `/qotd setup` elke dag een vraag voor je leden",
+      "> `/config language` de taal wijzigen",
+      "> `/config automod setup` één paneel voor alle filters (met voorinstellingen)",
+      "> `/config logs` kiezen waar logs heen gaan",
+      "> `/config welcome set` + `/config welcome edit` welkomstberichten",
+      "> `/level setup` XP, level-up berichten en beloningsrollen",
+      "> `/community qotd setup` elke dag een vraag voor je leden",
       "> `/ticket` supporttickets met een knoppenpaneel",
       "### {ic:users} Voor iedereen",
-      "> `/rank` en `/levels leaderboard` je level",
+      "> `/level rank` en `/level leaderboard` je level",
       "> `/radio browse` 24/7 radio uit elk land",
-      "> `/weather` het weer in elke stad",
+      "> `/search weather` het weer in elke stad",
       "> `/search` Google, GitHub, npm, X, Wikipedia en meer",
       "> `/help` alle commands, per categorie",
       "-# Tip: de meeste instellingen zijn knoppen en menu's, je hoeft zelden opties te typen."

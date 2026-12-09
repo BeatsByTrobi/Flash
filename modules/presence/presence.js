@@ -11,10 +11,10 @@ const DEFAULTS = [
   '⚡ /help │ {servers} servers',
   '✦ Serving {users} members',
   '♫ 24/7 radio │ /radio browse',
-  '✦ Level up │ /rank',
+  '✦ Level up │ /level rank',
   '✦ {commands} commands │ /help',
-  '☁ Weather everywhere │ /weather',
-  '✦ Question of the day │ /qotd',
+  '☁ Weather everywhere │ /search weather',
+  '✦ Question of the day │ /community qotd',
   '⚡ Shard {shard}/{shards} │ {ping}ms',
 ];
 

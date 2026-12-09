@@ -1,5 +1,5 @@
 'use strict';
-// Instelpaneel voor leveling (/leveling setup) en de bladerknoppen van de ranglijst.
+// Instelpaneel voor leveling (/level setup) en de bladerknoppen van de ranglijst.
 const {
   ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, ChannelSelectMenuBuilder, RoleSelectMenuBuilder,
   ChannelType, ModalBuilder, TextInputBuilder, TextInputStyle, PermissionFlagsBits,

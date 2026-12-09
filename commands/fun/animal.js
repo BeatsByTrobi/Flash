@@ -4,7 +4,7 @@ const ui = require('../../modules/core/ui');
 const animals = require('../../modules/fun/animals');
 const { ic } = require('../../modules/core/emojis');
 
-/** Gedeeld door /animal, /dog en /cat. */
+/** Gedeeld door /fun animal, /fun dog en /fun cat. */
 async function build(t, type) {
   const r = await animals.animal(type);
   if (!r?.image) throw new Error('NO_IMAGE');

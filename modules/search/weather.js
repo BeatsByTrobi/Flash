@@ -5,7 +5,7 @@ const http = require('../core/http');
 const GEO = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST = 'https://api.open-meteo.com/v1/forecast';
 
-// Vooraf geladen steden: die zie je meteen als je /weather typt, nog voordat je iets zoekt.
+// Vooraf geladen steden: die zie je meteen als je /search weather typt, nog voordat je iets zoekt.
 const POPULAR = [
   ['Amsterdam', 'NL', 52.374, 4.89], ['Rotterdam', 'NL', 51.922, 4.479], ['Den Haag', 'NL', 52.078, 4.288], ['Utrecht', 'NL', 52.091, 5.122],
   ['Eindhoven', 'NL', 51.441, 5.478], ['Groningen', 'NL', 53.219, 6.567], ['Brussel', 'BE', 50.85, 4.349], ['Antwerpen', 'BE', 51.22, 4.4],

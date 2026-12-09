@@ -25,33 +25,23 @@ const catEmoji = (t, cat) => {
   return v === `categories.${cat}.emoji` ? ic('folder') : v;
 };
 
-/** Beschrijving in de juiste taal: locale -> fallback naar de builder. */
-function describe(t, json, path) {
-  const d = i18n.locales.get(t.lang)?.commandDescriptions?.[path] || i18n.locales.get(i18n.DEFAULT)?.commandDescriptions?.[path];
-  return d || json.description;
+/** Beschrijving in de juiste taal, uit de (al vertaalde) command-JSON. */
+function describe(t, node) {
+  const locs = i18n.available().find((l) => l.code === t.lang)?.discordLocales || [];
+  for (const l of locs) if (node.description_localizations?.[l]) return node.description_localizations[l];
+  return node.description;
 }
 
-/** Zet een command om in regels, inclusief subcommands. */
+/** Zet een command om in regels, één per subcommand zoals gebruikers het typen (bijv. /mod ban). */
 function commandLines(t, cmd, ids) {
-  const json = cmd.data.toJSON();
-  const id = ids.get(json.name);
-  const mention = (path) => (id ? `</${path}:${id}>` : `\`/${path}\``);
-  const subs = (json.options || []).filter((o) => o.type === 1 || o.type === 2);
-  // Elk command op een eigen regel met de beschrijving klein en grijs eronder.
-  const line = (path, node) => `${mention(path)}\n-# ${describe(t, node, path)}`;
-  if (!subs.length) return [line(json.name, json)];
-  const lines = [];
-  for (const s of subs) {
-    if (s.type === 2) {
-      for (const ss of s.options || []) lines.push(line(`${json.name} ${s.name} ${ss.name}`, ss));
-    } else {
-      lines.push(line(`${json.name} ${s.name}`, s));
-    }
-  }
-  return lines;
+  return (cmd.paths || []).map(({ path, node }) => {
+    const id = ids.get(path.split(' ')[0]);
+    return `${id ? `</${path}:${id}>` : `\`/${path}\``}\n-# ${describe(t, node)}`;
+  });
 }
 
 async function commandIds(client) {
+  require('../../modules/core/commandHandler').tree(client.commands); // zorgt dat cmd.paths bestaat
   const ids = new Map();
   const cmds = client.application.commands.cache.size ? client.application.commands.cache : await client.application.commands.fetch().catch(() => null);
   cmds?.forEach((c) => ids.set(c.name, c.id));
@@ -104,11 +94,11 @@ module.exports = {
   async execute(interaction, { t }) {
     const name = interaction.options.getString('command');
     if (name) {
-      const cmd = interaction.client.commands.get(name);
+      const cmd = interaction.client.commands.get(name) || interaction.client.commands.find((c) => c.paths?.some((p) => p.path === name));
       if (!cmd) return interaction.reply(ui.error(t('help.not_found'), { ephemeral: true }));
       const ids = await commandIds(interaction.client);
       return interaction.reply(ui.msg({
-        title: `/${cmd.data.name}`,
+        title: `/${cmd.paths?.[0]?.path.split(' ').slice(0, cmd.paths.length > 1 ? -1 : undefined).join(' ') || cmd.data.name}`,
         icon: 'search',
         description: commandLines(t, cmd, ids).join('\n'),
         fields: [
@@ -122,8 +112,10 @@ module.exports = {
   },
   async autocomplete(interaction) {
     const q = interaction.options.getFocused().toLowerCase();
-    const list = [...interaction.client.commands.keys()].filter((n) => n.includes(q)).slice(0, 25);
-    return interaction.respond(list.map((n) => ({ name: `/${n}`, value: n })));
+    require('../../modules/core/commandHandler').tree(interaction.client.commands);
+    const list = [...interaction.client.commands.values()].flatMap((c) => (c.paths || []).map((p) => ({ path: p.path, name: c.data.name })))
+      .filter((x) => x.path.includes(q)).slice(0, 25);
+    return interaction.respond(list.map((x) => ({ name: `/${x.path}`, value: x.name })));
   },
   components: {
     'help-cat': async (interaction, { t }) => {

@@ -28,6 +28,7 @@ function guessLanguage(guild) {
 
 function build(t, client, guild) {
   const id = (name) => client.application?.commands.cache.find((c) => c.name === name)?.id;
+  // Paden zoals gebruikers ze typen (categorie + subcommand).
   const cmd = (path) => { const i = id(path.split(' ')[0]); return i ? `</${path}:${i}>` : `\`/${path}\``; };
   const langs = i18n.available();
   const rows = [
@@ -50,7 +51,7 @@ function build(t, client, guild) {
       '',
       `### ${ic('rocket')} ${t('join.guide_title')}`,
       `> **1.** ${ic('language')} ${t('join.step1')}`,
-      `> **2.** ${ic('gear')} ${t('join.step2', { automod: cmd('automod setup'), leveling: cmd('leveling setup'), welcome: cmd('greet welcome set') })}`,
+      `> **2.** ${ic('gear')} ${t('join.step2', { automod: cmd('config automod setup'), leveling: cmd('level setup'), welcome: cmd('config welcome set') })}`,
       `> **3.** ${ic('info')} ${t('join.step3', { help: cmd('help') })}`,
     ].join('\n'),
     fields: [

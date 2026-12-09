@@ -6,7 +6,7 @@ const { checkHierarchy, parseDuration, formatDuration } = require('../../modules
 
 const MAX = 28 * 86400000; // Discord-limiet: 28 dagen
 
-/** Gedeelde logica, ook gebruikt door /mute. */
+/** Gedeelde logica, ook gebruikt door /mod mute. */
 async function run(interaction, { t }, type = 'timeout') {
   const member = interaction.options.getMember('user');
   const reason = interaction.options.getString('reason');

@@ -9,6 +9,7 @@ const config = require('./config');
 const logger = require('./logger');
 const ui = require('./ui');
 const settings = require('./guildSettings');
+const commandTree = require('./commandTree');
 
 const COMMANDS_DIR = path.join(__dirname, '..', '..', 'commands');
 
@@ -64,12 +65,14 @@ function localize(json) {
   return json;
 }
 
+/** De command-boom (categorieën met subcommands), één keer per set commands opgebouwd. */
+function tree(commands) {
+  if (!commands._tree) Object.defineProperty(commands, '_tree', { value: commandTree.build(commands, localize), configurable: true });
+  return commands._tree;
+}
+
 function toJSON(commands) {
-  return commands.map((c) => {
-    const json = c.data.toJSON();
-    if (json.contexts === undefined && !c.dmAllowed) json.contexts = [0]; // alleen servers
-    return localize(json);
-  });
+  return tree(commands).json;
 }
 
 const cooldowns = new Collection();
@@ -99,7 +102,7 @@ async function safeReply(interaction, payload) {
 }
 
 async function handleCommand(interaction) {
-  const cmd = interaction.client.commands.get(interaction.commandName);
+  const cmd = commandTree.route(tree(interaction.client.commands), interaction);
   if (!cmd) return;
   const ctx = await buildContext(interaction);
   const { t } = ctx;
@@ -108,8 +111,10 @@ async function handleCommand(interaction) {
   if (cmd.ownerOnly && !config.owners.includes(interaction.user.id)) return safeReply(interaction, ui.error(t('errors.owner_only'), { ephemeral: true }));
 
   if (interaction.inGuild()) {
-    if (cmd.userPermissions?.length && !interaction.memberPermissions?.has(cmd.userPermissions)) {
-      return safeReply(interaction, ui.error(t('errors.user_permissions', { perms: permissionNames(t, cmd.userPermissions) }), { ephemeral: true }));
+    // Per subcommand controleren: Discord kan binnen één categorie-command niet per subcommand verbergen.
+    const needed = commandTree.requiredPermissions(cmd);
+    if (needed && !interaction.memberPermissions?.has(needed)) {
+      return safeReply(interaction, ui.error(t('errors.user_permissions', { perms: permissionNames(t, needed) }), { ephemeral: true }));
     }
     if (cmd.botPermissions?.length && !interaction.appPermissions?.has(cmd.botPermissions)) {
       return safeReply(interaction, ui.error(t('errors.bot_permissions', { perms: permissionNames(t, cmd.botPermissions) }), { ephemeral: true }));
@@ -131,13 +136,13 @@ async function handleCommand(interaction) {
   try {
     await cmd.execute(interaction, ctx);
   } catch (e) {
-    logger.error(`Fout in /${interaction.commandName} (guild ${interaction.guildId}):`, e);
+    logger.error(`Fout in /${interaction.commandName} ${cmd.data.name} (guild ${interaction.guildId}):`, e);
     await safeReply(interaction, ui.error(t('errors.generic'), { ephemeral: true }));
   }
 }
 
 async function handleAutocomplete(interaction) {
-  const cmd = interaction.client.commands.get(interaction.commandName);
+  const cmd = commandTree.route(tree(interaction.client.commands), interaction);
   if (!cmd?.autocomplete) return interaction.respond([]).catch(() => {});
   try {
     const ctx = await buildContext(interaction);
@@ -148,4 +153,4 @@ async function handleAutocomplete(interaction) {
   }
 }
 
-module.exports = { loadCommands, toJSON, handleCommand, handleAutocomplete, buildContext, safeReply, COMMANDS_DIR };
+module.exports = { loadCommands, toJSON, tree, handleCommand, handleAutocomplete, buildContext, safeReply, COMMANDS_DIR };

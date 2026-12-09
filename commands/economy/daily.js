@@ -5,7 +5,7 @@ const eco = require('../../modules/economy/economy');
 const config = require('../../modules/core/config');
 const { ts } = require('../../modules/core/utils');
 
-/** Gedeeld door /daily en /weekly. */
+/** Gedeeld door /eco daily en /eco weekly. */
 async function claim(interaction, { t, lang }, key, seconds, amount) {
   const until = await eco.useCooldown(interaction.guildId, interaction.user.id, key, seconds);
   if (until) return interaction.reply(ui.warning(t('economy.cooldown', { time: ts(until) }), { ephemeral: true }));

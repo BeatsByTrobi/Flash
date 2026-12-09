@@ -1,5 +1,5 @@
 'use strict';
-// Het AutoMod-instelpaneel (/automod setup): alles met knoppen en menu's, zonder subcommands.
+// Het AutoMod-instelpaneel (/config automod setup): alles met knoppen en menu's, zonder subcommands.
 const {
   ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, ChannelSelectMenuBuilder, RoleSelectMenuBuilder,
   ChannelType, ModalBuilder, TextInputBuilder, TextInputStyle, PermissionFlagsBits,

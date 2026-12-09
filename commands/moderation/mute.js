@@ -1,5 +1,5 @@
 'use strict';
-// /mute gebruikt de native Discord time-out (betrouwbaarder dan een mute-rol).
+// /mod mute gebruikt de native Discord time-out (betrouwbaarder dan een mute-rol).
 const { PermissionFlagsBits } = require('discord.js');
 const timeout = require('./timeout');
 

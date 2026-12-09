@@ -23,7 +23,7 @@ const ITEMS = {
   // Verbruiksartikelen
   potion_small:  { type: 'consumable', price: 150, icon: 'role', heal: 40 },
   potion_large:  { type: 'consumable', price: 450, icon: 'role', heal: 120 },
-  padlock:       { type: 'consumable', price: 1500, icon: 'lock' }, // beschermt één keer tegen /rob
+  padlock:       { type: 'consumable', price: 1500, icon: 'lock' }, // beschermt één keer tegen /eco rob
   bank_note:     { type: 'consumable', price: 2500, icon: 'card', bank: 2500 }, // verhoogt banklimiet
   lucky_charm:   { type: 'tool', price: 7500, icon: 'star' }, // + kans bij crime en gokken
 

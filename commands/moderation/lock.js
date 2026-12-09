@@ -3,7 +3,7 @@ const { SlashCommandBuilder, PermissionFlagsBits, ChannelType } = require('disco
 const ui = require('../../modules/core/ui');
 const logs = require('../../modules/logging/logger');
 
-/** Gedeeld door /lock en /unlock. */
+/** Gedeeld door /mod lock en /mod unlock. */
 async function setLock(interaction, { t }, locked) {
   const channel = interaction.options.getChannel('channel') || interaction.channel;
   const reason = interaction.options.getString('reason');

@@ -4,7 +4,7 @@ const ui = require('../../modules/core/ui');
 const eco = require('../../modules/economy/economy');
 const { Profile } = require('../../database/models');
 
-/** Gedeeld door /deposit en /withdraw. amount mag een getal of "all" zijn. */
+/** Gedeeld door /eco deposit en /eco withdraw. amount mag een getal of "all" zijn. */
 async function move(interaction, { t, lang }, dir) {
   const gid = interaction.guildId;
   const uid = interaction.user.id;

@@ -147,7 +147,7 @@ De bot gebruikt overal een eigen set witte icoontjes in plaats van gewone emoji'
 
 ## Talen
 
-De taal wordt per server ingesteld met `/language`. Alle teksten staan in `locales/<code>.json`. Een nieuwe taal toevoegen kan zonder codewijziging: kopieer `en.json`, vertaal de waarden, pas `_meta.name` en `_meta.discordLocales` aan (bijv. `["de"]`) en herstart. Ontbrekende sleutels vallen terug op de standaardtaal (`defaultLanguage`, standaard `nl`); `npm run check` laat zien welke sleutels ontbreken. Onder `commandDescriptions` staan de vertaalde beschrijvingen van de slash commands.
+De taal wordt per server ingesteld met `/config language`. Alle teksten staan in `locales/<code>.json`. Een nieuwe taal toevoegen kan zonder codewijziging: kopieer `en.json`, vertaal de waarden, pas `_meta.name` en `_meta.discordLocales` aan (bijv. `["de"]`) en herstart. Ontbrekende sleutels vallen terug op de standaardtaal (`defaultLanguage`, standaard `nl`); `npm run check` laat zien welke sleutels ontbreken. Onder `commandDescriptions` staan de vertaalde beschrijvingen van de slash commands.
 
 ## API-overzicht
 
@@ -174,10 +174,18 @@ De taal wordt per server ingesteld met `/language`. Alle teksten staan in `local
 | Rank-kaarten | lokaal met [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas) + Poppins (OFL) | Geen externe dienst nodig | — |
 | Extra icoontjes | [Lucide](https://lucide.dev) (ISC) en [Simple Icons](https://simpleicons.org) (CC0), wit gerenderd | Aanvulling op de witte set van emoji.gg (weer, radio, levels, merken) | — |
 
+## Commandostructuur
+
+Alle commands staan per categorie onder één slash command (`modules/core/commandTree.js`), bijvoorbeeld `/mod ban`, `/eco balance`, `/music play`, `/config automod setup`, `/level rank`, `/search weather`. Alleen `/help` blijft los. De bestanden in `commands/<map>/` blijven gewoon losse commands; de boom wordt bij het deployen opgebouwd en bij uitvoeren worden de opties teruggezet, dus een command hoeft niets van de groepering te weten.
+
+- Mappen → namen staan in `GROUPS`; commands in `HOIST` zetten hun subcommands direct onder de categorie (`/level setup` in plaats van `/level leveling setup`).
+- Discord staat maar twee niveaus toe. Commands die zelf al groepen hadden, krijgen platte namen: `/config automod words-add`.
+- Discord kan binnen één command niet per subcommand verbergen. De bot controleert daarom bij elk subcommand de rechten (`userPermissions` of de standaardrechten van het oorspronkelijke command).
+
 ## Levels, AutoMod en radio
 
-- **Levels**: `/leveling setup` opent één paneel (aan/uit, voice-XP, level-up melding en kanaal, kanalen en rollen zonder XP, XP per bericht en wachttijd). Beloningsrollen met `/leveling reward add`, multipliers met `/leveling multiplier`. Leden zien hun kaart met `/rank` en de ranglijst met `/levels leaderboard`. XP-curve: van level L naar L+1 kost `5·L² + 50·L + 100` XP.
-- **AutoMod**: `/automod setup` opent één paneel met filters, voorinstellingen (rustig/normaal/streng), straf, uitzonderingen en lijsten. Spam wordt herkend aan aantal, snelheid en gelijkenis (ook als de berichten verschillen), en bij flood van meerdere mensen tegelijk zet AutoMod tijdelijk slowmode aan. De eerste overtreding is standaard alleen een waarschuwing.
+- **Levels**: `/level setup` opent één paneel (aan/uit, voice-XP, level-up melding en kanaal, kanalen en rollen zonder XP, XP per bericht en wachttijd). Beloningsrollen met `/level reward add`, multipliers met `/level multiplier`. Leden zien hun kaart met `/level rank` en de ranglijst met `/level leaderboard`. XP-curve: van level L naar L+1 kost `5·L² + 50·L + 100` XP.
+- **AutoMod**: `/config automod setup` opent één paneel met filters, voorinstellingen (rustig/normaal/streng), straf, uitzonderingen en lijsten. Spam wordt herkend aan aantal, snelheid en gelijkenis (ook als de berichten verschillen), en bij flood van meerdere mensen tegelijk zet AutoMod tijdelijk slowmode aan. De eerste overtreding is standaard alleen een waarschuwing.
 - **Radio**: `/radio browse` (werelddeel → land → station) of `/radio play` met een vooraf geladen lijst. De radio blijft altijd 24/7 en komt na een herstart of Lavalink-herverbinding vanzelf terug, tot `/radio stop`. Vereist een Lavalink-server (`music.enabled: true`).
 - **Status**: de bot wisselt elke 30 seconden van status met live tellers. Eigen statussen in `config.json` > `presence.statuses` met `{servers} {users} {shards} {shard} {ping} {commands}`. Discord toont geen eigen emoji's in de status van een bot, daarom gewone tekens zoals ⚡ ✦ ♫.
 
