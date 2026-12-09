@@ -1,21 +1,21 @@
 'use strict';
 // Roulerende status van de bot met live tellers (servers, leden, shards, ...).
-// Let op: Discord toont geen eigen (custom) emoji's in de status van een bot, alleen gewone
-// tekens. Daarom gebruiken we nette tekens zoals ⚡ ✦ ♫ │ die in elk thema goed leesbaar zijn.
+// Let op: Discord toont geen eigen (custom) emoji's in de status van een bot. Omdat de bot
+// overal de witte icoontjes gebruikt en geen gewone emoji's, is de status bewust alleen tekst.
 const { ActivityType } = require('discord.js');
 const config = require('../core/config');
 const shardStats = require('../core/shardStats');
 const scheduler = require('../core/scheduler');
 
 const DEFAULTS = [
-  '⚡ /help │ {servers} servers',
-  '✦ Serving {users} members',
-  '♫ 24/7 radio │ /radio browse',
-  '✦ Level up │ /level rank',
-  '✦ {commands} commands │ /help',
-  '☁ Weather everywhere │ /search weather',
-  '✦ Question of the day │ /community qotd',
-  '⚡ Shard {shard}/{shards} │ {ping}ms',
+  '/help │ {servers} servers',
+  'Serving {users} members',
+  '24/7 radio │ /radio browse',
+  'Level up │ /level rank',
+  '{commands} commands │ /help',
+  'Weather everywhere │ /search weather',
+  'Question of the day │ /community qotd',
+  'Shard {shard}/{shards} │ {ping}ms',
 ];
 
 const fmt = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${(n / 1e3).toFixed(1)}K` : n.toLocaleString('en-US'));
