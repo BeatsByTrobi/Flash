@@ -12,7 +12,7 @@
   "owners": [],
   "supportServer": "",
   "mongoUri": "mongodb://127.0.0.1:27017/flash",
-  "mongoIpFamily": 4,
+  "mongoIpFamily": 0,
   "emojis": {
     "enabled": true,
     "target": "guild",
