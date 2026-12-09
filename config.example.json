@@ -1,7 +1,7 @@
 {
   "token": "JOUW_BOT_TOKEN",
   "clientId": "JOUW_CLIENT_ID",
-  "embedColor": "#E0A800",
+  "embedColor": "#FFC400",
   "colors": {
     "success": "#57F287",
     "error": "#ED4245",
