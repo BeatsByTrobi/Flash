@@ -46,6 +46,7 @@ database/
 locales/                 # nl.json, en.json (nieuwe taal = nieuw bestand)
 assets/emojis/           # de witte icoontjes die de bot als eigen emoji's uploadt
 assets/logo.png          # botlogo (512x512), opnieuw te maken met scripts/render-logo.js
+assets/banner.png        # profielbanner (1360x480), opnieuw te maken met scripts/render-banner.js
 lavalink/application.yml # Lavalink v4 + YouTube-plugin
 scripts/
   deploy-commands.js     # registreert commands (alleen bij wijzigingen, of --force)
