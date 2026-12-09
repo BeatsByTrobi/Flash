@@ -3,15 +3,16 @@ const { SlashCommandBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = re
 const ui = require('../../modules/core/ui');
 const animals = require('../../modules/fun/animals');
 const config = require('../../modules/core/config');
+const { ic } = require('../../modules/core/emojis');
 
 async function build(t, sub) {
   const m = await animals.meme(sub);
   return ui.container({
     title: ui.clip(m.title, 200),
     image: m.url,
-    footer: `r/${m.subreddit} • 👍 ${m.ups ?? 0} • u/${m.author}`,
+    footer: `r/${m.subreddit} • ${ic('up')} ${m.ups ?? 0} • u/${m.author}`,
     rows: [new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(`meme-next:${sub || ''}`).setLabel(t('fun.next')).setEmoji('🔁').setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder().setCustomId(`meme-next:${sub || ''}`).setLabel(t('fun.next')).setEmoji(ic('next')).setStyle(ButtonStyle.Secondary),
       new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel('Reddit').setURL(m.postLink),
     )],
   });

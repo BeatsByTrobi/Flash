@@ -3,6 +3,7 @@ const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
 const ui = require('../../modules/core/ui');
 const settings = require('../../modules/core/guildSettings');
 const { normalizeWord } = require('../../modules/automod/normalize');
+const { ic } = require('../../modules/core/emojis');
 
 const actions = [{ name: 'delete', value: 'delete' }, { name: 'warn', value: 'warn' }, { name: 'timeout', value: 'timeout' }];
 
@@ -116,13 +117,13 @@ module.exports = {
     }
     // status
     const a = (await settings.get(gid)).automod;
-    const onoff = (v) => (v ? '🟢' : '🔴');
+    const onoff = (v) => (v ? ic('green') : ic('red'));
     return interaction.reply(ui.msg({
       title: t('config.automod.status_title'),
       description: `${onoff(a.enabled)} **AutoMod** ${a.enabled ? t('common.enabled') : t('common.disabled')}`,
       fields: [
         { name: `${onoff(a.words.enabled)} ${t('config.automod.words')}`, value: `${t('automod.action')}: ${t(`automod.actions.${a.words.action}`)} • ${a.words.list.length} ${t('config.automod.words_count')}` },
-        { name: `${onoff(a.antiLink.enabled)} ${t('config.automod.links')}`, value: `${t('automod.action')}: ${t(`automod.actions.${a.antiLink.action}`)} • Invites: ${a.antiLink.allowInvites ? '✅' : '❌'}\n${t('config.automod.allowed')}: ${a.antiLink.allowedDomains.join(', ') || '-'}` },
+        { name: `${onoff(a.antiLink.enabled)} ${t('config.automod.links')}`, value: `${t('automod.action')}: ${t(`automod.actions.${a.antiLink.action}`)} • Invites: ${a.antiLink.allowInvites ? ic('tick') : ic('cross')}\n${t('config.automod.allowed')}: ${a.antiLink.allowedDomains.join(', ') || '-'}` },
         { name: `${onoff(a.antiSpam.enabled)} ${t('config.automod.spam')}`, value: `${a.antiSpam.maxMessages}/${a.antiSpam.intervalSeconds}s • dup ${a.antiSpam.maxDuplicates} • @ ${a.antiSpam.maxMentions} • ${t(`automod.actions.${a.antiSpam.action}`)}` },
         { name: t('config.automod.timeout'), value: `${a.timeoutSeconds}s` },
         { name: t('config.automod.ignored'), value: [...a.ignoredChannels.map((c) => `<#${c}>`), ...a.ignoredRoles.map((r) => `<@&${r}>`)].join(' ') || '-' },

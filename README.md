@@ -44,10 +44,12 @@ database/
   models/                # Guild, Case, Profile, Ticket(Panel), Application*, Feedback,
                          # Poll, Partner, Monitor, ShardStat
 locales/                 # nl.json, en.json (nieuwe taal = nieuw bestand)
+assets/emojis/           # de witte icoontjes die de bot als eigen emoji's uploadt
 lavalink/application.yml # Lavalink v4 + YouTube-plugin
 scripts/
   deploy-commands.js     # registreert commands (alleen bij wijzigingen, of --force)
   check.js               # valideert commands en controleert alle vertaalsleutels
+  sync-emojis.js         # icoontjes handmatig uploaden (npm run emojis)
 docker-compose.yml       # optioneel: MongoDB + Lavalink
 ```
 
@@ -111,6 +113,25 @@ Alle overige opties (economie-bedragen, cooldowns, drempels van de ticket-drukte
 Een token in `config.json` is veilig zolang dit bestand niet gedeeld wordt; het staat daarom in `.gitignore`. Voor een openbare bot kun je secrets beter via environment variables laden. Deze overschrijven `config.json`:
 
 `DISCORD_TOKEN`, `CLIENT_ID`, `MONGO_URI`, `LAVALINK_PASSWORD`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `ROBLOX_OPEN_CLOUD_KEY`, `THECATAPI_KEY`, `MACHINE_ID`, `TOTAL_MACHINES`, `TOTAL_SHARDS`, `FLASH_CONFIG` (pad naar een ander configbestand).
+
+## Icoontjes (eigen emoji's)
+
+De bot gebruikt overal een eigen set witte icoontjes in plaats van gewone emoji's. Ze staan in `assets/emojis/` (50 stuks, 128×128 PNG), gemaakt van de witte icon-set op [emoji.gg](https://emoji.gg/emojis/white). De gekleurde statusbolletjes en de pijltjes omhoog, omlaag en naar links zijn daarvan afgeleid.
+
+- Bij elke start uploadt de bot automatisch de icoontjes die nog ontbreken. De ID's komen in `.cache/emojis.json`. Handmatig kan ook:
+  ```bash
+  npm run emojis
+  ```
+  Met `--force` worden alle icoontjes opnieuw geüpload.
+- Instellingen onder `emojis` in `config.json`:
+  ```json
+  "emojis": { "enabled": true, "target": "guild", "guildId": "1580152254562832396", "prefix": "fl_" }
+  ```
+  - `target: "guild"`: de icoontjes komen in die server. De bot moet in die server zitten met het recht **Expressies maken** (Create Expressions). Een server zonder boost heeft plek voor 50 emoji's. Is er te weinig plek, dan schakelt de bot automatisch over op application-emoji's.
+  - `target: "application"`: de icoontjes horen bij de bot zelf (max. 2000) en hebben geen server nodig.
+- Lukt de upload niet, of staat `enabled` op `false`, dan gebruikt de bot gewone emoji's. Hij blijft dus altijd werken.
+- Emoji's uit een andere server tonen alleen als de bot in het kanaal het recht **Externe emoji's gebruiken** heeft (standaard aan voor @everyone). Is dat uit, dan vallen reacties (counting ✅ enz.) terug op gewone emoji's.
+- In de vertalingen schrijf je een icoontje als `{ic:naam}`, bijvoorbeeld `{ic:tick}`. In code gebruik je `ic('tick')` uit `modules/core/emojis.js`, waar ook de lijst met alle namen staat.
 
 ## Sharding
 

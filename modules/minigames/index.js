@@ -9,6 +9,7 @@ const { withLock, randInt, levenshtein, num } = require('../core/utils');
 const config = require('../core/config');
 const flags = require('./flags');
 const economy = require('../economy/economy');
+const emojis = require('../core/emojis');
 
 const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
 
@@ -42,7 +43,7 @@ async function counting(message, s, t) {
     $max: { 'minigames.counting.highscore': expected },
   }, { 'minigames.counting.current': c.current || 0 });
   if (!updated) { await message.delete().catch(() => {}); return; }
-  await message.react('✅').catch(() => {});
+  await emojis.react(message, 'tick');
   economy.addStat(message.guildId, message.author.id, 'counted', 1).catch(() => {});
   if (expected % 100 === 0) {
     const reward = config.minigames?.countingMilestoneReward || 0;
@@ -69,14 +70,14 @@ async function guessNumber(message, s, t) {
     // Zorg dat maar één winnaar telt.
     const won = await settings.update(message.guildId, { $set: { 'minigames.guessNumber.number': null } }, { 'minigames.guessNumber.number': g.number });
     if (!won) return;
-    await message.react('✅').catch(() => {});
+    await emojis.react(message, 'tick');
     const reward = config.minigames?.guessNumberReward || 0;
     if (reward) await economy.addMoney(message.guildId, message.author.id, reward).catch(() => {});
     await message.channel.send(ui.msg({ color: 'success', description: t('minigames.number.win', { user: `${message.author}`, number: g.number, attempts: (g.attempts || 0) + 1, reward: `${reward} ${config.economy.currency}` }) }));
     return startNumber(message.channel, message.guildId, t);
   }
   await settings.update(message.guildId, { $inc: { 'minigames.guessNumber.attempts': 1 } });
-  await message.react(guess < g.number ? '⬆️' : '⬇️').catch(() => {});
+  await emojis.react(message, guess < g.number ? 'up' : 'down');
 }
 
 // ---------- Guess the flag ----------
@@ -95,12 +96,12 @@ async function guessFlag(message, s, t) {
   const correct = answers.some((a) => a === guess || (a.length >= 6 && levenshtein(a, guess) <= 1));
   if (!correct) {
     await settings.update(message.guildId, { $inc: { 'minigames.guessFlag.attempts': 1 } });
-    await message.react('❌').catch(() => {});
+    await emojis.react(message, 'cross');
     return;
   }
   const won = await settings.update(message.guildId, { $set: { 'minigames.guessFlag.code': null } }, { 'minigames.guessFlag.code': g.code });
   if (!won) return;
-  await message.react('✅').catch(() => {});
+  await emojis.react(message, 'tick');
   const reward = config.minigames?.guessFlagReward || 0;
   if (reward) await economy.addMoney(message.guildId, message.author.id, reward).catch(() => {});
   await message.channel.send(ui.msg({ color: 'success', description: t('minigames.flag.win', { user: `${message.author}`, country: flags.name(g.code, t.lang), reward: `${reward} ${config.economy.currency}` }) }));
@@ -126,7 +127,7 @@ async function wordSnake(message, s, t) {
     $push: { 'minigames.wordSnake.used': { $each: [word], $slice: -2000 } },
   }, { 'minigames.wordSnake.lastWord': w.lastWord ?? null });
   if (!updated) return message.delete().catch(() => {});
-  await message.react('✅').catch(() => {});
+  await emojis.react(message, 'tick');
 }
 
 const GAMES = { counting, guessNumber, guessFlag, wordSnake };

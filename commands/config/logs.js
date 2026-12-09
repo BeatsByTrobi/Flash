@@ -3,6 +3,7 @@ const { SlashCommandBuilder, PermissionFlagsBits, ChannelType } = require('disco
 const ui = require('../../modules/core/ui');
 const settings = require('../../modules/core/guildSettings');
 const { TYPES } = require('../../modules/logging/logger');
+const { ic } = require('../../modules/core/emojis');
 
 const typeChoices = [{ name: 'all', value: 'all' }, ...TYPES.map((x) => ({ name: x, value: x }))];
 
@@ -55,7 +56,7 @@ module.exports = {
     const lines = TYPES.map((type) => {
       const ch = s.logs.channels?.[type] || s.logs.defaultChannelId;
       const off = s.logs.disabled.includes(type);
-      return `${off ? '🔴' : ch ? '🟢' : '⚪'} **${t(`logs.types.${type}`)}** — ${off ? t('common.disabled') : ch ? `<#${ch}>` : t('common.not_set')}`;
+      return `${off ? ic('red') : ch ? ic('green') : ic('dot')} **${t(`logs.types.${type}`)}** — ${off ? t('common.disabled') : ch ? `<#${ch}>` : t('common.not_set')}`;
     });
     return interaction.reply(ui.msg({
       title: t('config.logs.overview'),

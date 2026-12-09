@@ -5,10 +5,17 @@ const settings = require('../core/guildSettings');
 const i18n = require('../core/i18n');
 const ui = require('../core/ui');
 const logger = require('../core/logger');
+const { ic } = require('../core/emojis');
 
 const TYPES = ['messages', 'members', 'moderation', 'roles', 'channels', 'voice', 'server', 'invites', 'emojis', 'threads', 'automod', 'tickets'];
 
 const COLORS = { create: 'success', delete: 'error', update: 'warning', info: 'info' };
+
+// Icoon per logtype (komt in de voettekst).
+const TYPE_ICONS = {
+  messages: 'hashtag', members: 'user', moderation: 'gavel', roles: 'role', channels: 'folder', voice: 'mic',
+  server: 'crown', invites: 'link', emojis: 'game', threads: 'hashtag', automod: 'shield', tickets: 'support',
+};
 
 /**
  * Stuurt een log naar het juiste kanaal.
@@ -34,7 +41,8 @@ async function send(guild, type, build, opts = {}) {
     const o = build(t);
     if (!o) return;
     o.color = o.color || COLORS[opts.kind || 'info'];
-    o.footer = o.footer || `${t(`logs.types.${type}`)} • ${new Date().toLocaleString(t.lang === 'nl' ? 'nl-NL' : 'en-GB')}`;
+    // Discord-tijdstempel: toont automatisch de lokale tijd van de lezer.
+    o.footer = o.footer || `${ic(TYPE_ICONS[type] || 'scroll')} ${t(`logs.types.${type}`)} • <t:${Math.floor(Date.now() / 1000)}:f>`;
     await channel.send(ui.payload(ui.container(o), { files: opts.files }));
   } catch (e) {
     logger.debug(`Log versturen mislukt (${guild.id}/${type}):`, e.message);

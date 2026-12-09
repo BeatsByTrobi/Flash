@@ -3,9 +3,11 @@
 // voorwaarden), zodat dubbel uitgeven via gelijktijdige commands niet kan.
 const { Profile } = require('../../database/models');
 const config = require('../core/config');
+const { ic } = require('../core/emojis');
 const { ITEMS, FISH } = require('./items');
 
-const cur = () => config.economy?.currency || '🪙';
+// Valuta: een eigen teken uit config, anders het diamant-icoon.
+const cur = () => config.economy?.currency || ic('gem');
 const fmt = (n, lang) => `${Number(n || 0).toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-US')} ${cur()}`;
 
 async function get(guildId, userId) {

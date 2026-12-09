@@ -14,59 +14,59 @@
   "categories": {
     "info": {
       "name": "Informatie",
-      "emoji": "ℹ️"
+      "emoji": "{ic:info}"
     },
     "moderation": {
       "name": "Moderatie",
-      "emoji": "🛡️"
+      "emoji": "{ic:shield}"
     },
     "config": {
       "name": "Beheer",
-      "emoji": "⚙️"
+      "emoji": "{ic:gear}"
     },
     "tickets": {
       "name": "Tickets",
-      "emoji": "🎫"
+      "emoji": "{ic:support}"
     },
     "community": {
       "name": "Community",
-      "emoji": "💬"
+      "emoji": "{ic:user}"
     },
     "economy": {
       "name": "Economie",
-      "emoji": "💰"
+      "emoji": "{ic:card}"
     },
     "rpg": {
       "name": "RPG",
-      "emoji": "⚔️"
+      "emoji": "{ic:warn}"
     },
     "fun": {
       "name": "Fun & afbeeldingen",
-      "emoji": "🎉"
+      "emoji": "{ic:film}"
     },
     "utility": {
       "name": "Hulpmiddelen",
-      "emoji": "🧰"
+      "emoji": "{ic:clipboard}"
     },
     "music": {
       "name": "Muziek",
-      "emoji": "🎵"
+      "emoji": "{ic:music}"
     },
     "radio": {
       "name": "Radio",
-      "emoji": "📻"
+      "emoji": "{ic:headphones}"
     },
     "partners": {
       "name": "Partners",
-      "emoji": "🤝"
+      "emoji": "{ic:link}"
     },
     "monitoring": {
       "name": "Monitoring",
-      "emoji": "📡"
+      "emoji": "{ic:eye}"
     },
     "games": {
       "name": "Game-integratie",
-      "emoji": "🎮"
+      "emoji": "{ic:game}"
     }
   },
   "common": {
@@ -154,7 +154,7 @@
     "category": "Categorie",
     "cooldown": "Cooldown",
     "permissions": "Rechten",
-    "description": "Ik heb **{count}** commands. Kies hieronder een categorie om ze te bekijken.\nGebruik `/help command:<naam>` voor details.",
+    "description": "Ik heb **{count}** commands, netjes verdeeld in categorieën.\n> Kies hieronder een categorie om ze te bekijken.\n-# {ic:info} Tip: `/help command:<naam>` toont details van één command.",
     "footer": "Deze lijst wordt automatisch opgebouwd uit de command-mappen.",
     "not_found": "Dat command bestaat niet."
   },
@@ -228,7 +228,7 @@
     },
     "dm": {
       "title": "Je hebt een {type} gekregen",
-      "body": "Server: **{server}**\nReden: {reason}"
+      "body": "> **Server:** {server}\n> **Reden:** {reason}"
     },
     "dm_failed": "De gebruiker kon geen DM ontvangen.",
     "ban": {
@@ -266,12 +266,12 @@
       "success": "**{count}** bericht(en) verwijderd. Berichten ouder dan 14 dagen kunnen niet in bulk verwijderd worden."
     },
     "lock": {
-      "success": "🔒 {channel} is vergrendeld.",
-      "notice": "🔒 Dit kanaal is vergrendeld door de staff."
+      "success": "{ic:lock} {channel} is vergrendeld.",
+      "notice": "{ic:lock} Dit kanaal is vergrendeld door de staff."
     },
     "unlock": {
-      "success": "🔓 {channel} is ontgrendeld.",
-      "notice": "🔓 Dit kanaal is weer open."
+      "success": "{ic:lock} {channel} is ontgrendeld.",
+      "notice": "{ic:lock} Dit kanaal is weer open."
     },
     "slowmode": {
       "set": "Slowmode in {channel} staat op **{duration}**.",
@@ -314,10 +314,10 @@
     "perms_added": "Rechten toegevoegd",
     "perms_removed": "Rechten verwijderd",
     "permissions_changed": "Kanaalrechten zijn gewijzigd.",
-    "thread_archived": "📦 Gearchiveerd",
-    "thread_unarchived": "📤 Uit archief gehaald",
-    "thread_locked": "🔒 Vergrendeld",
-    "thread_unlocked": "🔓 Ontgrendeld",
+    "thread_archived": "{ic:archive} Gearchiveerd",
+    "thread_unarchived": "{ic:prev} Uit archief gehaald",
+    "thread_locked": "{ic:lock} Vergrendeld",
+    "thread_unlocked": "{ic:lock} Ontgrendeld",
     "fields": {
       "name": "Naam",
       "topic": "Onderwerp",
@@ -340,136 +340,136 @@
       "title": "Case #{id} • {type}"
     },
     "message_delete": {
-      "title": "🗑️ Bericht verwijderd"
+      "title": "{ic:cross} Bericht verwijderd"
     },
     "message_bulk": {
-      "title": "🧹 Berichten in bulk verwijderd",
+      "title": "{ic:archive} Berichten in bulk verwijderd",
       "body": "**{count}** berichten verwijderd in {channel}. Zie bijlage."
     },
     "message_edit": {
-      "title": "✏️ Bericht bewerkt"
+      "title": "{ic:clipboard} Bericht bewerkt"
     },
     "member_join": {
-      "title": "📥 Lid gejoind"
+      "title": "{ic:next} Lid gejoind"
     },
     "member_leave": {
-      "title": "📤 Lid vertrokken"
+      "title": "{ic:prev} Lid vertrokken"
     },
     "member_kick": {
-      "title": "👢 Lid gekickt"
+      "title": "{ic:next} Lid gekickt"
     },
     "member_roles": {
-      "title": "🎭 Rollen gewijzigd"
+      "title": "{ic:role} Rollen gewijzigd"
     },
     "member_nick": {
-      "title": "🏷️ Bijnaam gewijzigd"
+      "title": "{ic:pin} Bijnaam gewijzigd"
     },
     "timeout_add": {
-      "title": "⏳ Time-out gegeven"
+      "title": "{ic:compass} Time-out gegeven"
     },
     "timeout_remove": {
-      "title": "✅ Time-out opgeheven"
+      "title": "{ic:tick} Time-out opgeheven"
     },
     "boost": {
-      "title": "💎 Nieuwe boost",
+      "title": "{ic:gem} Nieuwe boost",
       "body": "{user} heeft de server geboost!"
     },
     "ban_add": {
-      "title": "🔨 Gebruiker verbannen"
+      "title": "{ic:gavel} Gebruiker verbannen"
     },
     "ban_remove": {
-      "title": "🔓 Ban opgeheven"
+      "title": "{ic:lock} Ban opgeheven"
     },
     "channel_create": {
-      "title": "📁 Kanaal aangemaakt"
+      "title": "{ic:folder} Kanaal aangemaakt"
     },
     "channel_delete": {
-      "title": "🗑️ Kanaal verwijderd"
+      "title": "{ic:cross} Kanaal verwijderd"
     },
     "channel_update": {
-      "title": "🛠️ Kanaal gewijzigd"
+      "title": "{ic:gear} Kanaal gewijzigd"
     },
     "role_create": {
-      "title": "➕ Rol aangemaakt"
+      "title": "{ic:role} Rol aangemaakt"
     },
     "role_delete": {
-      "title": "➖ Rol verwijderd"
+      "title": "{ic:role} Rol verwijderd"
     },
     "role_update": {
-      "title": "🛠️ Rol gewijzigd"
+      "title": "{ic:gear} Rol gewijzigd"
     },
     "emoji_create": {
-      "title": "😀 Emoji toegevoegd"
+      "title": "{ic:game} Emoji toegevoegd"
     },
     "emoji_delete": {
-      "title": "🗑️ Emoji verwijderd"
+      "title": "{ic:cross} Emoji verwijderd"
     },
     "emoji_update": {
-      "title": "✏️ Emoji hernoemd"
+      "title": "{ic:clipboard} Emoji hernoemd"
     },
     "invite_create": {
-      "title": "🔗 Uitnodiging aangemaakt"
+      "title": "{ic:link} Uitnodiging aangemaakt"
     },
     "invite_delete": {
-      "title": "🔗 Uitnodiging verwijderd"
+      "title": "{ic:link} Uitnodiging verwijderd"
     },
     "voice_join": {
-      "title": "🔊 Voicekanaal gejoind"
+      "title": "{ic:mic} Voicekanaal gejoind"
     },
     "voice_leave": {
-      "title": "🔇 Voicekanaal verlaten"
+      "title": "{ic:mic} Voicekanaal verlaten"
     },
     "voice_move": {
-      "title": "🔀 Van voicekanaal gewisseld"
+      "title": "{ic:next} Van voicekanaal gewisseld"
     },
     "voice_server_mute": {
-      "title": "🔇 Server-mute"
+      "title": "{ic:mic} Server-mute"
     },
     "voice_server_unmute": {
-      "title": "🔊 Server-mute opgeheven"
+      "title": "{ic:mic} Server-mute opgeheven"
     },
     "voice_server_deaf": {
-      "title": "🙉 Server-deafen"
+      "title": "{ic:mic} Server-deafen"
     },
     "voice_server_undeaf": {
-      "title": "👂 Server-deafen opgeheven"
+      "title": "{ic:mic} Server-deafen opgeheven"
     },
     "thread_create": {
-      "title": "🧵 Thread aangemaakt"
+      "title": "{ic:hashtag} Thread aangemaakt"
     },
     "thread_delete": {
-      "title": "🗑️ Thread verwijderd"
+      "title": "{ic:cross} Thread verwijderd"
     },
     "thread_update": {
-      "title": "🧵 Thread gewijzigd"
+      "title": "{ic:hashtag} Thread gewijzigd"
     },
     "guild_update": {
-      "title": "🏠 Server gewijzigd"
+      "title": "{ic:crown} Server gewijzigd"
     },
     "automod": {
-      "title": "🤖 AutoMod-actie"
+      "title": "{ic:bot} AutoMod-actie"
     },
     "purge": {
-      "title": "🧹 Purge",
+      "title": "{ic:archive} Purge",
       "body": "**{count}** berichten verwijderd in {channel} door {user}."
     },
     "lock": {
-      "title": "🔒 Kanaal vergrendeld"
+      "title": "{ic:lock} Kanaal vergrendeld"
     },
     "unlock": {
-      "title": "🔓 Kanaal ontgrendeld"
+      "title": "{ic:lock} Kanaal ontgrendeld"
     },
     "ticket_open": {
-      "title": "🎫 Ticket #{number} geopend"
+      "title": "{ic:support} Ticket #{number} geopend"
     },
     "ticket_close": {
-      "title": "🔒 Ticket #{number} gesloten"
+      "title": "{ic:lock} Ticket #{number} gesloten"
     }
   },
   "automod": {
     "action": "Actie",
     "reason": "AutoMod: {reason}",
-    "notice": "{user}, je bericht is verwijderd ({reason}).",
+    "notice": "{ic:shield} {user}, je bericht is verwijderd.\n-# Reden: {reason}",
     "reasons": {
       "word": "verboden woord",
       "invite": "Discord-uitnodiging",
@@ -555,7 +555,7 @@
     }
   },
   "welcome": {
-    "default_welcome": "Welkom {user} in **{server}**! Je bent lid nummer **{memberCount}**. 🎉",
+    "default_welcome": "Welkom {user} in **{server}**! Je bent lid nummer **{memberCount}**. {ic:sparkles}",
     "default_leave": "**{user.tag}** heeft **{server}** verlaten. We zijn nu met {memberCount}.",
     "title_welcome": "Welkom in {server}!",
     "title_leave": "Tot ziens!",
@@ -563,29 +563,29 @@
   },
   "minigames": {
     "names": {
-      "counting": "🔢 Counting",
-      "guessNumber": "🎯 Raad het getal",
-      "guessFlag": "🏳️ Raad de vlag",
-      "wordSnake": "🐍 Woordslang"
+      "counting": "{ic:hashtag} Counting",
+      "guessNumber": "{ic:game} Raad het getal",
+      "guessFlag": "{ic:compass} Raad de vlag",
+      "wordSnake": "{ic:list} Woordslang"
     },
     "rules": {
-      "counting": "Tel om de beurt omhoog, één getal per bericht. Je mag niet twee keer achter elkaar tellen. Foute getallen worden direct verwijderd, dus de telling kan niet kapot. ✅ = goed!",
-      "guessNumber": "Raad het getal! ⬆️ = hoger, ⬇️ = lager, ✅ = goed. De winnaar krijgt munten.",
-      "guessFlag": "Typ de naam van het land bij de vlag. ✅ = goed, ❌ = fout. De winnaar krijgt munten.",
-      "wordSnake": "Typ een woord dat begint met de laatste letter van het vorige woord. Geen herhalingen en niet twee keer achter elkaar."
+      "counting": "- Tel om de beurt omhoog, **één getal** per bericht\n- Je mag **niet twee keer** achter elkaar tellen\n- Foute getallen worden direct verwijderd, de telling kan dus niet kapot\n-# {ic:tick} = goed",
+      "guessNumber": "- Raad het getal door het in te typen\n- {ic:up} = hoger • {ic:down} = lager • {ic:tick} = goed\n-# De winnaar krijgt munten.",
+      "guessFlag": "- Typ de naam van het land bij de vlag\n- {ic:tick} = goed • {ic:cross} = fout\n-# De winnaar krijgt munten.",
+      "wordSnake": "- Begin met de **laatste letter** van het vorige woord\n- Geen herhalingen\n- Niet twee keer achter elkaar"
     },
     "counting": {
       "twice": "{user}, je mag niet twee keer achter elkaar tellen!",
-      "milestone": "🎉 **{number}** bereikt! {user} krijgt **{reward}**.",
+      "milestone": "{ic:sparkles} **{number}** bereikt! {user} krijgt **{reward}**.",
       "deleted": "Het laatste getal (van {user}) is verwijderd. De stand is **{number}**, het volgende getal is **{next}**."
     },
     "number": {
-      "title": "🎯 Raad het getal",
+      "title": "{ic:game} Raad het getal",
       "start": "Ik denk aan een getal tussen **1** en **{max}**. Raad maar!",
       "win": "{user} heeft het getal **{number}** geraden in {attempts} poging(en) en krijgt **{reward}**!"
     },
     "flag": {
-      "title": "🏳️ Welk land is dit?",
+      "title": "{ic:compass} Welk land is dit?",
       "start": "Typ de naam van het land.",
       "footer": "Antwoorden in het Nederlands of Engels zijn goed.",
       "win": "{user} had het goed: **{country}**! +**{reward}**"
@@ -599,14 +599,14 @@
   },
   "tickets": {
     "busy": {
-      "0": "🟢 Rustig — snelle reactie verwacht",
-      "1": "🟡 Normaal",
-      "2": "🟠 Druk — reactie kan even duren",
-      "3": "🔴 Zeer druk — even geduld a.u.b."
+      "0": "{ic:green} Rustig — snelle reactie verwacht",
+      "1": "{ic:yellow} Normaal",
+      "2": "{ic:yellow} Druk — reactie kan even duren",
+      "3": "{ic:red} Zeer druk — even geduld a.u.b."
     },
     "panel": {
-      "title": "🎫 Support",
-      "description": "Kies hieronder de categorie die het best bij je vraag past. Er wordt een privékanaal voor je aangemaakt.",
+      "title": "{ic:support} Support",
+      "description": "> Kies hieronder de categorie die het best bij je vraag past.\n-# {ic:lock} Er wordt een privékanaal voor je aangemaakt dat alleen jij en de staff kunnen zien.",
       "placeholder": "Kies een ticketcategorie…",
       "option_desc": "Open een ticket",
       "label": "Panel",
@@ -641,7 +641,7 @@
     },
     "opened": {
       "title": "Ticket #{number} • {panel}",
-      "description": "Hoi {user}! Beschrijf je vraag zo duidelijk mogelijk, de staff helpt je zo snel mogelijk.",
+      "description": "Hoi {user}! {ic:support}\n> Beschrijf je vraag zo duidelijk mogelijk.\n> De staff helpt je zo snel mogelijk.",
       "footer": "Gebruik de knoppen hieronder om het ticket te beheren."
     },
     "buttons": {
@@ -660,7 +660,7 @@
     },
     "dm": {
       "title": "Je ticket #{number} in {server} is gesloten",
-      "body": "Reden: {reason}\nHet transcript zit in de bijlage."
+      "body": "> **Reden:** {reason}\n-# {ic:scroll} Het transcript zit in de bijlage."
     },
     "errors": {
       "panel_missing": "Dat panel bestaat niet meer.",
@@ -677,7 +677,7 @@
     "creating": "Ticket wordt aangemaakt…",
     "closing": "Dit ticket wordt over 5 seconden verwijderd.",
     "generating": "Transcript wordt gemaakt en het ticket wordt gesloten…",
-    "claimed": "🙋 {user} heeft dit ticket geclaimd.",
+    "claimed": "{ic:user} {user} heeft dit ticket geclaimd.",
     "already_claimed": "Dit ticket is al geclaimd door {user}.",
     "claimed_by": "Geclaimd door",
     "closed_by": "Gesloten door",
@@ -691,8 +691,8 @@
     "accept": "Goedkeuren",
     "reject": "Afwijzen",
     "continue": "Verder",
-    "open": "🟢 Open",
-    "closed": "🔴 Gesloten",
+    "open": "{ic:green} Open",
+    "closed": "{ic:red} Gesloten",
     "created": "Formulier **{name}** aangemaakt. Voeg vragen toe met `/application question`.",
     "deleted": "Formulier **{name}** verwijderd.",
     "opened": "Formulier **{name}** is geopend.",
@@ -703,28 +703,28 @@
     "log_channel": "Applicatielog",
     "default_log": "Standaard (server-instelling)",
     "logchannel_set": "Sollicitaties gaan naar {channel}.",
-    "panel_title": "📝 Solliciteren",
-    "panel_text": "Wil je ons team versterken? Klik op een knop hieronder om te solliciteren.",
+    "panel_title": "{ic:list} Solliciteren",
+    "panel_text": "Wil je ons team versterken?\n> Klik op een knop hieronder om te solliciteren.\n-# {ic:mail} Je krijgt de uitslag via een DM.",
     "panel_sent": "Sollicitatiebericht geplaatst in {channel}.",
     "next_step": "Deel 1 opgeslagen! Klik op **Verder** voor deel {step} van {total}.",
     "submitted": "Je sollicitatie voor **{form}** is verstuurd! Je krijgt een DM met de uitslag.",
     "reviewed": "Sollicitatie {status}.",
     "role_given": "Rol {role} is gegeven.",
-    "role_failed": "⚠️ De rol kon niet gegeven worden (rechten?).",
-    "dm_failed": "⚠️ De gebruiker kon geen DM ontvangen.",
+    "role_failed": "{ic:warn} De rol kon niet gegeven worden (rechten?).",
+    "dm_failed": "{ic:warn} De gebruiker kon geen DM ontvangen.",
     "log": {
       "title": "Sollicitatie: {form}",
       "submitted": "Ingediend"
     },
     "status": {
-      "pending": "⏳ In behandeling",
-      "accepted": "✅ Goedgekeurd",
-      "rejected": "❌ Afgewezen"
+      "pending": "{ic:compass} In behandeling",
+      "accepted": "{ic:tick} Goedgekeurd",
+      "rejected": "{ic:cross} Afgewezen"
     },
     "dm": {
-      "accepted_title": "✅ Sollicitatie goedgekeurd: {form}",
+      "accepted_title": "{ic:tick} Sollicitatie goedgekeurd: {form}",
       "accepted_body": "Gefeliciteerd! Je sollicitatie in **{server}** is goedgekeurd.",
-      "rejected_title": "❌ Sollicitatie afgewezen: {form}",
+      "rejected_title": "{ic:cross} Sollicitatie afgewezen: {form}",
       "rejected_body": "Helaas is je sollicitatie in **{server}** afgewezen."
     },
     "errors": {
@@ -765,22 +765,22 @@
       "dm_title": "Update over je bugreport #{number} in {server}"
     },
     "status": {
-      "open": "🔵 Open",
-      "approved": "✅ Goedgekeurd",
-      "denied": "❌ Afgewezen",
-      "considered": "🤔 In overweging",
-      "implemented": "🚀 Doorgevoerd",
-      "confirmed": "⚠️ Bevestigd",
-      "fixed": "✅ Opgelost",
-      "invalid": "❌ Ongeldig",
-      "duplicate": "♻️ Dubbel"
+      "open": "{ic:dot} Open",
+      "approved": "{ic:tick} Goedgekeurd",
+      "denied": "{ic:cross} Afgewezen",
+      "considered": "{ic:eye} In overweging",
+      "implemented": "{ic:sparkles} Doorgevoerd",
+      "confirmed": "{ic:warn} Bevestigd",
+      "fixed": "{ic:tick} Opgelost",
+      "invalid": "{ic:cross} Ongeldig",
+      "duplicate": "{ic:archive} Dubbel"
     }
   },
   "polls": {
     "multiple": "Meerdere keuzes",
     "single": "Eén keuze",
     "anonymous": "Anoniem",
-    "ended": "🔒 Afgelopen",
+    "ended": "{ic:lock} Afgelopen",
     "ends": "Eindigt {time}",
     "no_end": "Geen einddatum",
     "info": "Info",
@@ -843,15 +843,15 @@
     "rob": {
       "invalid": "Je kunt die persoon niet beroven.",
       "too_poor": "Die persoon heeft minder dan {amount} op zak. Niet de moeite waard.",
-      "padlock": "🔒 {user} had een hangslot! Je overval mislukte (het hangslot is gebroken).",
+      "padlock": "{ic:lock} {user} had een hangslot! Je overval mislukte (het hangslot is gebroken).",
       "fail": "Je werd betrapt door {user} en moest **{amount}** betalen!",
       "escaped": "{user} ontsnapte net op tijd.",
-      "success": "Je hebt **{amount}** gestolen van {user}! 🦹",
-      "dm": "🚨 {user} heeft **{amount}** van je gestolen in **{server}**!"
+      "success": "Je hebt **{amount}** gestolen van {user}! {ic:warn}",
+      "dm": "{ic:warn} {user} heeft **{amount}** van je gestolen in **{server}**!"
     },
     "beg": {
       "fail": [
-        "Niemand gaf je iets. 😢",
+        "Niemand gaf je iets. ",
         "Een voorbijganger negeerde je volledig.",
         "Je kreeg alleen een oude kauwgom."
       ],
@@ -886,16 +886,16 @@
       "level": "Je moet minimaal level {level} zijn.",
       "owned": "Je hebt dit item al (en kunt er maar één van hebben).",
       "bought": "Je kocht **{qty}× {item}** voor **{cost}**.",
-      "auto_equipped": "✅ Automatisch uitgerust.",
+      "auto_equipped": "{ic:tick} Automatisch uitgerust.",
       "cats": {
-        "rods": "🎣 Vissen",
-        "gear": "⚔️ Uitrusting",
-        "items": "🎒 Items"
+        "rods": "{ic:water} Vissen",
+        "gear": "{ic:shield} Uitrusting",
+        "items": "{ic:folder} Items"
       }
     },
     "sell": {
       "all_fish": "Je verkocht **{count}** vissen voor **{amount}**.",
-      "all_fish_option": "🐟 Alle vissen verkopen",
+      "all_fish_option": "{ic:water} Alle vissen verkopen",
       "nothing": "Je hebt niets om te verkopen.",
       "not_owned": "Je hebt (genoeg van) dit item niet.",
       "not_sellable": "Dit item kan niet verkocht worden.",
@@ -917,14 +917,14 @@
     "fish": {
       "title": "Vissen",
       "no_rod": "Je hebt geen hengel uitgerust. Koop er een in de `/shop`.",
-      "caught": "Je ving een {fish}!\nZeldzaamheid: {rarity} • Waarde: **{price}**",
+      "caught": "Je ving een {fish}!\n> **Zeldzaamheid:** {rarity}\n> **Waarde:** {price}",
       "used_bait": "{bait} gebruikt"
     },
     "use": {
       "equipped": "{item} is uitgerust.",
       "healed": "{item} gebruikt. HP: **{hp}/{max}**",
       "bank": "Je banklimiet is nu **{limit}**.",
-      "treasure": "🗺️ Je volgde de schatkaart en vond **{amount}**!",
+      "treasure": "{ic:compass} Je volgde de schatkaart en vond **{amount}**!",
       "passive": "{item} werkt automatisch, je hoeft het niet te gebruiken."
     },
     "coinflip": {
@@ -1141,17 +1141,17 @@
   "fun": {
     "next": "Volgende",
     "animals": {
-      "dog": "🐶 Hond",
-      "cat": "🐱 Kat",
-      "fox": "🦊 Vos",
-      "duck": "🦆 Eend",
-      "panda": "🐼 Panda",
-      "red_panda": "🦝 Rode panda",
-      "koala": "🐨 Koala",
-      "bird": "🐦 Vogel",
-      "raccoon": "🦝 Wasbeer",
-      "kangaroo": "🦘 Kangoeroe",
-      "whale": "🐋 Walvis"
+      "dog": "{ic:image} Hond",
+      "cat": "{ic:image} Kat",
+      "fox": "{ic:image} Vos",
+      "duck": "{ic:image} Eend",
+      "panda": "{ic:image} Panda",
+      "red_panda": "{ic:image} Rode panda",
+      "koala": "{ic:image} Koala",
+      "bird": "{ic:image} Vogel",
+      "raccoon": "{ic:image} Wasbeer",
+      "kangaroo": "{ic:image} Kangoeroe",
+      "whale": "{ic:water} Walvis"
     },
     "8ball": {
       "question": "Vraag",
@@ -1172,7 +1172,7 @@
         "Zeer twijfelachtig."
       ]
     },
-    "roll": "🎲 Je gooide **{result}** (1-{max}).",
+    "roll": "{ic:game} Je gooide **{result}** (1-{max}).",
     "image": {
       "invalid": "Upload een afbeelding (max. 8 MB).",
       "too_large": "De afbeelding is te groot (max. 8 MB).",
@@ -1216,24 +1216,24 @@
     }
   },
   "music": {
-    "now_playing": "🎶 Nu aan het spelen",
+    "now_playing": "{ic:music} Nu aan het spelen",
     "requested_by": "Aangevraagd door {user}",
     "added": "Toegevoegd: **{title}** — {author} (`{duration}`) • positie {position}",
     "added_playlist": "**{count}** nummers toegevoegd uit **{name}**.",
     "no_results": "Geen resultaten gevonden.",
     "spotify_failed": "Kon deze Spotify-link niet uitlezen.",
     "queue_full": "De wachtrij zit vol (max. {max}).",
-    "skipped": "⏭️ Overgeslagen.",
-    "skipped_last": "⏹️ Laatste nummer overgeslagen, de wachtrij is leeg.",
-    "stopped": "⏹️ Gestopt en kanaal verlaten.",
-    "paused": "⏸️ Gepauzeerd.",
-    "resumed": "▶️ Hervat.",
+    "skipped": "{ic:next} Overgeslagen.",
+    "skipped_last": "{ic:cross} Laatste nummer overgeslagen, de wachtrij is leeg.",
+    "stopped": "{ic:cross} Gestopt en kanaal verlaten.",
+    "paused": "{ic:grey} Gepauzeerd.",
+    "resumed": "{ic:next} Hervat.",
     "already_paused": "Al gepauzeerd.",
     "not_paused": "Niet gepauzeerd.",
-    "shuffled": "🔀 Wachtrij geschud.",
+    "shuffled": "{ic:next} Wachtrij geschud.",
     "queue_too_small": "Te weinig nummers om te schudden.",
-    "volume": "🔊 Volume: **{volume}%**",
-    "loop": "🔁 Herhalen: **{mode}**",
+    "volume": "{ic:mic} Volume: **{volume}%**",
+    "loop": "{ic:next} Herhalen: **{mode}**",
     "loop_modes": {
       "off": "uit",
       "track": "nummer",
@@ -1242,7 +1242,7 @@
     "invalid_position": "Ongeldige positie.",
     "removed": "Verwijderd: **{title}**",
     "nothing_playing": "Er speelt niets.",
-    "queue_title": "📜 Wachtrij",
+    "queue_title": "{ic:scroll} Wachtrij",
     "up_next": "Hierna ({count})",
     "queue_empty": "De wachtrij is leeg.",
     "queue_footer": "Pagina {page}/{pages} • Totaal {duration} • Herhalen: {loop}",
@@ -1259,8 +1259,8 @@
     "station": "Station",
     "info": "Info",
     "playing": "Speelt nu af in {channel}.",
-    "247_on": "🔁 24/7-modus staat aan: ik blijf in dit kanaal, ook na een herstart.",
-    "stopped": "📻 Radio gestopt.",
+    "247_on": "{ic:next} 24/7-modus staat aan: ik blijf in dit kanaal, ook na een herstart.",
+    "stopped": "{ic:headphones} Radio gestopt.",
     "not_found": "Station niet gevonden.",
     "need_manage": "Voor 24/7 heb je het recht \"Server beheren\" nodig.",
     "errors": {
@@ -1270,7 +1270,7 @@
     }
   },
   "partners": {
-    "title": "🤝 Partner: {name}",
+    "title": "{ic:link} Partner: {name}",
     "footer": "Automatisch geplaatst • elke {minutes} min",
     "modal_title": "Partnerbericht",
     "modal_content": "Tekst van het promotiebericht",
@@ -1292,20 +1292,20 @@
     "up_title": "{name} is weer online",
     "down_title": "{name} is offline",
     "up_body": "**{name}** is weer bereikbaar.",
-    "down_body": "**{name}** reageert niet meer.",
+    "down_body": "**{name}** reageert niet meer.\n-# {ic:eye} Ik blijf controleren en meld het zodra hij terug is.",
     "target": "Doel",
     "latency": "Reactietijd",
     "error": "Fout",
     "downtime": "Offline geweest",
     "uptime": "Uptime",
-    "online": "🟢 Online",
-    "offline": "🔴 Offline",
+    "online": "{ic:green} Online",
+    "offline": "{ic:red} Offline",
     "pending": "nog niet gecontroleerd",
     "since": "sinds {time}",
     "none": "Er zijn nog geen monitors.",
     "private": "Interne/privé-adressen mogen niet gemonitord worden.",
     "panel": {
-      "title": "📡 Status",
+      "title": "{ic:eye} Status",
       "footer": "{up}/{total} online • bijgewerkt {time}"
     },
     "limit": "Maximaal aantal monitors bereikt.",
@@ -1335,11 +1335,11 @@
       "groups": "Groepen",
       "banned": "Verbannen",
       "presence": {
-        "offline": "⚫ Offline",
-        "online": "🟢 Online",
-        "in_game": "🎮 In een game",
-        "in_studio": "🛠️ In Studio",
-        "invisible": "⚫ Onzichtbaar"
+        "offline": "{ic:grey} Offline",
+        "online": "{ic:green} Online",
+        "in_game": "{ic:game} In een game",
+        "in_studio": "{ic:gear} In Studio",
+        "invisible": "{ic:grey} Onzichtbaar"
       },
       "avatar_title": "Avatar van {id}",
       "wearing": "Draagt ({count})",
@@ -1362,7 +1362,7 @@
       "players": "Spelers",
       "version": "Versie",
       "edition": "Editie",
-      "offline": "🔴 `{address}` is offline of niet bereikbaar.",
+      "offline": "{ic:red} `{address}` is offline of niet bereikbaar.",
       "player_not_found": "Minecraft-speler niet gevonden.",
       "skin_title": "Skin van {name}",
       "model": "Model",

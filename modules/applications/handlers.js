@@ -9,6 +9,7 @@ const settings = require('../core/guildSettings');
 const i18n = require('../core/i18n');
 const ui = require('../core/ui');
 const { ts } = require('../core/utils');
+const { ic } = require('../core/emojis');
 
 const drafts = new Map(); // `${guild}:${user}:${form}` -> { answers: [], expires }
 const draftKey = (i, formId) => `${i.guildId}:${i.user.id}:${formId}`;
@@ -32,8 +33,8 @@ function stepModal(t, form, step) {
 
 function reviewRows(t, id, disabled = false) {
   return [new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`app-review:accept:${id}`).setLabel(t('applications.accept')).setEmoji('✅').setStyle(ButtonStyle.Success).setDisabled(disabled),
-    new ButtonBuilder().setCustomId(`app-review:reject:${id}`).setLabel(t('applications.reject')).setEmoji('❌').setStyle(ButtonStyle.Danger).setDisabled(disabled),
+    new ButtonBuilder().setCustomId(`app-review:accept:${id}`).setLabel(t('applications.accept')).setEmoji(ic('tick')).setStyle(ButtonStyle.Success).setDisabled(disabled),
+    new ButtonBuilder().setCustomId(`app-review:reject:${id}`).setLabel(t('applications.reject')).setEmoji(ic('cross')).setStyle(ButtonStyle.Danger).setDisabled(disabled),
   )];
 }
 

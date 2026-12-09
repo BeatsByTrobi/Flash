@@ -8,6 +8,7 @@ const settings = require('../core/guildSettings');
 const i18n = require('../core/i18n');
 const ui = require('../core/ui');
 const { formatDuration } = require('../core/utils');
+const { ic } = require('../core/emojis');
 
 function setup(client) {
   client.lavalink = new LavalinkManager({
@@ -50,7 +51,7 @@ function setup(client) {
     if (old) channel.messages.delete(old).catch(() => {});
     const msg = await channel.send(ui.msg({
       title: t('music.now_playing'),
-      description: `[${track.info.title}](${track.info.uri})\n${track.info.author} • ${track.info.isStream ? '🔴 LIVE' : formatDuration(track.info.duration, t)}`,
+      description: `[${track.info.title}](${track.info.uri})\n${track.info.author} • ${track.info.isStream ? `${ic('red')} LIVE` : formatDuration(track.info.duration, t)}`,
       thumbnail: track.info.artworkUrl || undefined,
       footer: track.requester?.username ? t('music.requested_by', { user: track.requester.username }) : undefined,
     })).catch(() => null);

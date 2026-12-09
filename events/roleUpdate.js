@@ -1,6 +1,7 @@
 'use strict';
 const { Events, AuditLogEvent, PermissionsBitField } = require('discord.js');
 const logs = require('../modules/logging/logger');
+const { ic } = require('../modules/core/emojis');
 
 module.exports = {
   name: Events.GuildRoleUpdate,
@@ -8,8 +9,8 @@ module.exports = {
     const changes = [];
     if (oldR.name !== newR.name) changes.push(['name', oldR.name, newR.name]);
     if (oldR.hexColor !== newR.hexColor) changes.push(['color', oldR.hexColor, newR.hexColor]);
-    if (oldR.hoist !== newR.hoist) changes.push(['hoist', oldR.hoist ? '✅' : '❌', newR.hoist ? '✅' : '❌']);
-    if (oldR.mentionable !== newR.mentionable) changes.push(['mentionable', oldR.mentionable ? '✅' : '❌', newR.mentionable ? '✅' : '❌']);
+    if (oldR.hoist !== newR.hoist) changes.push(['hoist', oldR.hoist ? ic('tick') : ic('cross'), newR.hoist ? ic('tick') : ic('cross')]);
+    if (oldR.mentionable !== newR.mentionable) changes.push(['mentionable', oldR.mentionable ? ic('tick') : ic('cross'), newR.mentionable ? ic('tick') : ic('cross')]);
     const permAdded = new PermissionsBitField(newR.permissions.bitfield & ~oldR.permissions.bitfield).toArray();
     const permRemoved = new PermissionsBitField(oldR.permissions.bitfield & ~newR.permissions.bitfield).toArray();
     if (!changes.length && !permAdded.length && !permRemoved.length) return;

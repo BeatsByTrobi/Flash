@@ -3,6 +3,7 @@ const { SlashCommandBuilder, AttachmentBuilder, ActionRowBuilder, ButtonBuilder,
 const ui = require('../../modules/core/ui');
 const mc = require('../../modules/integrations/minecraft');
 const { num } = require('../../modules/core/utils');
+const { ic } = require('../../modules/core/emojis');
 
 module.exports = {
   data: new SlashCommandBuilder().setName('minecraft').setDescription('Minecraft-spelers en -servers.')
@@ -35,7 +36,7 @@ module.exports = {
       }
       const sample = s.players?.sample?.map((p) => p.name).slice(0, 12).join(', ');
       return interaction.editReply(ui.payload(ui.container({
-        title: `🟢 ${s.host}${s.port !== (edition === 'java' ? 25565 : 19132) ? `:${s.port}` : ''}`,
+        title: `${ic('green')} ${s.host}${s.port !== (edition === 'java' ? 25565 : 19132) ? `:${s.port}` : ''}`,
         thumbnail: thumb,
         description: s.motd?.clean ? `\`\`\`\n${ui.clip(s.motd.clean, 400)}\n\`\`\`` : undefined,
         fields: [

@@ -4,8 +4,8 @@
 const { SlashCommandBuilder, StringSelectMenuBuilder, ActionRowBuilder, PermissionsBitField } = require('discord.js');
 const ui = require('../../modules/core/ui');
 const i18n = require('../../modules/core/i18n');
+const { ic } = require('../../modules/core/emojis');
 
-const EMOJI_FALLBACK = '📁';
 
 function categories(client) {
   const map = new Map();
@@ -22,7 +22,7 @@ const catName = (t, cat) => {
 };
 const catEmoji = (t, cat) => {
   const v = t(`categories.${cat}.emoji`);
-  return v === `categories.${cat}.emoji` ? EMOJI_FALLBACK : v;
+  return v === `categories.${cat}.emoji` ? ic('folder') : v;
 };
 
 /** Beschrijving in de juiste taal: locale -> fallback naar de builder. */
@@ -37,13 +37,15 @@ function commandLines(t, cmd, ids) {
   const id = ids.get(json.name);
   const mention = (path) => (id ? `</${path}:${id}>` : `\`/${path}\``);
   const subs = (json.options || []).filter((o) => o.type === 1 || o.type === 2);
-  if (!subs.length) return [`${mention(json.name)} — ${describe(t, json, json.name)}`];
+  // Elk command op een eigen regel met de beschrijving klein en grijs eronder.
+  const line = (path, node) => `${mention(path)}\n-# ${describe(t, node, path)}`;
+  if (!subs.length) return [line(json.name, json)];
   const lines = [];
   for (const s of subs) {
     if (s.type === 2) {
-      for (const ss of s.options || []) lines.push(`${mention(`${json.name} ${s.name} ${ss.name}`)} — ${describe(t, ss, `${json.name} ${s.name} ${ss.name}`)}`);
+      for (const ss of s.options || []) lines.push(line(`${json.name} ${s.name} ${ss.name}`, ss));
     } else {
-      lines.push(`${mention(`${json.name} ${s.name}`)} — ${describe(t, s, `${json.name} ${s.name}`)}`);
+      lines.push(line(`${json.name} ${s.name}`, s));
     }
   }
   return lines;
@@ -61,7 +63,7 @@ function menu(t, client, selected) {
     .setCustomId('help-cat')
     .setPlaceholder(t('help.placeholder'))
     .addOptions([
-      { label: t('help.home'), value: '__home', emoji: '🏠', default: !selected },
+      { label: t('help.home'), value: '__home', emoji: ic('crown'), default: !selected },
       ...categories(client).slice(0, 24).map(([cat, cmds]) => ({
         label: catName(t, cat), value: cat, emoji: catEmoji(t, cat), default: selected === cat,
         description: t('help.count', { count: cmds.length }),
@@ -74,9 +76,10 @@ async function page(t, client, cat) {
   if (!cat || cat === '__home') {
     return ui.container({
       title: t('help.title', { name: client.user.username }),
+      icon: 'info',
       thumbnail: client.user.displayAvatarURL({ size: 256 }),
       description: t('help.description', { count: client.commands.size }),
-      fields: [{ name: t('help.categories'), value: cats.map(([c, cmds]) => `${catEmoji(t, c)} **${catName(t, c)}** — ${cmds.length}`).join('\n') }],
+      fields: [{ name: t('help.categories'), icon: 'folder', value: cats.map(([c, cmds]) => `${catEmoji(t, c)} **${catName(t, c)}** \`${cmds.length}\``).join('\n') }],
       rows: [menu(t, client, null)],
       footer: t('help.footer'),
     });
@@ -86,6 +89,7 @@ async function page(t, client, cat) {
   const lines = (entry?.[1] || []).sort((a, b) => a.data.name.localeCompare(b.data.name)).flatMap((c) => commandLines(t, c, ids));
   return ui.container({
     title: `${catEmoji(t, cat)} ${catName(t, cat)}`,
+    subtitle: t('help.count', { count: entry?.[1]?.length || 0 }),
     description: ui.clip(lines.join('\n'), 3500),
     rows: [menu(t, client, cat)],
     footer: t('help.footer'),
@@ -105,11 +109,12 @@ module.exports = {
       const ids = await commandIds(interaction.client);
       return interaction.reply(ui.msg({
         title: `/${cmd.data.name}`,
+        icon: 'search',
         description: commandLines(t, cmd, ids).join('\n'),
         fields: [
-          { name: t('help.category'), value: `${catEmoji(t, cmd.category)} ${catName(t, cmd.category)}` },
-          { name: t('help.cooldown'), value: `${cmd.cooldown ?? 3}s` },
-          cmd.userPermissions?.length ? { name: t('help.permissions'), value: new PermissionsBitField(cmd.userPermissions).toArray().map((p) => `\`${p}\``).join(' ') } : null,
+          { name: t('help.category'), value: `${catEmoji(t, cmd.category)} ${catName(t, cmd.category)}`, inline: true },
+          { name: t('help.cooldown'), value: `\`${cmd.cooldown ?? 3}s\``, inline: true },
+          cmd.userPermissions?.length ? { name: t('help.permissions'), value: new PermissionsBitField(cmd.userPermissions).toArray().map((p) => `\`${p}\``).join(' '), inline: true } : null,
         ],
       }));
     }

@@ -6,6 +6,7 @@ const fishing = require('../../modules/economy/fishing');
 const config = require('../../modules/core/config');
 const rpg = require('../../modules/rpg/rpg');
 const { ts } = require('../../modules/core/utils');
+const { ic } = require('../../modules/core/emojis');
 
 module.exports = {
   data: new SlashCommandBuilder().setName('fish').setDescription('Ga vissen (hengel nodig).')
@@ -28,12 +29,12 @@ module.exports = {
     const { levels, profile } = await rpg.addXp(gid, uid, xp);
 
     return interaction.reply(ui.msg({
-      title: `🎣 ${t('economy.fish.title')}`,
+      title: `${ic('water')} ${t('economy.fish.title')}`,
       description: t('economy.fish.caught', {
         fish: `${catchResult.emoji} **${eco.fishName(t, catchResult.id)}**`,
         rarity: `${catchResult.rarityData.emoji} ${t(`rarities.${catchResult.rarity}`)}`,
         price: eco.fmt(catchResult.price, lang),
-      }) + (bait ? `\n-# ${t('economy.fish.used_bait', { bait: eco.itemName(t, bait) })}` : '') + `\n-# +${xp} XP` + (levels ? `\n🎉 ${t('rpg.level_up', { level: profile.rpg.level })}` : ''),
+      }) + (bait ? `\n-# ${t('economy.fish.used_bait', { bait: eco.itemName(t, bait) })}` : '') + `\n-# +${xp} XP` + (levels ? `\n${ic('sparkles')} ${t('rpg.level_up', { level: profile.rpg.level })}` : ''),
       color: catchResult.rarityData.color,
     }));
   },

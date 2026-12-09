@@ -7,8 +7,8 @@ const i18n = require('../core/i18n');
 const ui = require('../core/ui');
 const { bar, ts, chunk } = require('../core/utils');
 const scheduler = require('../core/scheduler');
+const { ic } = require('../core/emojis');
 
-const NUMBERS = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
 
 function render(t, poll) {
   const total = poll.options.reduce((a, o) => a + o.votes.length, 0);
@@ -16,8 +16,8 @@ function render(t, poll) {
   const max = Math.max(0, ...poll.options.map((o) => o.votes.length));
   const lines = poll.options.map((o, i) => {
     const pct = total ? Math.round((o.votes.length / total) * 100) : 0;
-    const win = poll.ended && o.votes.length === max && max > 0 ? ' 🏆' : '';
-    return `${NUMBERS[i]} **${o.label}**${win}\n\`${bar(o.votes.length, total || 1, 16)}\` ${pct}% (${o.votes.length})`;
+    const win = poll.ended && o.votes.length === max && max > 0 ? ` ${ic('trophy')}` : '';
+    return `### \`${i + 1}\` ${o.label}${win}\n\`${bar(o.votes.length, total || 1, 16)}\` **${pct}%** *(${o.votes.length})*`;
   });
   const info = [
     poll.multiple ? t('polls.multiple') : t('polls.single'),
@@ -27,17 +27,16 @@ function render(t, poll) {
 
   const rows = poll.ended ? [] : chunk(poll.options.map((o, i) => new ButtonBuilder()
     .setCustomId(`poll-vote:${poll._id}:${i}`)
-    .setEmoji(NUMBERS[i])
-    .setLabel(o.label.slice(0, 40))
+    .setLabel(`${i + 1}. ${o.label}`.slice(0, 40))
     .setStyle(ButtonStyle.Secondary)), 5).map((btns) => new ActionRowBuilder().addComponents(btns));
   if (!poll.ended) {
     rows.push(new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(`poll-voters:${poll._id}`).setEmoji('👥').setLabel(t('polls.my_vote')).setStyle(ButtonStyle.Primary),
+      new ButtonBuilder().setCustomId(`poll-voters:${poll._id}`).setEmoji(ic('user')).setLabel(t('polls.my_vote')).setStyle(ButtonStyle.Primary),
     ));
   }
 
   return ui.container({
-    title: `📊 ${poll.question}`,
+    title: `${ic('list')} ${poll.question}`,
     description: lines.join('\n'),
     fields: [{ name: t('polls.info'), value: `${info}\n${t('polls.total', { votes: total, voters })}\n${t('polls.by', { user: `<@${poll.creatorId}>` })}` }],
     color: poll.ended ? 'warning' : 'primary',
@@ -66,4 +65,4 @@ async function tick(client) {
   for (const poll of due) await end(client, poll);
 }
 
-module.exports = { render, end, tick, updateMessage, NUMBERS };
+module.exports = { render, end, tick, updateMessage };

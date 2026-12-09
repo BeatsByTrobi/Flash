@@ -5,6 +5,7 @@ const config = require('../../modules/core/config');
 const partners = require('../../modules/partners/partners');
 const { Partner } = require('../../database/models');
 const { ts, parseDuration, formatDuration } = require('../../modules/core/utils');
+const { ic } = require('../../modules/core/emojis');
 
 const nameOpt = (o) => o.setName('name').setDescription('Naam van het partnerbericht').setRequired(true).setAutocomplete(true);
 
@@ -56,7 +57,7 @@ module.exports = {
       const list = await Partner.find({ guildId: gid }).sort({ name: 1 }).lean();
       return interaction.reply(ui.msg({
         title: t('partners.list_title'),
-        description: list.map((p) => `${p.enabled ? '🟢' : '🔴'} **${p.name}** • <#${p.channelId}> • ${formatDuration(p.intervalMinutes * 60000, t)} • ${t('partners.next')}: ${p.enabled ? ts(p.nextRunAt) : '-'}`).join('\n') || t('common.none'),
+        description: list.map((p) => `${p.enabled ? ic('green') : ic('red')} **${p.name}** • <#${p.channelId}> • ${formatDuration(p.intervalMinutes * 60000, t)} • ${t('partners.next')}: ${p.enabled ? ts(p.nextRunAt) : '-'}`).join('\n') || t('common.none'),
       }, { ephemeral: true }));
     }
     const p = await Partner.findOne({ guildId: gid, name: interaction.options.getString('name') });

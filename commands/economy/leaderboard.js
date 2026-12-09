@@ -4,7 +4,9 @@ const ui = require('../../modules/core/ui');
 const eco = require('../../modules/economy/economy');
 const { Profile } = require('../../database/models');
 
-const MEDALS = ['🥇', '🥈', '🥉'];
+// Top 3 krijgt een icoontje, de rest een nummer.
+const { ic } = require('../../modules/core/emojis');
+const MEDALS = ['trophy', 'star', 'sparkles'];
 
 module.exports = {
   data: new SlashCommandBuilder().setName('leaderboard').setDescription('Ranglijst van deze server.')
@@ -29,7 +31,7 @@ module.exports = {
       const field = type === 'fish' ? 'stats.fishCaught' : 'stats.counted';
       rows = (await Profile.find({ guildId: gid }).sort({ [field]: -1 }).limit(10).lean()).map((r) => ({ userId: r.userId, value: String(type === 'fish' ? r.stats.fishCaught : r.stats.counted) }));
     }
-    const lines = rows.map((r, i) => `${MEDALS[i] || `**${i + 1}.**`} <@${r.userId}> — ${r.value}`);
+    const lines = rows.map((r, i) => `${MEDALS[i] ? ic(MEDALS[i]) : '`' + String(i + 1).padStart(2, ' ') + '`'} <@${r.userId}> — **${r.value}**`);
     return interaction.reply(ui.msg({
       title: t('economy.leaderboard.title', { type: t(`economy.leaderboard.types.${type}`) }),
       thumbnail: interaction.guild.iconURL() || undefined,

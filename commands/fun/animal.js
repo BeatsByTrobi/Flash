@@ -2,6 +2,7 @@
 const { SlashCommandBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const ui = require('../../modules/core/ui');
 const animals = require('../../modules/fun/animals');
+const { ic } = require('../../modules/core/emojis');
 
 /** Gedeeld door /animal, /dog en /cat. */
 async function build(t, type) {
@@ -9,9 +10,9 @@ async function build(t, type) {
   if (!r?.image) throw new Error('NO_IMAGE');
   return ui.container({
     title: `${t(`fun.animals.${type}`)}`,
-    description: r.fact ? `💡 ${r.fact}` : undefined,
+    description: r.fact ? `${ic('info')} ${r.fact}` : undefined,
     image: r.image,
-    rows: [new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(`animal-next:${type}`).setLabel(t('fun.next')).setEmoji('🔁').setStyle(ButtonStyle.Secondary))],
+    rows: [new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(`animal-next:${type}`).setLabel(t('fun.next')).setEmoji(ic('next')).setStyle(ButtonStyle.Secondary))],
   });
 }
 

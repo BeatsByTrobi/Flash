@@ -63,9 +63,14 @@ process.on('uncaughtException', (e) => logger.error('Uncaught exception:', e));
   await connect();
   // Zonder ShardingManager (direct `node index.js`) deployen we hier de commands;
   // onder shard.js doet de manager dat al één keer voor alle shards.
-  if (!process.env.SHARDING_MANAGER && config.commands?.deployOnStart) {
-    await require('./scripts/deploy-commands').deploy()
-      .catch((e) => logger.error('Automatisch deployen van commands mislukt:', e?.rawError?.message || e.message));
+  if (!process.env.SHARDING_MANAGER) {
+    if (config.commands?.deployOnStart) {
+      await require('./scripts/deploy-commands').deploy()
+        .catch((e) => logger.error('Automatisch deployen van commands mislukt:', e?.rawError?.message || e.message));
+    }
+    // Onder shard.js doet de manager dit al; hier zelf de icoontjes klaarzetten.
+    await require('./modules/core/emojiSync').sync();
+    require('./modules/core/emojis').reload();
   }
   await client.login(config.token);
 })().catch((e) => {

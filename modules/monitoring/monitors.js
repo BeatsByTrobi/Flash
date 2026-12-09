@@ -12,8 +12,12 @@ const scheduler = require('../core/scheduler');
 const { mapLimit, ts, formatDuration } = require('../core/utils');
 const { check } = require('./checkers');
 
-const ICON = { up: '🟢', down: '🔴', unknown: '⚪' };
-const TYPE_ICON = { http: '🌐', tcp: '🔌', minecraft: '⛏️', bedrock: '🧱' };
+const { ic } = require('../core/emojis');
+
+// Proxies: het icoontje wordt pas bij gebruik opgezocht (na het synchroniseren van de emoji's).
+const iconMap = (keys) => new Proxy(keys, { get: (o, k) => ic(o[k] || 'dot') });
+const ICON = iconMap({ up: 'green', down: 'red', unknown: 'grey', paused: 'yellow' });
+const TYPE_ICON = iconMap({ http: 'link', tcp: 'code', minecraft: 'game', bedrock: 'game' });
 const FAILS_BEFORE_DOWN = 2; // voorkom vals alarm bij één mislukte check
 
 function uptime(m) {

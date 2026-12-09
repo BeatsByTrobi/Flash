@@ -2,6 +2,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 const ui = require('../../modules/core/ui');
 const eco = require('../../modules/economy/economy');
+const { ic } = require('../../modules/core/emojis');
 
 const CATS = { rod: 'rods', bait: 'rods', weapon: 'gear', armor: 'gear', consumable: 'items', tool: 'items' };
 
@@ -19,7 +20,7 @@ module.exports = {
       (groups[g] ||= []).push(`${it.emoji} **${eco.itemName(t, id)}** — ${eco.fmt(it.price, lang)} \`${id}\`${it.level ? ` • Lv. ${it.level}+` : ''}\n-# ${t(`items.${id}.desc`)}`);
     }
     return interaction.reply(ui.msg({
-      title: `🛒 ${t('economy.shop.title')}`,
+      title: `${ic('card')} ${t('economy.shop.title')}`,
       fields: Object.entries(groups).map(([g, lines]) => ({ name: t(`economy.shop.cats.${g}`), value: lines.join('\n') })),
       footer: t('economy.shop.footer'),
     }));

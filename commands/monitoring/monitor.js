@@ -64,7 +64,7 @@ module.exports = {
       const list = await Monitor.find({ guildId: gid }).sort({ name: 1 }).lean();
       return interaction.reply(ui.msg({
         title: t('monitoring.list_title'),
-        description: list.map((m) => `${m.enabled ? monitors.ICON[m.status] : '⏸️'} ${monitors.TYPE_ICON[m.type]} **${m.name}** — \`${m.target}\`\n-# ${t('monitoring.uptime')}: ${monitors.uptime(m)} • ${formatDuration(m.intervalSeconds * 1000, t)} • <#${m.channelId}> • ${m.lastCheckAt ? ts(m.lastCheckAt) : '-'}`).join('\n') || t('monitoring.none'),
+        description: list.map((m) => `${m.enabled ? monitors.ICON[m.status] : monitors.ICON.paused} ${monitors.TYPE_ICON[m.type]} **${m.name}** — \`${m.target}\`\n-# ${t('monitoring.uptime')}: ${monitors.uptime(m)} • ${formatDuration(m.intervalSeconds * 1000, t)} • <#${m.channelId}> • ${m.lastCheckAt ? ts(m.lastCheckAt) : '-'}`).join('\n') || t('monitoring.none'),
       }, { ephemeral: true }));
     }
     if (sub === 'panel') {

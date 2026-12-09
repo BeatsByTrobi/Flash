@@ -36,7 +36,7 @@ module.exports = {
       const mine = poll.options.filter((o) => o.votes.includes(interaction.user.id)).map((o) => `• ${o.label}`);
       let text = mine.length ? ctx.t('polls.your_votes', { list: mine.join('\n') }) : ctx.t('polls.no_vote');
       if (!poll.anonymous) {
-        text += '\n\n' + poll.options.map((o, i) => `${polls.NUMBERS[i]} ${o.label}: ${o.votes.slice(0, 30).map((v) => `<@${v}>`).join(', ') || '-'}${o.votes.length > 30 ? ` +${o.votes.length - 30}` : ''}`).join('\n');
+        text += '\n\n' + poll.options.map((o, i) => `\`${i + 1}\` **${o.label}**: ${o.votes.slice(0, 30).map((v) => `<@${v}>`).join(', ') || '-'}${o.votes.length > 30 ? ` +${o.votes.length - 30}` : ''}`).join('\n');
       }
       return interaction.reply(ui.info(text, { ephemeral: true }));
     },

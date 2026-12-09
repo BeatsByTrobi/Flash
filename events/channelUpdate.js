@@ -1,6 +1,7 @@
 'use strict';
 const { Events, AuditLogEvent } = require('discord.js');
 const logs = require('../modules/logging/logger');
+const { ic } = require('../modules/core/emojis');
 
 module.exports = {
   name: Events.ChannelUpdate,
@@ -12,7 +13,7 @@ module.exports = {
     };
     cmp('name', 'name');
     cmp('topic', 'topic');
-    cmp('nsfw', 'nsfw', (v) => (v ? '✅' : '❌'));
+    cmp('nsfw', 'nsfw', (v) => (v ? ic('tick') : ic('cross')));
     cmp('rateLimitPerUser', 'slowmode', (v) => `${v || 0}s`);
     cmp('parentId', 'category', (v) => (v ? `<#${v}>` : '-'));
     cmp('bitrate', 'bitrate');

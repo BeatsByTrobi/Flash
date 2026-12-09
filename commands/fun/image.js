@@ -2,6 +2,7 @@
 const { SlashCommandBuilder, AttachmentBuilder } = require('discord.js');
 const ui = require('../../modules/core/ui');
 const images = require('../../modules/fun/images');
+const { ic } = require('../../modules/core/emojis');
 
 module.exports = {
   data: new SlashCommandBuilder().setName('image').setDescription('Pas een effect toe op een afbeelding of avatar.')
@@ -21,7 +22,7 @@ module.exports = {
       const { buffer, ext } = await images.apply(url, effect);
       const name = `${effect}.${ext}`;
       const file = new AttachmentBuilder(buffer, { name });
-      return interaction.editReply(ui.payload(ui.container({ title: `🖼️ ${t(`fun.image.effects.${effect}`)}`, image: `attachment://${name}` }), { files: [file] }));
+      return interaction.editReply(ui.payload(ui.container({ title: `${ic('image')} ${t(`fun.image.effects.${effect}`)}`, image: `attachment://${name}` }), { files: [file] }));
     } catch (e) {
       return interaction.editReply(ui.error(t(e.message === 'FILE_TOO_LARGE' ? 'fun.image.too_large' : 'fun.image.failed')));
     }

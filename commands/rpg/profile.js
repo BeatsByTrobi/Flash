@@ -4,6 +4,7 @@ const ui = require('../../modules/core/ui');
 const eco = require('../../modules/economy/economy');
 const rpg = require('../../modules/rpg/rpg');
 const { bar } = require('../../modules/core/utils');
+const { ic } = require('../../modules/core/emojis');
 
 module.exports = {
   data: new SlashCommandBuilder().setName('profile').setDescription('Bekijk je RPG-profiel.')
@@ -18,12 +19,12 @@ module.exports = {
       title: t('rpg.profile.title', { user: user.username }),
       thumbnail: user.displayAvatarURL({ size: 128 }),
       fields: [
-        { name: `⭐ ${t('rpg.level')} ${p.rpg.level}`, value: `\`${bar(p.rpg.xp, need)}\` ${p.rpg.xp}/${need} XP` },
-        { name: `❤️ HP`, value: `\`${bar(s.hp, s.maxHp)}\` ${s.hp}/${s.maxHp}` },
-        { name: `⚔️ ${t('rpg.stats')}`, value: `ATK **${s.atk}** • DEF **${s.def}**` },
-        { name: `🛡️ ${t('economy.inventory.equipped')}`, value: ['weapon', 'armor', 'rod'].map((k) => `${t(`economy.slots.${k}`)}: ${p.equipped[k] ? `${eco.ITEMS[p.equipped[k]]?.emoji} ${eco.itemName(t, p.equipped[k])}` : '-'}`).join('\n') },
-        { name: `📊 ${t('rpg.record')}`, value: `${t('rpg.wins')}: **${p.rpg.wins}** • ${t('rpg.losses')}: **${p.rpg.losses}** • 🐟 ${p.stats.fishCaught}` },
-        { name: `💰 ${t('economy.networth')}`, value: eco.fmt(p.wallet + p.bank, lang) },
+        { name: `${ic('star')} ${t('rpg.level')} ${p.rpg.level}`, value: `\`${bar(p.rpg.xp, need)}\` ${p.rpg.xp}/${need} XP` },
+        { name: `${ic('role')} HP`, value: `\`${bar(s.hp, s.maxHp)}\` ${s.hp}/${s.maxHp}` },
+        { name: `${ic('shield')} ${t('rpg.stats')}`, value: `ATK **${s.atk}** • DEF **${s.def}**` },
+        { name: `${ic('shield')} ${t('economy.inventory.equipped')}`, value: ['weapon', 'armor', 'rod'].map((k) => `${t(`economy.slots.${k}`)}: ${p.equipped[k] ? `${eco.ITEMS[p.equipped[k]]?.emoji} ${eco.itemName(t, p.equipped[k])}` : '-'}`).join('\n') },
+        { name: `${ic('list')} ${t('rpg.record')}`, value: `${t('rpg.wins')}: **${p.rpg.wins}** • ${t('rpg.losses')}: **${p.rpg.losses}** • ${ic('water')} ${p.stats.fishCaught}` },
+        { name: `${ic('card')} ${t('economy.networth')}`, value: eco.fmt(p.wallet + p.bank, lang) },
       ],
     }));
   },

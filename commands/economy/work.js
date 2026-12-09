@@ -15,6 +15,6 @@ module.exports = {
     const amount = randInt(c.min, c.max);
     await eco.addMoney(interaction.guildId, interaction.user.id, amount);
     await eco.addStat(interaction.guildId, interaction.user.id, 'timesWorked');
-    return interaction.reply(ui.success(t('economy.work.jobs', { amount: eco.fmt(amount, lang) }), { title: `💼 ${t('economy.work.title')}` }));
+    return interaction.reply(ui.success(t('economy.work.jobs', { amount: eco.fmt(amount, lang) }), { title: t('economy.work.title'), icon: 'clipboard' }));
   },
 };

@@ -4,6 +4,7 @@ const { SlashCommandBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = re
 const ui = require('../../modules/core/ui');
 const eco = require('../../modules/economy/economy');
 const { shortId } = require('../../modules/core/utils');
+const { ic } = require('../../modules/core/emojis');
 
 const games = new Map();
 const SUITS = ['♠', '♥', '♦', '♣'];
@@ -26,7 +27,7 @@ function view(t, lang, g, result) {
   const done = !!result;
   const dealer = done ? `${show(g.dealer)} (**${score(g.dealer)}**)` : `\`${g.dealer[0].r}${g.dealer[0].s}\` \`??\``;
   return ui.container({
-    title: '🃏 Blackjack',
+    title: `${ic('game')} Blackjack`,
     fields: [
       { name: t('economy.blackjack.you'), value: `${show(g.player)} (**${score(g.player)}**)` },
       { name: t('economy.blackjack.dealer'), value: dealer },

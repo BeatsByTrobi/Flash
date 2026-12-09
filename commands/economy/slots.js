@@ -3,10 +3,12 @@ const { SlashCommandBuilder } = require('discord.js');
 const ui = require('../../modules/core/ui');
 const eco = require('../../modules/economy/economy');
 const { pick } = require('../../modules/core/utils');
+const { ic } = require('../../modules/core/emojis');
 
 // Gewogen symbolen: zeldzamer = hogere uitbetaling.
-const REEL = ['🍒', '🍒', '🍒', '🍋', '🍋', '🍋', '🍇', '🍇', '🔔', '🔔', '⭐', '💎', '7️⃣'];
-const PAY3 = { '🍒': 3, '🍋': 4, '🍇': 6, '🔔': 10, '⭐': 15, '💎': 30, '7️⃣': 77 };
+// De symbolen zijn icoon-sleutels; ze worden pas bij het tonen omgezet.
+const REEL = ['gift', 'gift', 'gift', 'card', 'card', 'card', 'star', 'star', 'trophy', 'trophy', 'crown', 'gem', 'sparkles'];
+const PAY3 = { gift: 3, card: 4, star: 6, trophy: 10, crown: 15, gem: 30, sparkles: 77 };
 
 module.exports = {
   data: new SlashCommandBuilder().setName('slots').setDescription('Speel op de gokkast.')
@@ -23,8 +25,8 @@ module.exports = {
     const win = Math.floor(bet * mult);
     if (win) await eco.addMoney(interaction.guildId, interaction.user.id, win);
     return interaction.reply(ui.msg({
-      title: '🎰 Slots',
-      description: `## ${r.join(' | ')}\n${win ? t('economy.slots.win', { amount: eco.fmt(win, lang), mult }) : t('economy.slots.lose', { amount: eco.fmt(bet, lang) })}`,
+      title: `${ic('game')} Slots`,
+      description: `# ${r.map(ic).join(' ┃ ')}\n${win ? t('economy.slots.win', { amount: eco.fmt(win, lang), mult }) : t('economy.slots.lose', { amount: eco.fmt(bet, lang) })}`,
       color: win ? 'success' : 'error',
     }));
   },

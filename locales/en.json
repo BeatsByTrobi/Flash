@@ -15,59 +15,59 @@
   "categories": {
     "info": {
       "name": "Information",
-      "emoji": "ℹ️"
+      "emoji": "{ic:info}"
     },
     "moderation": {
       "name": "Moderation",
-      "emoji": "🛡️"
+      "emoji": "{ic:shield}"
     },
     "config": {
       "name": "Configuration",
-      "emoji": "⚙️"
+      "emoji": "{ic:gear}"
     },
     "tickets": {
       "name": "Tickets",
-      "emoji": "🎫"
+      "emoji": "{ic:support}"
     },
     "community": {
       "name": "Community",
-      "emoji": "💬"
+      "emoji": "{ic:user}"
     },
     "economy": {
       "name": "Economy",
-      "emoji": "💰"
+      "emoji": "{ic:card}"
     },
     "rpg": {
       "name": "RPG",
-      "emoji": "⚔️"
+      "emoji": "{ic:warn}"
     },
     "fun": {
       "name": "Fun & images",
-      "emoji": "🎉"
+      "emoji": "{ic:film}"
     },
     "utility": {
       "name": "Utility",
-      "emoji": "🧰"
+      "emoji": "{ic:clipboard}"
     },
     "music": {
       "name": "Music",
-      "emoji": "🎵"
+      "emoji": "{ic:music}"
     },
     "radio": {
       "name": "Radio",
-      "emoji": "📻"
+      "emoji": "{ic:headphones}"
     },
     "partners": {
       "name": "Partners",
-      "emoji": "🤝"
+      "emoji": "{ic:link}"
     },
     "monitoring": {
       "name": "Monitoring",
-      "emoji": "📡"
+      "emoji": "{ic:eye}"
     },
     "games": {
       "name": "Game integrations",
-      "emoji": "🎮"
+      "emoji": "{ic:game}"
     }
   },
   "common": {
@@ -330,7 +330,7 @@
     "category": "Category",
     "cooldown": "Cooldown",
     "permissions": "Permissions",
-    "description": "I have **{count}** commands. Choose a category below to view them.\nUse `/help command:<name>` for details.",
+    "description": "I have **{count}** commands, neatly sorted into categories.\n> Choose a category below to view them.\n-# {ic:info} Tip: `/help command:<name>` shows details of one command.",
     "footer": "This list is built automatically from the command folders.",
     "not_found": "That command does not exist."
   },
@@ -404,7 +404,7 @@
     },
     "dm": {
       "title": "You received a {type}",
-      "body": "Server: **{server}**\nReason: {reason}"
+      "body": "> **Server:** {server}\n> **Reason:** {reason}"
     },
     "dm_failed": "The user could not receive a DM.",
     "ban": {
@@ -442,12 +442,12 @@
       "success": "Deleted **{count}** message(s). Messages older than 14 days cannot be bulk deleted."
     },
     "lock": {
-      "success": "🔒 {channel} has been locked.",
-      "notice": "🔒 This channel has been locked by staff."
+      "success": "{ic:lock} {channel} has been locked.",
+      "notice": "{ic:lock} This channel has been locked by staff."
     },
     "unlock": {
-      "success": "🔓 {channel} has been unlocked.",
-      "notice": "🔓 This channel is open again."
+      "success": "{ic:lock} {channel} has been unlocked.",
+      "notice": "{ic:lock} This channel is open again."
     },
     "slowmode": {
       "set": "Slowmode in {channel} is set to **{duration}**.",
@@ -490,10 +490,10 @@
     "perms_added": "Permissions added",
     "perms_removed": "Permissions removed",
     "permissions_changed": "Channel permissions were changed.",
-    "thread_archived": "📦 Archived",
-    "thread_unarchived": "📤 Unarchived",
-    "thread_locked": "🔒 Locked",
-    "thread_unlocked": "🔓 Unlocked",
+    "thread_archived": "{ic:archive} Archived",
+    "thread_unarchived": "{ic:prev} Unarchived",
+    "thread_locked": "{ic:lock} Locked",
+    "thread_unlocked": "{ic:lock} Unlocked",
     "fields": {
       "name": "Name",
       "topic": "Topic",
@@ -516,136 +516,136 @@
       "title": "Case #{id} • {type}"
     },
     "message_delete": {
-      "title": "🗑️ Message deleted"
+      "title": "{ic:cross} Message deleted"
     },
     "message_bulk": {
-      "title": "🧹 Messages bulk deleted",
+      "title": "{ic:archive} Messages bulk deleted",
       "body": "**{count}** messages deleted in {channel}. See attachment."
     },
     "message_edit": {
-      "title": "✏️ Message edited"
+      "title": "{ic:clipboard} Message edited"
     },
     "member_join": {
-      "title": "📥 Member joined"
+      "title": "{ic:next} Member joined"
     },
     "member_leave": {
-      "title": "📤 Member left"
+      "title": "{ic:prev} Member left"
     },
     "member_kick": {
-      "title": "👢 Member kicked"
+      "title": "{ic:next} Member kicked"
     },
     "member_roles": {
-      "title": "🎭 Roles changed"
+      "title": "{ic:role} Roles changed"
     },
     "member_nick": {
-      "title": "🏷️ Nickname changed"
+      "title": "{ic:pin} Nickname changed"
     },
     "timeout_add": {
-      "title": "⏳ Timeout given"
+      "title": "{ic:compass} Timeout given"
     },
     "timeout_remove": {
-      "title": "✅ Timeout removed"
+      "title": "{ic:tick} Timeout removed"
     },
     "boost": {
-      "title": "💎 New boost",
+      "title": "{ic:gem} New boost",
       "body": "{user} boosted the server!"
     },
     "ban_add": {
-      "title": "🔨 User banned"
+      "title": "{ic:gavel} User banned"
     },
     "ban_remove": {
-      "title": "🔓 Ban lifted"
+      "title": "{ic:lock} Ban lifted"
     },
     "channel_create": {
-      "title": "📁 Channel created"
+      "title": "{ic:folder} Channel created"
     },
     "channel_delete": {
-      "title": "🗑️ Channel deleted"
+      "title": "{ic:cross} Channel deleted"
     },
     "channel_update": {
-      "title": "🛠️ Channel updated"
+      "title": "{ic:gear} Channel updated"
     },
     "role_create": {
-      "title": "➕ Role created"
+      "title": "{ic:role} Role created"
     },
     "role_delete": {
-      "title": "➖ Role deleted"
+      "title": "{ic:role} Role deleted"
     },
     "role_update": {
-      "title": "🛠️ Role updated"
+      "title": "{ic:gear} Role updated"
     },
     "emoji_create": {
-      "title": "😀 Emoji added"
+      "title": "{ic:game} Emoji added"
     },
     "emoji_delete": {
-      "title": "🗑️ Emoji removed"
+      "title": "{ic:cross} Emoji removed"
     },
     "emoji_update": {
-      "title": "✏️ Emoji renamed"
+      "title": "{ic:clipboard} Emoji renamed"
     },
     "invite_create": {
-      "title": "🔗 Invite created"
+      "title": "{ic:link} Invite created"
     },
     "invite_delete": {
-      "title": "🔗 Invite deleted"
+      "title": "{ic:link} Invite deleted"
     },
     "voice_join": {
-      "title": "🔊 Joined voice channel"
+      "title": "{ic:mic} Joined voice channel"
     },
     "voice_leave": {
-      "title": "🔇 Left voice channel"
+      "title": "{ic:mic} Left voice channel"
     },
     "voice_move": {
-      "title": "🔀 Switched voice channel"
+      "title": "{ic:next} Switched voice channel"
     },
     "voice_server_mute": {
-      "title": "🔇 Server muted"
+      "title": "{ic:mic} Server muted"
     },
     "voice_server_unmute": {
-      "title": "🔊 Server unmuted"
+      "title": "{ic:mic} Server unmuted"
     },
     "voice_server_deaf": {
-      "title": "🙉 Server deafened"
+      "title": "{ic:mic} Server deafened"
     },
     "voice_server_undeaf": {
-      "title": "👂 Server undeafened"
+      "title": "{ic:mic} Server undeafened"
     },
     "thread_create": {
-      "title": "🧵 Thread created"
+      "title": "{ic:hashtag} Thread created"
     },
     "thread_delete": {
-      "title": "🗑️ Thread deleted"
+      "title": "{ic:cross} Thread deleted"
     },
     "thread_update": {
-      "title": "🧵 Thread updated"
+      "title": "{ic:hashtag} Thread updated"
     },
     "guild_update": {
-      "title": "🏠 Server updated"
+      "title": "{ic:crown} Server updated"
     },
     "automod": {
-      "title": "🤖 AutoMod action"
+      "title": "{ic:bot} AutoMod action"
     },
     "purge": {
-      "title": "🧹 Purge",
+      "title": "{ic:archive} Purge",
       "body": "**{count}** messages deleted in {channel} by {user}."
     },
     "lock": {
-      "title": "🔒 Channel locked"
+      "title": "{ic:lock} Channel locked"
     },
     "unlock": {
-      "title": "🔓 Channel unlocked"
+      "title": "{ic:lock} Channel unlocked"
     },
     "ticket_open": {
-      "title": "🎫 Ticket #{number} opened"
+      "title": "{ic:support} Ticket #{number} opened"
     },
     "ticket_close": {
-      "title": "🔒 Ticket #{number} closed"
+      "title": "{ic:lock} Ticket #{number} closed"
     }
   },
   "automod": {
     "action": "Action",
     "reason": "AutoMod: {reason}",
-    "notice": "{user}, your message was removed ({reason}).",
+    "notice": "{ic:shield} {user}, your message was removed.\n-# Reason: {reason}",
     "reasons": {
       "word": "blocked word",
       "invite": "Discord invite",
@@ -731,7 +731,7 @@
     }
   },
   "welcome": {
-    "default_welcome": "Welcome {user} to **{server}**! You are member number **{memberCount}**. 🎉",
+    "default_welcome": "Welcome {user} to **{server}**! You are member number **{memberCount}**. {ic:sparkles}",
     "default_leave": "**{user.tag}** left **{server}**. We now have {memberCount} members.",
     "title_welcome": "Welcome to {server}!",
     "title_leave": "Goodbye!",
@@ -739,29 +739,29 @@
   },
   "minigames": {
     "names": {
-      "counting": "🔢 Counting",
-      "guessNumber": "🎯 Guess the number",
-      "guessFlag": "🏳️ Guess the flag",
-      "wordSnake": "🐍 Word snake"
+      "counting": "{ic:hashtag} Counting",
+      "guessNumber": "{ic:game} Guess the number",
+      "guessFlag": "{ic:compass} Guess the flag",
+      "wordSnake": "{ic:list} Word snake"
     },
     "rules": {
-      "counting": "Count up in turns, one number per message. You cannot count twice in a row. Wrong numbers are deleted immediately, so the count can never break. ✅ = correct!",
-      "guessNumber": "Guess the number! ⬆️ = higher, ⬇️ = lower, ✅ = correct. The winner gets coins.",
-      "guessFlag": "Type the name of the country of the flag. ✅ = correct, ❌ = wrong. The winner gets coins.",
-      "wordSnake": "Type a word that starts with the last letter of the previous word. No repeats and not twice in a row."
+      "counting": "- Count up in turns, **one number** per message\n- You **cannot count twice** in a row\n- Wrong numbers are deleted immediately, so the count can never break\n-# {ic:tick} = correct",
+      "guessNumber": "- Guess the number by typing it\n- {ic:up} = higher • {ic:down} = lower • {ic:tick} = correct\n-# The winner gets coins.",
+      "guessFlag": "- Type the name of the country of the flag\n- {ic:tick} = correct • {ic:cross} = wrong\n-# The winner gets coins.",
+      "wordSnake": "- Start with the **last letter** of the previous word\n- No repeats\n- Not twice in a row"
     },
     "counting": {
       "twice": "{user}, you cannot count twice in a row!",
-      "milestone": "🎉 Reached **{number}**! {user} gets **{reward}**.",
+      "milestone": "{ic:sparkles} Reached **{number}**! {user} gets **{reward}**.",
       "deleted": "The last number (by {user}) was deleted. The count is **{number}**, the next number is **{next}**."
     },
     "number": {
-      "title": "🎯 Guess the number",
+      "title": "{ic:game} Guess the number",
       "start": "I am thinking of a number between **1** and **{max}**. Start guessing!",
       "win": "{user} guessed **{number}** in {attempts} attempt(s) and wins **{reward}**!"
     },
     "flag": {
-      "title": "🏳️ Which country is this?",
+      "title": "{ic:compass} Which country is this?",
       "start": "Type the name of the country.",
       "footer": "Answers in English or Dutch are accepted.",
       "win": "{user} got it right: **{country}**! +**{reward}**"
@@ -775,14 +775,14 @@
   },
   "tickets": {
     "busy": {
-      "0": "🟢 Quiet — fast response expected",
-      "1": "🟡 Normal",
-      "2": "🟠 Busy — response may take a while",
-      "3": "🔴 Very busy — please be patient"
+      "0": "{ic:green} Quiet — fast response expected",
+      "1": "{ic:yellow} Normal",
+      "2": "{ic:yellow} Busy — response may take a while",
+      "3": "{ic:red} Very busy — please be patient"
     },
     "panel": {
-      "title": "🎫 Support",
-      "description": "Choose the category below that best fits your question. A private channel will be created for you.",
+      "title": "{ic:support} Support",
+      "description": "> Choose the category below that best fits your question.\n-# {ic:lock} A private channel only you and staff can see will be created for you.",
       "placeholder": "Choose a ticket category…",
       "option_desc": "Open a ticket",
       "label": "Panel",
@@ -817,7 +817,7 @@
     },
     "opened": {
       "title": "Ticket #{number} • {panel}",
-      "description": "Hi {user}! Please describe your question as clearly as possible, staff will help you as soon as they can.",
+      "description": "Hi {user}! {ic:support}\n> Please describe your question as clearly as possible.\n> Staff will help you as soon as they can.",
       "footer": "Use the buttons below to manage this ticket."
     },
     "buttons": {
@@ -836,7 +836,7 @@
     },
     "dm": {
       "title": "Your ticket #{number} in {server} has been closed",
-      "body": "Reason: {reason}\nThe transcript is attached."
+      "body": "> **Reason:** {reason}\n-# {ic:scroll} The transcript is attached."
     },
     "errors": {
       "panel_missing": "That panel no longer exists.",
@@ -853,7 +853,7 @@
     "creating": "Creating ticket…",
     "closing": "This ticket will be deleted in 5 seconds.",
     "generating": "Generating transcript and closing the ticket…",
-    "claimed": "🙋 {user} claimed this ticket.",
+    "claimed": "{ic:user} {user} claimed this ticket.",
     "already_claimed": "This ticket has already been claimed by {user}.",
     "claimed_by": "Claimed by",
     "closed_by": "Closed by",
@@ -867,8 +867,8 @@
     "accept": "Accept",
     "reject": "Reject",
     "continue": "Continue",
-    "open": "🟢 Open",
-    "closed": "🔴 Closed",
+    "open": "{ic:green} Open",
+    "closed": "{ic:red} Closed",
     "created": "Form **{name}** created. Add questions with `/application question`.",
     "deleted": "Form **{name}** deleted.",
     "opened": "Form **{name}** is now open.",
@@ -879,28 +879,28 @@
     "log_channel": "Application log",
     "default_log": "Default (server setting)",
     "logchannel_set": "Applications go to {channel}.",
-    "panel_title": "📝 Apply",
-    "panel_text": "Want to join our team? Click a button below to apply.",
+    "panel_title": "{ic:list} Apply",
+    "panel_text": "Want to join our team?\n> Click a button below to apply.\n-# {ic:mail} You will get the result via DM.",
     "panel_sent": "Application message posted in {channel}.",
     "next_step": "Part saved! Click **Continue** for part {step} of {total}.",
     "submitted": "Your application for **{form}** has been sent! You will get a DM with the result.",
     "reviewed": "Application {status}.",
     "role_given": "Role {role} has been given.",
-    "role_failed": "⚠️ The role could not be given (permissions?).",
-    "dm_failed": "⚠️ The user could not receive a DM.",
+    "role_failed": "{ic:warn} The role could not be given (permissions?).",
+    "dm_failed": "{ic:warn} The user could not receive a DM.",
     "log": {
       "title": "Application: {form}",
       "submitted": "Submitted"
     },
     "status": {
-      "pending": "⏳ Pending",
-      "accepted": "✅ Accepted",
-      "rejected": "❌ Rejected"
+      "pending": "{ic:compass} Pending",
+      "accepted": "{ic:tick} Accepted",
+      "rejected": "{ic:cross} Rejected"
     },
     "dm": {
-      "accepted_title": "✅ Application accepted: {form}",
+      "accepted_title": "{ic:tick} Application accepted: {form}",
       "accepted_body": "Congratulations! Your application in **{server}** has been accepted.",
-      "rejected_title": "❌ Application rejected: {form}",
+      "rejected_title": "{ic:cross} Application rejected: {form}",
       "rejected_body": "Unfortunately your application in **{server}** has been rejected."
     },
     "errors": {
@@ -941,22 +941,22 @@
       "dm_title": "Update on your bug report #{number} in {server}"
     },
     "status": {
-      "open": "🔵 Open",
-      "approved": "✅ Approved",
-      "denied": "❌ Denied",
-      "considered": "🤔 Under consideration",
-      "implemented": "🚀 Implemented",
-      "confirmed": "⚠️ Confirmed",
-      "fixed": "✅ Fixed",
-      "invalid": "❌ Invalid",
-      "duplicate": "♻️ Duplicate"
+      "open": "{ic:dot} Open",
+      "approved": "{ic:tick} Approved",
+      "denied": "{ic:cross} Denied",
+      "considered": "{ic:eye} Under consideration",
+      "implemented": "{ic:sparkles} Implemented",
+      "confirmed": "{ic:warn} Confirmed",
+      "fixed": "{ic:tick} Fixed",
+      "invalid": "{ic:cross} Invalid",
+      "duplicate": "{ic:archive} Duplicate"
     }
   },
   "polls": {
     "multiple": "Multiple choice",
     "single": "Single choice",
     "anonymous": "Anonymous",
-    "ended": "🔒 Ended",
+    "ended": "{ic:lock} Ended",
     "ends": "Ends {time}",
     "no_end": "No end date",
     "info": "Info",
@@ -1019,15 +1019,15 @@
     "rob": {
       "invalid": "You cannot rob that person.",
       "too_poor": "That person has less than {amount} on them. Not worth it.",
-      "padlock": "🔒 {user} had a padlock! Your robbery failed (the padlock broke).",
+      "padlock": "{ic:lock} {user} had a padlock! Your robbery failed (the padlock broke).",
       "fail": "You were caught by {user} and had to pay **{amount}**!",
       "escaped": "{user} escaped just in time.",
-      "success": "You stole **{amount}** from {user}! 🦹",
-      "dm": "🚨 {user} stole **{amount}** from you in **{server}**!"
+      "success": "You stole **{amount}** from {user}! {ic:warn}",
+      "dm": "{ic:warn} {user} stole **{amount}** from you in **{server}**!"
     },
     "beg": {
       "fail": [
-        "Nobody gave you anything. 😢",
+        "Nobody gave you anything. ",
         "A passer-by ignored you completely.",
         "You only got an old piece of gum."
       ],
@@ -1062,16 +1062,16 @@
       "level": "You need to be at least level {level}.",
       "owned": "You already own this item (and can only have one).",
       "bought": "You bought **{qty}× {item}** for **{cost}**.",
-      "auto_equipped": "✅ Equipped automatically.",
+      "auto_equipped": "{ic:tick} Equipped automatically.",
       "cats": {
-        "rods": "🎣 Fishing",
-        "gear": "⚔️ Gear",
-        "items": "🎒 Items"
+        "rods": "{ic:water} Fishing",
+        "gear": "{ic:shield} Gear",
+        "items": "{ic:folder} Items"
       }
     },
     "sell": {
       "all_fish": "You sold **{count}** fish for **{amount}**.",
-      "all_fish_option": "🐟 Sell all fish",
+      "all_fish_option": "{ic:water} Sell all fish",
       "nothing": "You have nothing to sell.",
       "not_owned": "You do not have (enough of) this item.",
       "not_sellable": "This item cannot be sold.",
@@ -1093,14 +1093,14 @@
     "fish": {
       "title": "Fishing",
       "no_rod": "You have no rod equipped. Buy one in the `/shop`.",
-      "caught": "You caught a {fish}!\nRarity: {rarity} • Value: **{price}**",
+      "caught": "You caught a {fish}!\n> **Rarity:** {rarity}\n> **Value:** {price}",
       "used_bait": "Used {bait}"
     },
     "use": {
       "equipped": "{item} equipped.",
       "healed": "Used {item}. HP: **{hp}/{max}**",
       "bank": "Your bank limit is now **{limit}**.",
-      "treasure": "🗺️ You followed the treasure map and found **{amount}**!",
+      "treasure": "{ic:compass} You followed the treasure map and found **{amount}**!",
       "passive": "{item} works automatically, you do not need to use it."
     },
     "coinflip": {
@@ -1317,17 +1317,17 @@
   "fun": {
     "next": "Next",
     "animals": {
-      "dog": "🐶 Dog",
-      "cat": "🐱 Cat",
-      "fox": "🦊 Fox",
-      "duck": "🦆 Duck",
-      "panda": "🐼 Panda",
-      "red_panda": "🦝 Red panda",
-      "koala": "🐨 Koala",
-      "bird": "🐦 Bird",
-      "raccoon": "🦝 Raccoon",
-      "kangaroo": "🦘 Kangaroo",
-      "whale": "🐋 Whale"
+      "dog": "{ic:image} Dog",
+      "cat": "{ic:image} Cat",
+      "fox": "{ic:image} Fox",
+      "duck": "{ic:image} Duck",
+      "panda": "{ic:image} Panda",
+      "red_panda": "{ic:image} Red panda",
+      "koala": "{ic:image} Koala",
+      "bird": "{ic:image} Bird",
+      "raccoon": "{ic:image} Raccoon",
+      "kangaroo": "{ic:image} Kangaroo",
+      "whale": "{ic:water} Whale"
     },
     "8ball": {
       "question": "Question",
@@ -1348,7 +1348,7 @@
         "Very doubtful."
       ]
     },
-    "roll": "🎲 You rolled **{result}** (1-{max}).",
+    "roll": "{ic:game} You rolled **{result}** (1-{max}).",
     "image": {
       "invalid": "Upload an image (max. 8 MB).",
       "too_large": "The image is too large (max. 8 MB).",
@@ -1392,24 +1392,24 @@
     }
   },
   "music": {
-    "now_playing": "🎶 Now playing",
+    "now_playing": "{ic:music} Now playing",
     "requested_by": "Requested by {user}",
     "added": "Added: **{title}** — {author} (`{duration}`) • position {position}",
     "added_playlist": "Added **{count}** tracks from **{name}**.",
     "no_results": "No results found.",
     "spotify_failed": "Could not read this Spotify link.",
     "queue_full": "The queue is full (max. {max}).",
-    "skipped": "⏭️ Skipped.",
-    "skipped_last": "⏹️ Skipped the last track, the queue is empty.",
-    "stopped": "⏹️ Stopped and left the channel.",
-    "paused": "⏸️ Paused.",
-    "resumed": "▶️ Resumed.",
+    "skipped": "{ic:next} Skipped.",
+    "skipped_last": "{ic:cross} Skipped the last track, the queue is empty.",
+    "stopped": "{ic:cross} Stopped and left the channel.",
+    "paused": "{ic:grey} Paused.",
+    "resumed": "{ic:next} Resumed.",
     "already_paused": "Already paused.",
     "not_paused": "Not paused.",
-    "shuffled": "🔀 Queue shuffled.",
+    "shuffled": "{ic:next} Queue shuffled.",
     "queue_too_small": "Not enough tracks to shuffle.",
-    "volume": "🔊 Volume: **{volume}%**",
-    "loop": "🔁 Loop: **{mode}**",
+    "volume": "{ic:mic} Volume: **{volume}%**",
+    "loop": "{ic:next} Loop: **{mode}**",
     "loop_modes": {
       "off": "off",
       "track": "track",
@@ -1418,7 +1418,7 @@
     "invalid_position": "Invalid position.",
     "removed": "Removed: **{title}**",
     "nothing_playing": "Nothing is playing.",
-    "queue_title": "📜 Queue",
+    "queue_title": "{ic:scroll} Queue",
     "up_next": "Up next ({count})",
     "queue_empty": "The queue is empty.",
     "queue_footer": "Page {page}/{pages} • Total {duration} • Loop: {loop}",
@@ -1435,8 +1435,8 @@
     "station": "Station",
     "info": "Info",
     "playing": "Now playing in {channel}.",
-    "247_on": "🔁 24/7 mode is on: I will stay in this channel, even after a restart.",
-    "stopped": "📻 Radio stopped.",
+    "247_on": "{ic:next} 24/7 mode is on: I will stay in this channel, even after a restart.",
+    "stopped": "{ic:headphones} Radio stopped.",
     "not_found": "Station not found.",
     "need_manage": "You need the \"Manage Server\" permission for 24/7.",
     "errors": {
@@ -1446,7 +1446,7 @@
     }
   },
   "partners": {
-    "title": "🤝 Partner: {name}",
+    "title": "{ic:link} Partner: {name}",
     "footer": "Posted automatically • every {minutes} min",
     "modal_title": "Partner message",
     "modal_content": "Text of the promotion message",
@@ -1468,20 +1468,20 @@
     "up_title": "{name} is back online",
     "down_title": "{name} is offline",
     "up_body": "**{name}** is reachable again.",
-    "down_body": "**{name}** is no longer responding.",
+    "down_body": "**{name}** is no longer responding.\n-# {ic:eye} I will keep checking and report when it is back.",
     "target": "Target",
     "latency": "Response time",
     "error": "Error",
     "downtime": "Was offline for",
     "uptime": "Uptime",
-    "online": "🟢 Online",
-    "offline": "🔴 Offline",
+    "online": "{ic:green} Online",
+    "offline": "{ic:red} Offline",
     "pending": "not checked yet",
     "since": "since {time}",
     "none": "There are no monitors yet.",
     "private": "Internal/private addresses cannot be monitored.",
     "panel": {
-      "title": "📡 Status",
+      "title": "{ic:eye} Status",
       "footer": "{up}/{total} online • updated {time}"
     },
     "limit": "Maximum number of monitors reached.",
@@ -1511,11 +1511,11 @@
       "groups": "Groups",
       "banned": "Banned",
       "presence": {
-        "offline": "⚫ Offline",
-        "online": "🟢 Online",
-        "in_game": "🎮 In a game",
-        "in_studio": "🛠️ In Studio",
-        "invisible": "⚫ Invisible"
+        "offline": "{ic:grey} Offline",
+        "online": "{ic:green} Online",
+        "in_game": "{ic:game} In a game",
+        "in_studio": "{ic:gear} In Studio",
+        "invisible": "{ic:grey} Invisible"
       },
       "avatar_title": "Avatar of {id}",
       "wearing": "Wearing ({count})",
@@ -1538,7 +1538,7 @@
       "players": "Players",
       "version": "Version",
       "edition": "Edition",
-      "offline": "🔴 `{address}` is offline or unreachable.",
+      "offline": "{ic:red} `{address}` is offline or unreachable.",
       "player_not_found": "Minecraft player not found.",
       "skin_title": "Skin of {name}",
       "model": "Model",

@@ -13,8 +13,13 @@ const logger = require('../core/logger');
 const logs = require('../logging/logger');
 const transcript = require('./transcript');
 const { ts } = require('../core/utils');
+const { ic } = require('../core/emojis');
 
-const PRIORITIES = { low: '🟢', medium: '🟡', high: '🟠', urgent: '🔴' };
+// Prioriteit -> icoon-sleutel. PRIORITIES geeft (lazy) het icoontje; in kanaalnamen kunnen
+// geen eigen emoji's, daar gebruiken we de gewone emoji (PRIORITY_PLAIN).
+const PRIORITY_KEYS = { low: 'green', medium: 'yellow', high: 'red', urgent: 'warn' };
+const PRIORITIES = new Proxy(PRIORITY_KEYS, { get: (o, k) => (o[k] ? ic(o[k]) : undefined) });
+const PRIORITY_PLAIN = { low: '🟢', medium: '🟡', high: '🔴', urgent: '⚠️' };
 
 async function openCount(guildId, panelId) {
   return Ticket.countDocuments({ guildId, panelId, open: true });
@@ -31,7 +36,7 @@ async function buildPanelMessage(guild, t) {
   if (!panels.length) return null;
   const lines = [];
   for (const p of panels) {
-    let line = `${p.emoji || '🎫'} **${p.name}**${p.description ? `\n${p.description}` : ''}`;
+    let line = `${p.emoji || ic('support')} **${p.name}**${p.description ? `\n${p.description}` : ''}`;
     if (p.showBusyness) {
       const level = busyLevel(await openCount(guild.id, p.panelId));
       line += `\n-# ${t(`tickets.busy.${level}`)}`;
@@ -86,9 +91,9 @@ function isStaff(member, panel) {
 
 function controlRow(t, priorityEnabled) {
   const rows = [new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('tkt-close').setLabel(t('tickets.buttons.close')).setEmoji('🔒').setStyle(ButtonStyle.Danger),
-    new ButtonBuilder().setCustomId('tkt-claim').setLabel(t('tickets.buttons.claim')).setEmoji('🙋').setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder().setCustomId('tkt-transcript').setLabel(t('tickets.buttons.transcript')).setEmoji('📄').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId('tkt-close').setLabel(t('tickets.buttons.close')).setEmoji(ic('lock')).setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId('tkt-claim').setLabel(t('tickets.buttons.claim')).setEmoji(ic('user')).setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId('tkt-transcript').setLabel(t('tickets.buttons.transcript')).setEmoji(ic('scroll')).setStyle(ButtonStyle.Secondary),
   )];
   if (priorityEnabled) {
     rows.push(new ActionRowBuilder().addComponents(new StringSelectMenuBuilder()
@@ -101,7 +106,7 @@ function controlRow(t, priorityEnabled) {
 
 function channelName(ticket, user) {
   const base = `ticket-${String(ticket.number).padStart(4, '0')}-${user.username}`.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 90);
-  return ticket.priority ? `${PRIORITIES[ticket.priority]}${base}` : base;
+  return ticket.priority ? `${PRIORITY_PLAIN[ticket.priority] || ''}${base}` : base;
 }
 
 /** Maakt een ticketkanaal aan. Retourneert { channel } of { error: localeKey }. */

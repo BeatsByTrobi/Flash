@@ -8,6 +8,7 @@ const settings = require('../core/guildSettings');
 const i18n = require('../core/i18n');
 const ui = require('../core/ui');
 const { bar } = require('../core/utils');
+const { ic } = require('../core/emojis');
 
 const STATUSES = {
   suggestion: ['approved', 'denied', 'considered', 'implemented'],
@@ -33,18 +34,18 @@ function render(t, fb, user) {
   const total = up + down;
   const rows = [
     new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(`fb-vote:up:${fb._id}`).setEmoji('👍').setLabel(String(up)).setStyle(ButtonStyle.Success),
-      new ButtonBuilder().setCustomId(`fb-vote:down:${fb._id}`).setEmoji('👎').setLabel(String(down)).setStyle(ButtonStyle.Danger),
-      new ButtonBuilder().setCustomId(`fb-manage:${fb._id}`).setEmoji('🛠️').setLabel(t('feedback.manage')).setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder().setCustomId(`fb-vote:up:${fb._id}`).setEmoji(ic('up')).setLabel(String(up)).setStyle(ButtonStyle.Success),
+      new ButtonBuilder().setCustomId(`fb-vote:down:${fb._id}`).setEmoji(ic('down')).setLabel(String(down)).setStyle(ButtonStyle.Danger),
+      new ButtonBuilder().setCustomId(`fb-manage:${fb._id}`).setEmoji(ic('gear')).setLabel(t('feedback.manage')).setStyle(ButtonStyle.Secondary),
     ),
   ];
   return ui.container({
-    title: `${fb.type === 'bug' ? '🐛' : '💡'} ${t(`feedback.${fb.type}.title`, { number: fb.number })}: ${fb.title}`,
+    title: `${fb.type === 'bug' ? ic('code') : ic('info')} ${t(`feedback.${fb.type}.title`, { number: fb.number })}: ${fb.title}`,
     thumbnail: user?.displayAvatarURL?.({ size: 128 }),
     description: fb.content,
     fields: [
       fb.extra ? { name: t('feedback.bug.field_steps'), value: fb.extra } : null,
-      { name: t('feedback.votes'), value: `👍 ${up} • 👎 ${down}\n\`${bar(up, total || 1)}\` ${total ? Math.round((up / total) * 100) : 0}%` },
+      { name: t('feedback.votes'), value: `${ic('up')} ${up} • ${ic('down')} ${down}\n\`${bar(up, total || 1)}\` ${total ? Math.round((up / total) * 100) : 0}%` },
       { name: t('common.status'), value: t(`feedback.status.${fb.status}`) + (fb.reviewerId ? ` • <@${fb.reviewerId}>` : '') + (fb.reason ? `\n${t('common.reason')}: ${fb.reason}` : '') },
       { name: t('common.author'), value: `<@${fb.userId}>` },
     ],

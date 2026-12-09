@@ -5,6 +5,7 @@ const eco = require('../../modules/economy/economy');
 const rpg = require('../../modules/rpg/rpg');
 const config = require('../../modules/core/config');
 const { ts, randInt, pick } = require('../../modules/core/utils');
+const { ic } = require('../../modules/core/emojis');
 
 module.exports = {
   data: new SlashCommandBuilder().setName('adventure').setDescription('Ga op avontuur voor XP, munten en items.'),
@@ -35,8 +36,8 @@ module.exports = {
     if (hpLoss) await rpg.setHp(gid, uid, p.rpg.hp - hpLoss);
     const { levels, profile } = await rpg.addXp(gid, uid, xp);
     return interaction.reply(ui.msg({
-      title: `🗺️ ${t('rpg.adventure.title')}`,
-      description: t(text, { coins: eco.fmt(coins, lang), item: item ? `${eco.ITEMS[item].emoji} ${eco.itemName(t, item)}` : '', hp: hpLoss }) + `\n-# +${xp} XP` + (levels ? `\n🎉 ${t('rpg.level_up', { level: profile.rpg.level })}` : ''),
+      title: `${ic('compass')} ${t('rpg.adventure.title')}`,
+      description: t(text, { coins: eco.fmt(coins, lang), item: item ? `${eco.ITEMS[item].emoji} ${eco.itemName(t, item)}` : '', hp: hpLoss }) + `\n-# +${xp} XP` + (levels ? `\n${ic('sparkles')} ${t('rpg.level_up', { level: profile.rpg.level })}` : ''),
       color: hpLoss ? 'warning' : 'success',
     }));
   },

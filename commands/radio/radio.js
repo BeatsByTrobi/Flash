@@ -3,6 +3,7 @@ const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
 const ui = require('../../modules/core/ui');
 const radio = require('../../modules/music/radio');
 const settings = require('../../modules/core/guildSettings');
+const { ic } = require('../../modules/core/emojis');
 
 module.exports = {
   data: new SlashCommandBuilder().setName('radio').setDescription('Luister naar radiostations, ook 24/7.')
@@ -20,10 +21,10 @@ module.exports = {
       const s = await settings.get(interaction.guildId);
       const player = interaction.client.lavalink.getPlayer(interaction.guildId);
       return interaction.reply(ui.msg({
-        title: '📻 Radio',
+        title: `${ic('headphones')} Radio`,
         fields: [
           { name: t('radio.station'), value: player?.get('radio')?.stationName || s.radio.stationName || '-' },
-          { name: '24/7', value: s.radio.enabled247 ? `✅ <#${s.radio.voiceChannelId}>` : '❌' },
+          { name: '24/7', value: s.radio.enabled247 ? `${ic('tick')} <#${s.radio.voiceChannelId}>` : ic('cross') },
         ],
       }, { ephemeral: true }));
     }
@@ -53,7 +54,7 @@ module.exports = {
       'radio.streamUrl': data.streamUrl, 'radio.stationName': data.stationName, 'radio.stationUuid': data.stationUuid,
     } });
     return interaction.editReply(ui.msg({
-      title: `📻 ${data.stationName}`,
+      title: `${ic('headphones')} ${data.stationName}`,
       thumbnail: station.favicon && /^https:\/\//.test(station.favicon) ? station.favicon : undefined,
       description: t('radio.playing', { channel: `${vc}` }) + (is247 ? `\n${t('radio.247_on')}` : ''),
       fields: [{ name: t('radio.info'), value: [station.country, station.tags?.split(',').slice(0, 3).join(', '), station.bitrate ? `${station.bitrate} kbps` : null].filter(Boolean).join(' • ') || '-' }],

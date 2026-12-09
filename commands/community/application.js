@@ -4,6 +4,7 @@ const ui = require('../../modules/core/ui');
 const settings = require('../../modules/core/guildSettings');
 const { ApplicationForm, ApplicationSubmission } = require('../../database/models');
 const { shortId, chunk, ts } = require('../../modules/core/utils');
+const { ic } = require('../../modules/core/emojis');
 
 const formOpt = (o) => o.setName('form').setDescription('Formulier').setRequired(true).setAutocomplete(true);
 
@@ -54,11 +55,11 @@ module.exports = {
     if (sub === 'panel') {
       const forms = await ApplicationForm.find({ guildId: gid }).lean();
       if (!forms.length) return interaction.reply(ui.error(t('applications.errors.none'), { ephemeral: true }));
-      const buttons = forms.slice(0, 25).map((f) => new ButtonBuilder().setCustomId(`app-apply:${f.formId}`).setLabel(f.name.slice(0, 80)).setStyle(ButtonStyle.Primary).setEmoji('📝'));
+      const buttons = forms.slice(0, 25).map((f) => new ButtonBuilder().setCustomId(`app-apply:${f.formId}`).setLabel(f.name.slice(0, 80)).setStyle(ButtonStyle.Primary).setEmoji(ic('list')));
       const channel = opt.getChannel('channel');
       const msg = await channel.send(ui.msg({
         title: opt.getString('title') || t('applications.panel_title'),
-        description: (opt.getString('text') || t('applications.panel_text')) + '\n\n' + forms.map((f) => `📝 **${f.name}**${f.open ? '' : ` (${t('applications.closed')})`}${f.description ? `\n${f.description}` : ''}`).join('\n\n'),
+        description: (opt.getString('text') || t('applications.panel_text')) + '\n\n' + forms.map((f) => `${ic('list')} **${f.name}**${f.open ? '' : ` (${t('applications.closed')})`}${f.description ? `\n${f.description}` : ''}`).join('\n\n'),
         thumbnail: interaction.guild.iconURL() || undefined,
         rows: chunk(buttons, 5).map((b) => new ActionRowBuilder().addComponents(b)),
       })).catch(() => null);
@@ -96,7 +97,7 @@ module.exports = {
       return interaction.reply(ui.success(t('applications.deleted', { name: form.name })));
     }
     return interaction.reply(ui.msg({
-      title: `📝 ${form.name}`,
+      title: `${ic('list')} ${form.name}`,
       description: form.description || undefined,
       fields: [
         { name: t('applications.questions'), value: form.questions.map((q, i) => `**${i + 1}.** ${q}`).join('\n') || t('common.none') },

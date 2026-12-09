@@ -22,10 +22,10 @@ module.exports = {
       // Boete: percentage van de wallet, minimaal 100.
       const fine = Math.min(p.wallet, Math.max(100, Math.round(p.wallet * c.fine)));
       await Profile.updateOne({ guildId: gid, userId: uid }, { $inc: { wallet: -fine } });
-      return interaction.reply(ui.error(t('economy.crime.fail', { amount: eco.fmt(fine, lang) }), { title: `🚓 ${t('economy.crime.title')}` }));
+      return interaction.reply(ui.error(t('economy.crime.fail', { amount: eco.fmt(fine, lang) }), { title: t('economy.crime.title'), icon: 'warn' }));
     }
     const amount = randInt(c.min, c.max);
     await eco.addMoney(gid, uid, amount);
-    return interaction.reply(ui.success(t('economy.crime.success', { amount: eco.fmt(amount, lang) }), { title: `🦹 ${t('economy.crime.title')}` }));
+    return interaction.reply(ui.success(t('economy.crime.success', { amount: eco.fmt(amount, lang) }), { title: t('economy.crime.title'), icon: 'warn' }));
   },
 };

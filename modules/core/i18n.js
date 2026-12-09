@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const config = require('./config');
+const { replaceTokens } = require('./emojis');
 
 const LOCALE_DIR = path.join(__dirname, '..', '..', 'locales');
 const locales = new Map();
@@ -20,6 +21,7 @@ function resolve(obj, key) {
 }
 
 function format(str, vars) {
+  str = replaceTokens(str); // {ic:naam} -> eigen icoontje
   if (!vars) return str;
   return str.replace(/\{([\w.]+)\}/g, (m, k) => (vars[k] !== undefined && vars[k] !== null ? String(vars[k]) : m));
 }

@@ -12,6 +12,12 @@
   "owners": [],
   "supportServer": "",
   "mongoUri": "mongodb://127.0.0.1:27017/flash",
+  "emojis": {
+    "enabled": true,
+    "target": "guild",
+    "guildId": "1580152254562832396",
+    "prefix": "fl_"
+  },
   "sharding": {
     "serversPerShard": 100,
     "totalShards": "auto",
@@ -31,7 +37,7 @@
     "errorWebhookUrl": ""
   },
   "economy": {
-    "currency": "🪙",
+    "currency": "",
     "startBalance": 250,
     "daily": 500,
     "weekly": 3500,

@@ -5,6 +5,7 @@ const settings = require('../../modules/core/guildSettings');
 const tickets = require('../../modules/tickets/tickets');
 const { TicketPanel, Ticket } = require('../../database/models');
 const { shortId } = require('../../modules/core/utils');
+const { ic } = require('../../modules/core/emojis');
 
 const panelOpt = (o) => o.setName('panel').setDescription('Panel').setRequired(true).setAutocomplete(true);
 
@@ -92,7 +93,7 @@ module.exports = {
         return interaction.reply(ui.success(t('tickets.panel.deleted', { name: res.name })));
       }
       const panels = await TicketPanel.find({ guildId: gid }).lean();
-      const lines = await Promise.all(panels.map(async (p) => `${p.emoji || '🎫'} **${p.name}** (\`${p.panelId}\`)\n-# ${t('tickets.panel.staff')}: ${p.staffRoleIds.map((r) => `<@&${r}>`).join(' ') || '-'} • ${t('tickets.panel.category')}: ${p.categoryId ? `<#${p.categoryId}>` : '-'} • ${t('tickets.panel.busy')}: ${p.showBusyness ? '✅' : '❌'} • ${t('tickets.priority.label')}: ${p.priorityEnabled ? '✅' : '❌'} • ${t('tickets.panel.open')}: ${await Ticket.countDocuments({ guildId: gid, panelId: p.panelId, open: true })}`));
+      const lines = await Promise.all(panels.map(async (p) => `${p.emoji || ic('support')} **${p.name}** (\`${p.panelId}\`)\n-# ${t('tickets.panel.staff')}: ${p.staffRoleIds.map((r) => `<@&${r}>`).join(' ') || '-'} • ${t('tickets.panel.category')}: ${p.categoryId ? `<#${p.categoryId}>` : '-'} • ${t('tickets.panel.busy')}: ${p.showBusyness ? ic('tick') : ic('cross')} • ${t('tickets.priority.label')}: ${p.priorityEnabled ? ic('tick') : ic('cross')} • ${t('tickets.panel.open')}: ${await Ticket.countDocuments({ guildId: gid, panelId: p.panelId, open: true })}`));
       return interaction.reply(ui.msg({ title: t('tickets.panel.list_title'), description: lines.join('\n\n') || t('tickets.panel.none') }, { ephemeral: true }));
     }
 

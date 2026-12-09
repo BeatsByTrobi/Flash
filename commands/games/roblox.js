@@ -3,6 +3,7 @@ const { SlashCommandBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = re
 const ui = require('../../modules/core/ui');
 const roblox = require('../../modules/integrations/roblox');
 const { ts, num } = require('../../modules/core/utils');
+const { ic } = require('../../modules/core/emojis');
 
 const userOpt = (o) => o.setName('user').setDescription('Roblox-gebruikersnaam of ID').setRequired(true).setMaxLength(40);
 const PRESENCE = ['offline', 'online', 'in_game', 'in_studio', 'invisible'];
@@ -37,8 +38,8 @@ module.exports = {
           thumbnail: g.icon || undefined,
           description: ui.clip(g.description || '', 600) || undefined,
           fields: [
-            { name: t('games.roblox.creator'), value: `${g.creator?.name || '-'}${g.creator?.hasVerifiedBadge ? ' ☑️' : ''}` },
-            { name: t('games.roblox.stats'), value: `👥 ${num(g.playing, lang)} ${t('games.roblox.playing')} • 👁️ ${num(g.visits, lang)} • ⭐ ${num(g.favoritedCount, lang)}${g.votes ? ` • 👍 ${num(g.votes.upVotes, lang)} 👎 ${num(g.votes.downVotes, lang)}` : ''}` },
+            { name: t('games.roblox.creator'), value: `${g.creator?.name || '-'}${g.creator?.hasVerifiedBadge ? ` ${ic('tick')}` : ''}` },
+            { name: t('games.roblox.stats'), value: `${ic('user')} ${num(g.playing, lang)} ${t('games.roblox.playing')} • ${ic('eye')} ${num(g.visits, lang)} • ${ic('star')} ${num(g.favoritedCount, lang)}${g.votes ? ` • ${ic('up')} ${num(g.votes.upVotes, lang)} ${ic('down')} ${num(g.votes.downVotes, lang)}` : ''}` },
             { name: t('games.roblox.details'), value: `${t('games.roblox.max_players')}: ${g.maxPlayers} • ${t('games.roblox.genre')}: ${g.genre || '-'}\n${t('games.roblox.created')}: ${ts(g.created, 'D')} • ${t('games.roblox.updated')}: ${ts(g.updated)}` },
           ],
           rows: [new ActionRowBuilder().addComponents(new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel(t('games.roblox.open_game')).setURL(`https://www.roblox.com/games/${g.placeId}`))],
@@ -53,7 +54,7 @@ module.exports = {
         const u = p.user;
         const pres = p.presence ? t(`games.roblox.presence.${PRESENCE[p.presence.userPresenceType] || 'offline'}`) + (p.presence.lastLocation ? ` • ${p.presence.lastLocation}` : '') : '-';
         return interaction.editReply(ui.msg({
-          title: `${u.displayName} (@${u.name})${u.hasVerifiedBadge ? ' ☑️' : ''}`,
+          title: `${u.displayName} (@${u.name})${u.hasVerifiedBadge ? ` ${ic('tick')}` : ''}`,
           thumbnail: p.headshot || undefined,
           description: ui.clip(u.description || '', 800) || undefined,
           fields: [
@@ -61,7 +62,7 @@ module.exports = {
             { name: t('games.roblox.created'), value: `${ts(u.created, 'D')} (${ts(u.created)})` },
             { name: t('games.roblox.social'), value: `${t('games.roblox.friends')}: **${p.friends ?? '?'}** • ${t('games.roblox.followers')}: **${num(p.followers, lang)}** • ${t('games.roblox.following')}: **${num(p.followings, lang)}**` },
             { name: t('games.roblox.groups'), value: String(p.groupCount ?? '?') },
-            { name: t('common.status'), value: pres + (u.isBanned ? `\n⛔ ${t('games.roblox.banned')}` : '') },
+            { name: t('common.status'), value: pres + (u.isBanned ? `\n${ic('cross')} ${t('games.roblox.banned')}` : '') },
           ],
           rows: profileButton(id, t),
         }));
@@ -111,7 +112,7 @@ module.exports = {
       const badges = await roblox.badges(id);
       return interaction.editReply(ui.msg({
         title: t('games.roblox.badges_title'),
-        description: badges.slice(0, 20).map((b) => `🏅 **${b.name}**${b.awardingUniverse?.name ? ` • ${b.awardingUniverse.name}` : ''}`).join('\n') || t('common.none'),
+        description: badges.slice(0, 20).map((b) => `${ic('trophy')} **${b.name}**${b.awardingUniverse?.name ? ` • ${b.awardingUniverse.name}` : ''}`).join('\n') || t('common.none'),
         rows: profileButton(id, t),
       }));
     } catch (e) {

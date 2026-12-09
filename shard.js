@@ -12,6 +12,7 @@ const { ShardingManager } = require('discord.js');
 const config = require('./modules/core/config');
 const logger = require('./modules/core/logger');
 const { deploy } = require('./scripts/deploy-commands');
+const emojiSync = require('./modules/core/emojiSync');
 
 const API = 'https://discord.com/api/v10';
 
@@ -53,6 +54,9 @@ async function main() {
   if (config.commands?.deployOnStart && (Number(config.sharding?.machineId) || 0) === 0) {
     await deploy().catch((e) => logger.error("Automatisch deployen van commands mislukt:", e?.rawError?.message || e.message));
   }
+
+  // Icoontjes klaarzetten vóór de shards starten; alleen machine 0 uploadt.
+  await emojiSync.sync({ upload: (Number(config.sharding?.machineId) || 0) === 0 });
 
   const totalShards = await calculateShards();
   const shardList = shardListFor(totalShards);

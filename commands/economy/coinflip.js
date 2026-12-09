@@ -2,6 +2,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 const ui = require('../../modules/core/ui');
 const eco = require('../../modules/economy/economy');
+const { ic } = require('../../modules/core/emojis');
 
 module.exports = {
   data: new SlashCommandBuilder().setName('coinflip').setDescription('Gok op kop of munt.')
@@ -16,6 +17,6 @@ module.exports = {
     const result = Math.random() < 0.5 ? 'heads' : 'tails';
     const win = result === side;
     if (win) await eco.addMoney(interaction.guildId, interaction.user.id, bet * 2);
-    return interaction.reply((win ? ui.success : ui.error)(t(win ? 'economy.coinflip.win' : 'economy.coinflip.lose', { result: t(`economy.coinflip.${result}`), amount: eco.fmt(bet, lang) }), { title: '🪙 Coinflip' }));
+    return interaction.reply((win ? ui.success : ui.error)(t(win ? 'economy.coinflip.win' : 'economy.coinflip.lose', { result: t(`economy.coinflip.${result}`), amount: eco.fmt(bet, lang) }), { title: `${ic('gem')} Coinflip` }));
   },
 };
