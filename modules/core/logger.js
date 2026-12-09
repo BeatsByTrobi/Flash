@@ -1,6 +1,20 @@
 'use strict';
 // Eenvoudige logger met niveaus, kleuren en optioneel een error-webhook.
+const fs = require('node:fs');
+const path = require('node:path');
 const config = require('./config');
+
+// Logs gaan ook naar logs/bot.log (handig op hosts waar je de console niet kunt teruglezen).
+// Boven 2 MB wordt het bestand hernoemd naar bot.old.log.
+const LOG_FILE = config.logging?.file === false ? null : path.join(__dirname, '..', '..', 'logs', 'bot.log');
+function toFile(text) {
+  if (!LOG_FILE) return;
+  try {
+    fs.mkdirSync(path.dirname(LOG_FILE), { recursive: true });
+    if (fs.existsSync(LOG_FILE) && fs.statSync(LOG_FILE).size > 2 * 1024 * 1024) fs.renameSync(LOG_FILE, LOG_FILE.replace('.log', '.old.log'));
+    fs.appendFileSync(LOG_FILE, text + '\n');
+  } catch { /* nooit crashen op logging */ }
+}
 
 const LEVELS = { debug: 10, info: 20, warn: 30, error: 40 };
 const COLORS = { debug: '\x1b[90m', info: '\x1b[36m', warn: '\x1b[33m', error: '\x1b[31m' };
@@ -31,6 +45,7 @@ function log(level, ...args) {
   const line = args.map((a) => (a instanceof Error ? a.stack : typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' ');
   const out = `${COLORS[level]}${prefix()} ${level.toUpperCase()}\x1b[0m ${line}`;
   (level === 'error' ? console.error : level === 'warn' ? console.warn : console.log)(out);
+  toFile(`${prefix()} ${level.toUpperCase()} ${line}`);
   if (level === 'error') webhook(`${prefix()} ${line}`);
 }
 
