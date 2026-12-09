@@ -167,6 +167,23 @@ De taal wordt per server ingesteld met `/language`. Alle teksten staan in `local
 | Minecraft-spelers | [Mojang API](https://minecraft.wiki/w/Mojang_API) + [mc-heads.net](https://mc-heads.net) | Officiële UUID's en skins; mc-heads voor renders | Nee |
 | Minecraft-servers / monitoring | lokaal met [minecraft-server-util](https://github.com/PassTheMayo/minecraft-server-util) | Directe ping, dus geen limiet zoals de 5 req/s van [mcstatus.io](https://mcstatus.io/docs) | — |
 | Website-monitoring | eigen HTTP/TCP-checks | Blokkeert privé/interne adressen en volgt geen redirects naar interne hosts (SSRF-bescherming) | — |
+| Vraag van de dag | [Truth or Dare Bot API](https://docs.truthordarebot.xyz) (`/v1/wyr`, `/v1/truth`, `/v1/nhie`, rating PG) | Gratis, geen account, duizenden vragen; eigen vragen van de server gaan voor, en zonder API valt de bot terug op een lijst in de locale | Nee |
+| Weer | [Open-Meteo](https://open-meteo.com) (geocoding + forecast) | Gratis voor niet-commercieel gebruik, snel genoeg voor autocomplete tijdens het typen | Nee |
+| Zoeken | [DuckDuckGo Instant Answers](https://duckduckgo.com/api), npm registry, GitHub REST, [FxTwitter](https://github.com/FixTweet/FxTwitter), Wikipedia REST, Urban Dictionary, [Free Dictionary API](https://dictionaryapi.dev), [Jikan](https://jikan.moe), PyPI | Google en X hebben geen gratis API; DuckDuckGo en FxTwitter wel. GitHub zonder token: 60 verzoeken per uur | Nee |
+| Deepfry / magik | [Nekobot](https://docs.nekobot.xyz) imagegen, anders lokaal met jimp | Nekobot zit achter Cloudflare en blokkeert soms datacenter-IP's; de lokale versie werkt altijd | Nee |
+| Rank-kaarten | lokaal met [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas) + Poppins (OFL) | Geen externe dienst nodig | — |
+| Extra icoontjes | [Lucide](https://lucide.dev) (ISC) en [Simple Icons](https://simpleicons.org) (CC0), wit gerenderd | Aanvulling op de witte set van emoji.gg (weer, radio, levels, merken) | — |
+
+## Levels, AutoMod en radio
+
+- **Levels**: `/leveling setup` opent één paneel (aan/uit, voice-XP, level-up melding en kanaal, kanalen en rollen zonder XP, XP per bericht en wachttijd). Beloningsrollen met `/leveling reward add`, multipliers met `/leveling multiplier`. Leden zien hun kaart met `/rank` en de ranglijst met `/levels leaderboard`. XP-curve: van level L naar L+1 kost `5·L² + 50·L + 100` XP.
+- **AutoMod**: `/automod setup` opent één paneel met filters, voorinstellingen (rustig/normaal/streng), straf, uitzonderingen en lijsten. Spam wordt herkend aan aantal, snelheid en gelijkenis (ook als de berichten verschillen), en bij flood van meerdere mensen tegelijk zet AutoMod tijdelijk slowmode aan. De eerste overtreding is standaard alleen een waarschuwing.
+- **Radio**: `/radio browse` (werelddeel → land → station) of `/radio play` met een vooraf geladen lijst. De radio blijft altijd 24/7 en komt na een herstart of Lavalink-herverbinding vanzelf terug, tot `/radio stop`. Vereist een Lavalink-server (`music.enabled: true`).
+- **Status**: de bot wisselt elke 30 seconden van status met live tellers. Eigen statussen in `config.json` > `presence.statuses` met `{servers} {users} {shards} {shard} {ping} {commands}`. Discord toont geen eigen emoji's in de status van een bot, daarom gewone tekens zoals ⚡ ✦ ♫.
+
+## MongoDB Atlas
+
+Fouten zoals `tlsv1 alert internal error / SSL alert number 80` of `Could not connect to any servers` betekenen bijna altijd dat het IP-adres van de host niet (meer) in **Atlas > Network Access** staat. Een "temporary" regel verloopt vanzelf. Voeg het vaste IP van je host toe (of `0.0.0.0/0`). De bot blijft intussen elke 20 seconden opnieuw verbinden. Met `mongoIpFamily` (4, 6 of 0) kies je IPv4, IPv6 of automatisch.
 
 ## Kwaliteit en veiligheid
 
