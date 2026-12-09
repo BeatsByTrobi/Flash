@@ -39,7 +39,9 @@ async function sync({ force = false, upload: allowUpload = true } = {}) {
   const cfg = config.emojis || {};
   if (cfg.enabled === false) return null;
   const prefix = cfg.prefix || 'fl_';
-  const rest = new REST({ version: '10' }).setToken(config.token);
+  // Bij een rate limit niet wachten (dat kan bij emoji-uploads een uur duren en zou de start
+  // blokkeren), maar meteen stoppen; de rest volgt bij een volgende start.
+  const rest = new REST({ version: '10', rejectOnRateLimit: () => true }).setToken(config.token);
   let target = cfg.target === 'application' || !cfg.guildId ? 'application' : 'guild';
   const guildId = cfg.guildId;
 
@@ -63,8 +65,10 @@ async function sync({ force = false, upload: allowUpload = true } = {}) {
       }
     }
 
+    let stopped = false;
     if (missing.length) logger.info(`Emoji's: ${missing.length} icoontje(s) uploaden naar ${target === 'guild' ? `server ${guildId}` : 'de applicatie'}…`);
     for (const key of missing) {
+      if (stopped) break;
       try {
         const old = byName.get(prefix + key);
         if (old && force) {
@@ -74,7 +78,12 @@ async function sync({ force = false, upload: allowUpload = true } = {}) {
         byName.set(created.name, created);
         await sleep(400); // emoji-uploads hebben een strenge rate limit
       } catch (e) {
-        logger.warn(`Emoji "${key}" uploaden mislukt: ${e?.rawError?.message || e.message}`);
+        if (String(e?.name).startsWith('RateLimitError') || e?.retryAfter !== undefined) {
+          stopped = true;
+          logger.warn(`Emoji's: limiet van Discord bereikt, de overige icoontjes volgen bij een volgende start (over ~${Math.ceil((e.retryAfter || 0) / 60000)} min).`);
+        } else {
+          logger.warn(`Emoji "${key}" uploaden mislukt: ${e?.rawError?.message || e.message}`);
+        }
       }
     }
 

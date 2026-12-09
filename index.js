@@ -69,7 +69,9 @@ process.on('uncaughtException', (e) => logger.error('Uncaught exception:', e));
         .catch((e) => logger.error('Automatisch deployen van commands mislukt:', e?.rawError?.message || e.message));
     }
     // Onder shard.js doet de manager dit al; hier zelf de icoontjes klaarzetten.
-    await require('./modules/core/emojiSync').sync();
+    // Maximaal 20 seconden wachten; daarna start de bot gewoon en loopt de sync op de achtergrond door.
+    const sync = require('./modules/core/emojiSync').sync().then(() => require('./modules/core/emojis').reload());
+    await Promise.race([sync, new Promise((r) => setTimeout(r, 20000))]);
     require('./modules/core/emojis').reload();
   }
   await client.login(config.token);

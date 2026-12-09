@@ -56,7 +56,8 @@ async function main() {
   }
 
   // Icoontjes klaarzetten vóór de shards starten; alleen machine 0 uploadt.
-  await emojiSync.sync({ upload: (Number(config.sharding?.machineId) || 0) === 0 });
+  // Maximaal 20 seconden wachten, zodat een trage upload de start nooit blokkeert.
+  await Promise.race([emojiSync.sync({ upload: (Number(config.sharding?.machineId) || 0) === 0 }), new Promise((r) => setTimeout(r, 20000))]);
 
   const totalShards = await calculateShards();
   const shardList = shardListFor(totalShards);
