@@ -142,6 +142,11 @@
     "someRandomApiBase": "https://some-random-api.com",
     "radioBrowserBase": "https://all.api.radio-browser.info"
   },
+  "customBots": {
+    "enabled": true,
+    "secret": "",
+    "checkSeconds": 30
+  },
   "presence": {
     "status": "online",
     "intervalSeconds": 30,

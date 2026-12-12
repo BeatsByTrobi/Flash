@@ -191,6 +191,17 @@ Alle commands staan per categorie onder één slash command (`modules/core/comma
 - **Radio**: `/radio browse` (werelddeel → land → station) of `/radio play` met een vooraf geladen lijst. De radio blijft altijd 24/7 en komt na een herstart of Lavalink-herverbinding vanzelf terug, tot `/radio stop`. Vereist een Lavalink-server (`music.enabled: true`).
 - **Status**: de bot wisselt elke 30 seconden van status met live tellers. Eigen statussen in `config.json` > `presence.statuses` met `{servers} {users} {shards} {shard} {ping} {commands}`. Discord toont geen eigen emoji's in de status van een bot; de status is daarom alleen tekst (geen gewone emoji's).
 
+## Custom bots (white-label)
+
+Klanten krijgen een eigen bot (eigen naam, avatar, kleur en status) die op de Flash-code draait en meetelt in het Flash-netwerk: `/info botinfo` en de status van Flash tellen de servers en leden van alle custom bots mee; custom bots tonen "Powered by Flash" en het netwerktotaal.
+
+1. Zet `customBots.secret` in `config.json` (minimaal 32 willekeurige tekens, of `FLASH_SECRET`). Hiermee worden de tokens versleuteld opgeslagen; kwijt = alle tokens opnieuw invoeren.
+2. Klant (of jij) maakt een applicatie in de Developer Portal, zet **Server Members Intent** en **Message Content Intent** aan en kopieert de token.
+3. `/owner bots create token:<token> owner:@klant days:30 name:<naam> color:#FF0066 avatar:<bestand>` (gebruik dit in een DM met de bot). Je krijgt de uitnodigingslink.
+4. Beheer: `/owner bots list`, `edit` (branding, eigenaar of nieuwe token; herstart de bot), `extend` (abonnement), `toggle`, `delete`.
+
+De supervisor (`modules/custombots/supervisor.js`, in `shard.js` op machine 0) start elke custom bot als eigen proces en controleert elke `customBots.checkSeconds` (30) of er bots bij, af of verlopen zijn. Reken op ~100-200 MB RAM per custom bot. Een custom bot draait zonder sharding (max. 2500 servers).
+
 ## MongoDB Atlas
 
 Fouten zoals `tlsv1 alert internal error / SSL alert number 80` of `Could not connect to any servers` betekenen bijna altijd dat het IP-adres van de host niet (meer) in **Atlas > Network Access** staat. Een "temporary" regel verloopt vanzelf. Voeg het vaste IP van je host toe (of `0.0.0.0/0`). De bot blijft intussen elke 20 seconden opnieuw verbinden. Met `mongoIpFamily` (4, 6 of 0) kies je IPv4, IPv6 of automatisch.

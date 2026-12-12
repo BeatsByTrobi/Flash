@@ -42,7 +42,10 @@ module.exports = {
           `${ic('user')} ${t('info.botinfo.users')}: **${num(totals?.members || 0, lang)}**`,
           `${ic('code')} ${t('info.botinfo.commands')}: **${commands}** *(${categories} ${t("info.botinfo.categories")})*`,
           `${ic('music')} ${t('info.botinfo.players')}: **${totals?.players ?? client.lavalink?.players?.size ?? 0}**`,
-        ].join('\n') },
+          // Custom bots tonen het Flash-netwerk waar ze bij horen; Flash telt het netwerk al mee.
+          totals?.network && (config.customBot || totals.network.bots > 1)
+            ? `${ic('globe')} ${t('custombots.network_line', { servers: num(totals.network.guilds, lang), users: num(totals.network.members, lang), bots: totals.network.bots })}` : null,
+        ].filter(Boolean).join('\n') },
         { name: t('info.botinfo.sharding'), icon: 'compass', value: [
           `${t('info.botinfo.this_shard')}: **#${shardId}** • \`${client.ws.ping}ms\``,
           `${t('info.botinfo.shards_online')}: **${online}/${shardCount}**`,
@@ -58,7 +61,7 @@ module.exports = {
         ].join('\n') },
         shardLines ? { name: t('info.botinfo.shard_list'), icon: 'list', value: `\`\`\`\n${shardLines}\n\`\`\`` } : null,
       ],
-      footer: t('info.botinfo.footer', { id: client.user.id }),
+      footer: t('info.botinfo.footer', { id: client.user.id }) + (config.customBot ? ` • ${t('custombots.powered')}` : ''),
     }));
   },
 };

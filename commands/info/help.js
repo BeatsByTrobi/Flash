@@ -3,6 +3,7 @@
 // (of een nieuwe map) verschijnt automatisch, zonder code aan te passen.
 const { SlashCommandBuilder, StringSelectMenuBuilder, ActionRowBuilder, PermissionsBitField } = require('discord.js');
 const ui = require('../../modules/core/ui');
+const config = require('../../modules/core/config');
 const i18n = require('../../modules/core/i18n');
 const { ic } = require('../../modules/core/emojis');
 
@@ -72,7 +73,7 @@ async function page(t, client, cat) {
       description: t('help.description', { count: client.commands.size }),
       fields: [{ name: t('help.categories'), icon: 'folder', value: cats.map(([c, cmds]) => `${catEmoji(t, c)} **${catName(t, c)}** \`${cmds.length}\``).join('\n') }],
       rows: [menu(t, client, null)],
-      footer: t('help.footer'),
+      footer: t('help.footer') + (config.customBot ? ` • ${t('custombots.powered')}` : ''),
     });
   }
   const entry = cats.find(([c]) => c === cat);
@@ -83,7 +84,7 @@ async function page(t, client, cat) {
     subtitle: t('help.count', { count: entry?.[1]?.length || 0 }),
     description: ui.clip(lines.join('\n'), 3500),
     rows: [menu(t, client, cat)],
-    footer: t('help.footer'),
+    footer: t('help.footer') + (config.customBot ? ` • ${t('custombots.powered')}` : ''),
   });
 }
 

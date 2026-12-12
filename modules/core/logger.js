@@ -20,7 +20,7 @@ const LEVELS = { debug: 10, info: 20, warn: 30, error: 40 };
 const COLORS = { debug: '\x1b[90m', info: '\x1b[36m', warn: '\x1b[33m', error: '\x1b[31m' };
 const minLevel = LEVELS[config.logging?.level] ?? LEVELS.info;
 const prefix = () => {
-  const shard = process.env.SHARDS !== undefined ? `shard ${process.env.SHARDS}` : 'manager';
+  const shard = config.customBot ? `bot ${config.customBot.name}` : process.env.SHARDS !== undefined ? `shard ${process.env.SHARDS}` : 'manager';
   return `${new Date().toISOString()} [${shard}]`;
 };
 

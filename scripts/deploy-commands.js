@@ -9,7 +9,7 @@ const config = require('../modules/core/config');
 const logger = require('../modules/core/logger');
 const { loadCommands, toJSON } = require('../modules/core/commandHandler');
 
-const HASH_FILE = path.join(__dirname, '..', '.cache', 'commands-hash');
+const HASH_FILE = path.join(__dirname, '..', '.cache', config.customBot ? `commands-hash-${config.customBot.id}` : 'commands-hash');
 
 async function deploy({ force = false } = {}) {
   const body = toJSON(loadCommands());

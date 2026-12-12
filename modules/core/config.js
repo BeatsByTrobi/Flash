@@ -25,7 +25,20 @@ function load() {
   if (env.SPOTIFY_CLIENT_SECRET) cfg.apis.spotifyClientSecret = env.SPOTIFY_CLIENT_SECRET;
   if (env.ROBLOX_OPEN_CLOUD_KEY) cfg.apis.robloxOpenCloudKey = env.ROBLOX_OPEN_CLOUD_KEY;
   if (env.THECATAPI_KEY) cfg.apis.theCatApiKey = env.THECATAPI_KEY;
+  if (env.FLASH_SECRET) cfg.customBots = { ...cfg.customBots, secret: env.FLASH_SECRET };
   if (env.LAVALINK_PASSWORD && cfg.music?.nodes?.[0]) cfg.music.nodes[0].authorization = env.LAVALINK_PASSWORD;
+
+  // Custom bot: gestart door de supervisor (modules/custombots/supervisor.js) met eigen token en branding.
+  // Draait als één los proces, met eigen icoontjes bij de applicatie (de bot zit niet in de emoji-server).
+  if (env.FLASH_BOT) {
+    const b = JSON.parse(env.FLASH_BOT);
+    cfg.customBot = b;
+    if (b.color) cfg.embedColor = b.color;
+    if (b.statuses?.length) cfg.presence = { ...cfg.presence, statuses: b.statuses };
+    cfg.emojis = { ...cfg.emojis, target: 'application', guildId: null };
+    cfg.commands = { ...cfg.commands, devGuildId: '', deployOnStart: true };
+    cfg.sharding = { ...cfg.sharding, machineId: 0, totalMachines: 1 };
+  }
 
   // Kleuren als getallen voor Components V2 (accent color).
   const toInt = (hex, fallback) => {

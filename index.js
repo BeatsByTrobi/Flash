@@ -76,6 +76,8 @@ process.on('uncaughtException', (e) => logger.error('Uncaught exception:', e));
   // Database pas na commands en icoontjes: die hebben hem niet nodig. connect() blijft opnieuw
   // proberen tot het lukt, dus de bot logt pas in als de database bereikbaar is.
   await connect();
+  // Zonder shard.js start dit proces zelf de custom bots (een custom bot zelf nooit).
+  if (!process.env.SHARDING_MANAGER && !config.customBot) require('./modules/custombots/supervisor').start();
   await client.login(config.token);
 })().catch((e) => {
   logger.error('Opstarten mislukt:', e);

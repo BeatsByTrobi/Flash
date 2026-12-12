@@ -59,6 +59,13 @@ async function main() {
   // Maximaal 20 seconden wachten, zodat een trage upload de start nooit blokkeert.
   await Promise.race([emojiSync.sync({ upload: (Number(config.sharding?.machineId) || 0) === 0 }), new Promise((r) => setTimeout(r, 20000))]);
 
+  // Custom bots (eigen proces per bot) alleen op machine 0. Loopt los van het starten van de shards.
+  if ((Number(config.sharding?.machineId) || 0) === 0 && config.customBots?.enabled !== false) {
+    require('./database/connect').connect()
+      .then(() => require('./modules/custombots/supervisor').start())
+      .catch((e) => logger.error('Custom bots starten mislukt:', e));
+  }
+
   const totalShards = await calculateShards();
   const shardList = shardListFor(totalShards);
 

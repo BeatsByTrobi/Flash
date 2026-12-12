@@ -13,4 +13,5 @@ module.exports = {
   Monitor: require('./Monitor'),
   ShardStat: require('./ShardStat'),
   Level: require('./Level'),
+  CustomBot: require('./CustomBot'),
 };

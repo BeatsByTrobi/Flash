@@ -7,7 +7,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const config = require('./config');
 
-const CACHE_FILE = path.join(__dirname, '..', '..', '.cache', 'emojis.json');
+// Elke custom bot heeft eigen (applicatie-)emoji's en dus een eigen cachebestand.
+const CACHE_FILE = path.join(__dirname, '..', '..', '.cache', config.customBot ? `emojis-${config.customBot.id}.json` : 'emojis.json');
 const ASSET_DIR = path.join(__dirname, '..', '..', 'assets', 'emojis');
 
 /** Alle icoontjes met hun terugval-emoji. De sleutel is ook de bestandsnaam in assets/emojis. */
