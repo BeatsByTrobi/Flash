@@ -33,6 +33,9 @@ const ProfileSchema = new Schema({
     robs: { type: Number, default: 0 },
     gambled: { type: Number, default: 0 },
     counted: { type: Number, default: 0 },
+    mined: { type: Number, default: 0 },
+    hunted: { type: Number, default: 0 },
+    searched: { type: Number, default: 0 },
   },
 }, { timestamps: true, minimize: false });
 

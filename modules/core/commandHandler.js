@@ -30,7 +30,8 @@ function loadCommands() {
         }
         cmd.category = category.name;
         cmd.file = full;
-        commands.set(cmd.data.name, cmd);
+        // Sleutel per categorie: dezelfde naam mag in twee categorieën (bijv. /search en /eco search).
+        commands.set(`${category.name}/${cmd.data.name}`, cmd);
       } catch (e) {
         logger.error(`Kon command ${category.name}/${file} niet laden:`, e);
       }
@@ -103,14 +104,18 @@ async function safeReply(interaction, payload) {
 
 async function handleCommand(interaction) {
   const cmd = commandTree.route(tree(interaction.client.commands), interaction);
-  if (!cmd) return;
+  if (cmd) await runCommand(cmd, interaction);
+}
+
+/** Voert een command uit met alle controles. Ook gebruikt door prefix-commands (met een nagebootste interactie). */
+async function runCommand(cmd, interaction) {
   const ctx = await buildContext(interaction);
   const { t } = ctx;
 
   if (!interaction.inGuild() && !cmd.dmAllowed) return safeReply(interaction, ui.error(t('errors.guild_only'), { ephemeral: true }));
   if (cmd.ownerOnly && !config.owners.includes(interaction.user.id)) return safeReply(interaction, ui.error(t('errors.owner_only'), { ephemeral: true }));
 
-  if (interaction.inGuild()) {
+  if (interaction.inGuild() && !cmd.ownerOnly) {
     // Per subcommand controleren: Discord kan binnen één categorie-command niet per subcommand verbergen.
     const needed = commandTree.requiredPermissions(cmd);
     if (needed && !interaction.memberPermissions?.has(needed)) {
@@ -124,7 +129,7 @@ async function handleCommand(interaction) {
   // Cooldown per gebruiker per command.
   const cd = (cmd.cooldown ?? config.commands?.defaultCooldown ?? 3) * 1000;
   if (cd > 0 && !config.owners.includes(interaction.user.id)) {
-    const key = `${cmd.data.name}:${interaction.user.id}`;
+    const key = `${cmd.category}/${cmd.data.name}:${interaction.user.id}`;
     const until = cooldowns.get(key);
     if (until && until > Date.now()) {
       return safeReply(interaction, ui.warning(t('errors.cooldown', { time: `<t:${Math.ceil(until / 1000)}:R>` }), { ephemeral: true }));
@@ -153,4 +158,4 @@ async function handleAutocomplete(interaction) {
   }
 }
 
-module.exports = { loadCommands, toJSON, tree, handleCommand, handleAutocomplete, buildContext, safeReply, COMMANDS_DIR };
+module.exports = { loadCommands, toJSON, tree, handleCommand, runCommand, handleAutocomplete, buildContext, safeReply, COMMANDS_DIR };

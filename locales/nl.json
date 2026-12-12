@@ -75,6 +75,10 @@
     "search": {
       "name": "Zoeken & weer",
       "emoji": "{ic:search}"
+    },
+    "owner": {
+      "name": "Bot-eigenaar",
+      "emoji": "{ic:crown}"
     }
   },
   "common": {
@@ -261,7 +265,8 @@
     "level": "Levels, rank-kaarten en de ranglijst",
     "ticket": "Supporttickets",
     "partner": "Partnerberichten",
-    "monitor": "Websites en servers bewaken"
+    "monitor": "Websites en servers bewaken",
+    "owner": "Alleen voor bot-eigenaren: servers bekijken en beheren"
   },
   "help": {
     "title": "{name} — Help",
@@ -332,6 +337,10 @@
       "timeout_until": "Time-out tot",
       "warnings": "Actieve waarschuwingen",
       "not_member": "Geen lid van deze server."
+    },
+    "invite": {
+      "title": "{bot} uitnodigen",
+      "description": "Voeg **{bot}** toe aan je eigen server met de knop hieronder. Alle rechten die de bot nodig heeft staan al klaar."
     }
   },
   "mod": {
@@ -738,6 +747,14 @@
       "set": "Kanaal voor {type}: {channel}.",
       "unset": "{type} zijn uitgeschakeld.",
       "dm": "DM bij beslissing: **{state}**."
+    },
+    "prefix": {
+      "title": "Prefix-commands",
+      "on": "Prefix-commands staan **aan**.",
+      "off": "Prefix-commands staan **uit**.",
+      "current": "Prefix",
+      "invalid": "Een prefix mag 1 tot 5 tekens zijn, zonder spaties.",
+      "usage": "Gebruik: {p}balance of {p}eco balance • Slash commands blijven altijd werken"
     }
   },
   "welcome": {
@@ -1077,7 +1094,8 @@
       "cats": {
         "rods": "{ic:water} Vissen",
         "gear": "{ic:shield} Uitrusting",
-        "items": "{ic:folder} Items"
+        "items": "{ic:folder} Items",
+        "tools": "{ic:gem} Gereedschap"
       }
     },
     "sell": {
@@ -1086,7 +1104,9 @@
       "nothing": "Je hebt niets om te verkopen.",
       "not_owned": "Je hebt (genoeg van) dit item niet.",
       "not_sellable": "Dit item kan niet verkocht worden.",
-      "success": "Je verkocht **{qty}× {item}** voor **{amount}**."
+      "success": "Je verkocht **{qty}× {item}** voor **{amount}**.",
+      "all_loot": "Je verkocht **{count}** ertsen en wild voor **{amount}**.",
+      "all_loot_option": "{ic:gem} Alle ertsen en wild verkopen"
     },
     "inventory": {
       "title": "Inventaris van {user}",
@@ -1146,6 +1166,47 @@
       "given": "**{amount}** gegeven aan {user}. Portemonnee: {wallet}",
       "taken": "**{amount}** afgenomen van {user}.",
       "reset": "Het profiel van {user} is gereset."
+    },
+    "mine": {
+      "title": "Mijnen",
+      "no_tool": "Je hebt geen houweel. Koop er een in de `/eco shop`.",
+      "found": "Je hakte een {item} los!\n> **Zeldzaamheid:** {rarity}\n> **Waarde:** {price}"
+    },
+    "hunt": {
+      "title": "Jagen",
+      "no_tool": "Je hebt geen boog of geweer. Koop er een in de `/eco shop`.",
+      "caught": "Je ving een {item}!\n> **Zeldzaamheid:** {rarity}\n> **Waarde:** {price}",
+      "miss": [
+        "Je schot ging mis en alles in het bos rende weg.",
+        "Je wachtte uren, maar er kwam niets langs.",
+        "Een eekhoorn verraadde je schuilplaats. Niets gevangen."
+      ]
+    },
+    "gather": {
+      "tool": "Met {tool}"
+    },
+    "search": {
+      "title": "Zoeken",
+      "success": [
+        "Je doorzocht {place} en vond **{amount}**.",
+        "In {place} lag **{amount}** voor het oprapen.",
+        "Na flink zoeken in {place} had je **{amount}**."
+      ],
+      "fail": [
+        "Je doorzocht {place}, maar werd betrapt en verloor **{amount}**.",
+        "In {place} ging het mis: je raakte **{amount}** kwijt."
+      ],
+      "item": "Je vond ook: {item}",
+      "places": {
+        "couch": "de bank",
+        "car": "een auto",
+        "park": "het park",
+        "beach": "het strand",
+        "attic": "de zolder",
+        "dumpster": "een container",
+        "sewer": "het riool",
+        "abandoned_house": "een verlaten huis"
+      }
     }
   },
   "items": {
@@ -1232,6 +1293,110 @@
     "dragon_scale": {
       "name": "Drakenschub",
       "desc": "Zeer zeldzaam en waardevol."
+    },
+    "pickaxe_basic": {
+      "name": "Simpel houweel",
+      "desc": "Om mee te beginnen met /eco mine."
+    },
+    "pickaxe_iron": {
+      "name": "IJzeren houweel",
+      "desc": "Grotere kans op zeldzame ertsen."
+    },
+    "pickaxe_diamond": {
+      "name": "Diamanten houweel",
+      "desc": "De beste kans op edelstenen."
+    },
+    "hunting_bow": {
+      "name": "Jachtboog",
+      "desc": "Om mee te beginnen met /eco hunt."
+    },
+    "hunting_rifle": {
+      "name": "Jachtgeweer",
+      "desc": "Mist minder vaak en vindt zeldzamer wild."
+    },
+    "hunting_scope": {
+      "name": "Geweer met vizier",
+      "desc": "De beste kans op legendarisch wild."
+    },
+    "stone": {
+      "name": "Steen",
+      "desc": "Gewoon een steen."
+    },
+    "coal": {
+      "name": "Steenkool",
+      "desc": "Brandt goed."
+    },
+    "copper_ore": {
+      "name": "Kopererts",
+      "desc": "Glanzend oranje erts."
+    },
+    "iron_ore": {
+      "name": "IJzererts",
+      "desc": "Sterk en nuttig."
+    },
+    "silver_ore": {
+      "name": "Zilvererts",
+      "desc": "Glimt in het donker."
+    },
+    "gold_ore": {
+      "name": "Gouderts",
+      "desc": "Veel waard."
+    },
+    "ruby": {
+      "name": "Robijn",
+      "desc": "Een dieprode edelsteen."
+    },
+    "emerald": {
+      "name": "Smaragd",
+      "desc": "Een zeldzame groene edelsteen."
+    },
+    "diamond": {
+      "name": "Diamant",
+      "desc": "Keihard en kostbaar."
+    },
+    "star_crystal": {
+      "name": "Sterrenkristal",
+      "desc": "Gevallen uit de hemel. Bijna niemand heeft er een."
+    },
+    "old_bone": {
+      "name": "Oud bot",
+      "desc": "Iemand was je voor."
+    },
+    "rabbit": {
+      "name": "Konijn",
+      "desc": "Snel, maar niet snel genoeg."
+    },
+    "duck": {
+      "name": "Eend",
+      "desc": "Kwak."
+    },
+    "fox": {
+      "name": "Vos",
+      "desc": "Slim dier."
+    },
+    "deer": {
+      "name": "Hert",
+      "desc": "Een mooie vangst."
+    },
+    "boar": {
+      "name": "Wild zwijn",
+      "desc": "Gevaarlijk als hij boos is."
+    },
+    "wolf": {
+      "name": "Wolf",
+      "desc": "Jaagt meestal zelf."
+    },
+    "bear": {
+      "name": "Beer",
+      "desc": "Een enorme vangst."
+    },
+    "golden_stag": {
+      "name": "Gouden hert",
+      "desc": "Een legende uit het bos."
+    },
+    "unicorn_horn": {
+      "name": "Hoorn van een eenhoorn",
+      "desc": "Bestaan ze dan toch?"
     }
   },
   "fish": {
@@ -1806,5 +1971,23 @@
       "> `/help` alle commands, per categorie",
       "-# Tip: de meeste instellingen zijn knoppen en menu's, je hoeft zelden opties te typen."
     ]
+  },
+  "prefix": {
+    "slash_only": "Dit command opent een formulier en werkt alleen als slash command: gebruik {cmd}.",
+    "choose_sub": "Kies een onderdeel: {cmd} gevolgd door een van: {subs}",
+    "invalid_option": "Optie **{option}** ontbreekt of is ongeldig.\nGebruik: {usage}"
+  },
+  "owner": {
+    "list_title": "Servers van de bot",
+    "totals": "{servers} servers • {members} leden in totaal",
+    "page": "Pagina {page}/{pages} • gebruik de optie page voor meer",
+    "members": "leden",
+    "not_found": "Die server is niet gevonden. De bot zit er niet (meer) in.",
+    "owner": "Eigenaar",
+    "channels_roles": "Kanalen / rollen",
+    "locale": "Taal",
+    "created": "Aangemaakt",
+    "joined": "Bot toegevoegd",
+    "left": "De bot heeft **{name}** verlaten."
   }
 }

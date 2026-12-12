@@ -25,7 +25,7 @@ module.exports = {
       title: t('economy.inventory.title', { user: user.username }),
       thumbnail: user.displayAvatarURL({ size: 128 }),
       fields: [
-        { name: `${ic('folder')} ${t('economy.inventory.items')}`, value: items.join('\n') || t('common.none') },
+        { name: `${ic('folder')} ${t('economy.inventory.items')}`, value: ui.clip(items.join('\n'), 1500) || t('common.none') },
         { name: `${ic('water')} ${t('economy.inventory.catches')} (${eco.fmt(fishValue, lang)})`, value: ui.clip(fish.join('\n'), 1500) || t('common.none') },
         { name: `${ic('shield')} ${t('economy.inventory.equipped')}`, value: ['rod', 'weapon', 'armor'].map((s) => `${t(`economy.slots.${s}`)}: ${p.equipped[s] ? eco.itemName(t, p.equipped[s]) : '-'}`).join('\n') },
       ],

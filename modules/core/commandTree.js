@@ -29,6 +29,7 @@ const GROUPS = {
   radio: 'radio',
   partners: 'partner',
   monitoring: 'monitor',
+  owner: 'owner',
 };
 
 /**

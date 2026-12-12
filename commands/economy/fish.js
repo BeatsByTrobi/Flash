@@ -25,7 +25,7 @@ module.exports = {
     const catchResult = fishing.roll(fishing.luckFor(p, bait));
     await eco.addItem(gid, uid, catchResult.id, 1, 'catches');
     await eco.addStat(gid, uid, 'fishCaught');
-    const xp = { junk: 1, common: 3, uncommon: 6, rare: 12, epic: 25, legendary: 60, mythic: 150 }[catchResult.rarity];
+    const xp = catchResult.rarityData.xp;
     const { levels, profile } = await rpg.addXp(gid, uid, xp);
 
     return interaction.reply(ui.msg({

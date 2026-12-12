@@ -76,6 +76,10 @@
     "search": {
       "name": "Search & weather",
       "emoji": "{ic:search}"
+    },
+    "owner": {
+      "name": "Bot owner",
+      "emoji": "{ic:crown}"
     }
   },
   "common": {
@@ -428,7 +432,8 @@
     "utility": "Handy tools like echo and embeds",
     "music": "Play music in a voice channel",
     "game": "Minecraft and Roblox lookups",
-    "level": "Levels, rank cards and the leaderboard"
+    "level": "Levels, rank cards and the leaderboard",
+    "owner": "Bot owners only: view and manage servers"
   },
   "help": {
     "title": "{name} — Help",
@@ -499,6 +504,10 @@
       "timeout_until": "Timed out until",
       "warnings": "Active warnings",
       "not_member": "Not a member of this server."
+    },
+    "invite": {
+      "title": "Invite {bot}",
+      "description": "Add **{bot}** to your own server with the button below. All permissions the bot needs are already selected."
     }
   },
   "mod": {
@@ -905,6 +914,14 @@
       "set": "Channel for {type}: {channel}.",
       "unset": "{type} are disabled.",
       "dm": "DM on decision: **{state}**."
+    },
+    "prefix": {
+      "title": "Prefix commands",
+      "on": "Prefix commands are **on**.",
+      "off": "Prefix commands are **off**.",
+      "current": "Prefix",
+      "invalid": "A prefix must be 1 to 5 characters, without spaces.",
+      "usage": "Usage: {p}balance or {p}eco balance • Slash commands always keep working"
     }
   },
   "welcome": {
@@ -1244,7 +1261,8 @@
       "cats": {
         "rods": "{ic:water} Fishing",
         "gear": "{ic:shield} Gear",
-        "items": "{ic:folder} Items"
+        "items": "{ic:folder} Items",
+        "tools": "{ic:gem} Tools"
       }
     },
     "sell": {
@@ -1253,7 +1271,9 @@
       "nothing": "You have nothing to sell.",
       "not_owned": "You do not have (enough of) this item.",
       "not_sellable": "This item cannot be sold.",
-      "success": "You sold **{qty}× {item}** for **{amount}**."
+      "success": "You sold **{qty}× {item}** for **{amount}**.",
+      "all_loot": "You sold **{count}** ores and game for **{amount}**.",
+      "all_loot_option": "{ic:gem} Sell all ores and game"
     },
     "inventory": {
       "title": "Inventory of {user}",
@@ -1313,6 +1333,47 @@
       "given": "Gave **{amount}** to {user}. Wallet: {wallet}",
       "taken": "Took **{amount}** from {user}.",
       "reset": "The profile of {user} has been reset."
+    },
+    "mine": {
+      "title": "Mining",
+      "no_tool": "You have no pickaxe. Buy one in the `/eco shop`.",
+      "found": "You mined a {item}!\n> **Rarity:** {rarity}\n> **Value:** {price}"
+    },
+    "hunt": {
+      "title": "Hunting",
+      "no_tool": "You have no bow or rifle. Buy one in the `/eco shop`.",
+      "caught": "You caught a {item}!\n> **Rarity:** {rarity}\n> **Value:** {price}",
+      "miss": [
+        "Your shot missed and everything in the forest ran away.",
+        "You waited for hours, but nothing came by.",
+        "A squirrel gave away your hiding spot. Nothing caught."
+      ]
+    },
+    "gather": {
+      "tool": "With {tool}"
+    },
+    "search": {
+      "title": "Search",
+      "success": [
+        "You searched {place} and found **{amount}**.",
+        "**{amount}** was just lying around in {place}.",
+        "After a good search of {place} you had **{amount}**."
+      ],
+      "fail": [
+        "You searched {place}, got caught and lost **{amount}**.",
+        "Things went wrong in {place}: you lost **{amount}**."
+      ],
+      "item": "You also found: {item}",
+      "places": {
+        "couch": "the couch",
+        "car": "a car",
+        "park": "the park",
+        "beach": "the beach",
+        "attic": "the attic",
+        "dumpster": "a dumpster",
+        "sewer": "the sewer",
+        "abandoned_house": "an abandoned house"
+      }
     }
   },
   "items": {
@@ -1399,6 +1460,110 @@
     "dragon_scale": {
       "name": "Dragon scale",
       "desc": "Very rare and valuable."
+    },
+    "pickaxe_basic": {
+      "name": "Basic pickaxe",
+      "desc": "To get started with /eco mine."
+    },
+    "pickaxe_iron": {
+      "name": "Iron pickaxe",
+      "desc": "Better chance of rare ores."
+    },
+    "pickaxe_diamond": {
+      "name": "Diamond pickaxe",
+      "desc": "The best chance of gems."
+    },
+    "hunting_bow": {
+      "name": "Hunting bow",
+      "desc": "To get started with /eco hunt."
+    },
+    "hunting_rifle": {
+      "name": "Hunting rifle",
+      "desc": "Misses less often and finds rarer game."
+    },
+    "hunting_scope": {
+      "name": "Scoped rifle",
+      "desc": "The best chance of legendary game."
+    },
+    "stone": {
+      "name": "Stone",
+      "desc": "Just a stone."
+    },
+    "coal": {
+      "name": "Coal",
+      "desc": "Burns well."
+    },
+    "copper_ore": {
+      "name": "Copper ore",
+      "desc": "Shiny orange ore."
+    },
+    "iron_ore": {
+      "name": "Iron ore",
+      "desc": "Strong and useful."
+    },
+    "silver_ore": {
+      "name": "Silver ore",
+      "desc": "Glimmers in the dark."
+    },
+    "gold_ore": {
+      "name": "Gold ore",
+      "desc": "Worth a lot."
+    },
+    "ruby": {
+      "name": "Ruby",
+      "desc": "A deep red gem."
+    },
+    "emerald": {
+      "name": "Emerald",
+      "desc": "A rare green gem."
+    },
+    "diamond": {
+      "name": "Diamond",
+      "desc": "Rock hard and precious."
+    },
+    "star_crystal": {
+      "name": "Star crystal",
+      "desc": "Fallen from the sky. Almost nobody has one."
+    },
+    "old_bone": {
+      "name": "Old bone",
+      "desc": "Someone got here first."
+    },
+    "rabbit": {
+      "name": "Rabbit",
+      "desc": "Fast, but not fast enough."
+    },
+    "duck": {
+      "name": "Duck",
+      "desc": "Quack."
+    },
+    "fox": {
+      "name": "Fox",
+      "desc": "A clever animal."
+    },
+    "deer": {
+      "name": "Deer",
+      "desc": "A fine catch."
+    },
+    "boar": {
+      "name": "Wild boar",
+      "desc": "Dangerous when angry."
+    },
+    "wolf": {
+      "name": "Wolf",
+      "desc": "Usually the hunter itself."
+    },
+    "bear": {
+      "name": "Bear",
+      "desc": "A huge catch."
+    },
+    "golden_stag": {
+      "name": "Golden stag",
+      "desc": "A legend of the forest."
+    },
+    "unicorn_horn": {
+      "name": "Unicorn horn",
+      "desc": "So they do exist?"
     }
   },
   "fish": {
@@ -1973,5 +2138,23 @@
       "> `/help` every command, sorted by category",
       "-# Tip: most settings are buttons and menus, you rarely need to type options."
     ]
+  },
+  "prefix": {
+    "slash_only": "This command opens a form and only works as a slash command: use {cmd}.",
+    "choose_sub": "Choose a subcommand: {cmd} followed by one of: {subs}",
+    "invalid_option": "Option **{option}** is missing or invalid.\nUsage: {usage}"
+  },
+  "owner": {
+    "list_title": "Bot servers",
+    "totals": "{servers} servers • {members} members in total",
+    "page": "Page {page}/{pages} • use the page option for more",
+    "members": "members",
+    "not_found": "That server was not found. The bot is not (or no longer) in it.",
+    "owner": "Owner",
+    "channels_roles": "Channels / roles",
+    "locale": "Language",
+    "created": "Created",
+    "joined": "Bot added",
+    "left": "The bot has left **{name}**."
   }
 }

@@ -8,14 +8,14 @@ const CATS = { rod: 'rods', bait: 'rods', weapon: 'gear', armor: 'gear', consuma
 
 module.exports = {
   data: new SlashCommandBuilder().setName('shop').setDescription('Bekijk de winkel.')
-    .addStringOption((o) => o.setName('category').setDescription('Categorie').addChoices({ name: 'rods', value: 'rods' }, { name: 'gear', value: 'gear' }, { name: 'items', value: 'items' })),
+    .addStringOption((o) => o.setName('category').setDescription('Categorie').addChoices({ name: 'rods', value: 'rods' }, { name: 'gear', value: 'gear' }, { name: 'tools', value: 'tools' }, { name: 'items', value: 'items' })),
   cooldown: 3,
   async execute(interaction, { t, lang }) {
     const cat = interaction.options.getString('category');
     const groups = {};
     for (const [id, it] of Object.entries(eco.ITEMS)) {
       if (!it.price) continue;
-      const g = CATS[it.type];
+      const g = it.use ? 'tools' : CATS[it.type];
       if (cat && g !== cat) continue;
       (groups[g] ||= []).push(`${it.emoji} **${eco.itemName(t, id)}** — ${eco.fmt(it.price, lang)} \`${id}\`${it.level ? ` • Lv. ${it.level}+` : ''}\n-# ${t(`items.${id}.desc`)}`);
     }

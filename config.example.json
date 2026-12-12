@@ -69,6 +69,16 @@
     "fish": {
       "cooldown": 30
     },
+    "mine": {
+      "cooldown": 45
+    },
+    "hunt": {
+      "cooldown": 60,
+      "missChance": 0.15
+    },
+    "search": {
+      "cooldown": 30
+    },
     "bankStartLimit": 5000
   },
   "rpg": {

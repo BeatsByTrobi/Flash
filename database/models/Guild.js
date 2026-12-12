@@ -171,6 +171,12 @@ const GuildSchema = new Schema({
     custom: { type: [String], default: [] }, // eigen vragen gaan vóór de API
   },
 
+  // Prefix-commands (bijv. !balance), naast slash commands. Standaard uit.
+  prefix: {
+    enabled: { type: Boolean, default: false },
+    value: { type: String, default: '!' },
+  },
+
   joinMessageSent: { type: Boolean, default: false },
 
   monitorPanel: { channelId: { type: String, default: null }, messageId: { type: String, default: null } },

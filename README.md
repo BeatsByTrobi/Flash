@@ -9,7 +9,7 @@ discord.js v14 + **Components V2**, MongoDB, ingebouwde sharding (ook over meerd
 | A Moderatie | ban, unban, kick, timeout/mute, untimeout/unmute, warn, warnings, purge, lock/unlock, slowmode, nick, met case-nummers en DM aan de gebruiker |
 | B Modlog | per server, per logtype een eigen kanaal (berichten, leden, moderatie, rollen, kanalen, voice, server, invites, emoji, threads, automod, tickets) |
 | C AutoMod | anti-link (allowlist + invites), anti-spam (flood/duplicaten/mentions), woordfilter dat leetspeak (`@`→a, `3`→e …), herhaalde letters en tussentekens herkent; actie: verwijderen / waarschuwen / time-out |
-| D Economie | wallet + bank, daily/weekly/work/crime/rob/beg/pay, shop, inventaris, vissen met hengels en aas, coinflip/slots/dice/blackjack, leaderboard, admin-commands |
+| D Economie | wallet + bank, daily/weekly/work/crime/rob/beg/pay, shop, inventaris, vissen met hengels en aas, mijnen (houwelen, ertsen), jagen (boog/geweer, wild), zoeken op 8 plekken, coinflip/slots/dice/blackjack, leaderboard, admin-commands |
 | E RPG-light | profiel, avontuur, gevechten met knoppen, genezen, trainen, wapens en pantser |
 | F Minigames | counting (niet te verpesten: ✅ bij goed, foute getallen en dubbele beurten worden verwijderd), raad het getal, raad de vlag (container met vlag, ✅/❌), woordslang |
 | G Welkom/vertrek | per server, met placeholders en autoroles |
@@ -18,7 +18,8 @@ discord.js v14 + **Components V2**, MongoDB, ingebouwde sharding (ook over meerd
 | J Suggesties/bugs | stemknoppen en statusbeheer door staff |
 | K Polls | 2–10 opties, meerkeuze, anoniem, einddatum |
 | L Fun | meme, hond, kat, andere dieren, 20 lokale afbeeldingseffecten, 8ball, roll |
-| M Info | botinfo (shard, Node, RAM), serverinfo, userinfo, avatar, ping, automatische help |
+| M Info | botinfo (shard, Node, RAM), serverinfo, userinfo, avatar, ping, invite, automatische help |
+| T Bot-eigenaar | `/owner servers list/info/leave`: alle servers over alle shards bekijken en verlaten (alleen `owners` uit config) |
 | N Hulpmiddelen | echo en embed-builder |
 | O Muziek | YouTube en zoektermen via Lavalink, Spotify-links omgezet naar YouTube-zoekopdrachten |
 | P Radio | radio-browser.info, 24/7-modus die herstarts overleeft |
@@ -180,6 +181,7 @@ Alle commands staan per categorie onder één slash command (`modules/core/comma
 
 - Mappen → namen staan in `GROUPS`; commands in `HOIST` zetten hun subcommands direct onder de categorie (`/level setup` in plaats van `/level leveling setup`).
 - Discord staat maar twee niveaus toe. Commands die zelf al groepen hadden, krijgen platte namen: `/config automod words-add`.
+- Prefix-commands: per server aan te zetten met `/config prefix enabled:true prefix:!` (standaard uit, prefix `!`). Werkt als `!balance` of `!eco balance`; opties op volgorde, de laatste tekstoptie krijgt de rest van het bericht. Commands met een formulier (modal) werken alleen als slash command. Ephemeral antwoorden zijn bij prefix-commands zichtbaar voor iedereen.
 - Discord kan binnen één command niet per subcommand verbergen. De bot controleert daarom bij elk subcommand de rechten (`userPermissions` of de standaardrechten van het oorspronkelijke command).
 
 ## Levels, AutoMod en radio

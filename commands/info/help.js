@@ -10,6 +10,7 @@ const { ic } = require('../../modules/core/emojis');
 function categories(client) {
   const map = new Map();
   for (const cmd of client.commands.values()) {
+    if (cmd.ownerOnly) continue; // alleen voor bot-eigenaren
     if (!map.has(cmd.category)) map.set(cmd.category, []);
     map.get(cmd.category).push(cmd);
   }
@@ -94,7 +95,8 @@ module.exports = {
   async execute(interaction, { t }) {
     const name = interaction.options.getString('command');
     if (name) {
-      const cmd = interaction.client.commands.get(name) || interaction.client.commands.find((c) => c.paths?.some((p) => p.path === name));
+      const cmds = interaction.client.commands.filter((c) => !c.ownerOnly);
+      const cmd = cmds.find((c) => c.paths?.some((p) => p.path === name)) || cmds.find((c) => c.data.name === name);
       if (!cmd) return interaction.reply(ui.error(t('help.not_found'), { ephemeral: true }));
       const ids = await commandIds(interaction.client);
       return interaction.reply(ui.msg({
@@ -113,9 +115,9 @@ module.exports = {
   async autocomplete(interaction) {
     const q = interaction.options.getFocused().toLowerCase();
     require('../../modules/core/commandHandler').tree(interaction.client.commands);
-    const list = [...interaction.client.commands.values()].flatMap((c) => (c.paths || []).map((p) => ({ path: p.path, name: c.data.name })))
+    const list = [...interaction.client.commands.values()].filter((c) => !c.ownerOnly).flatMap((c) => (c.paths || []).map((p) => ({ path: p.path })))
       .filter((x) => x.path.includes(q)).slice(0, 25);
-    return interaction.respond(list.map((x) => ({ name: `/${x.path}`, value: x.name })));
+    return interaction.respond(list.map((x) => ({ name: `/${x.path}`, value: x.path })));
   },
   components: {
     'help-cat': async (interaction, { t }) => {
